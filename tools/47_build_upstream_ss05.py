@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build upstream Lato 3 with Lato26 lowercase forms and spacing in ss05.
+"""Build upstream Lato 3 with Lato26 lowercase forms and spacing in ss09.
 
 Pinned Git objects are the reproducible inputs. Default glyphs, features and
 kerning come from upstream; only alternate glyphs and pairs involving them are
-customized. No Lato 2.015 rebase or connected-ligature replacement is applied.
+customized. Upstream's ss05 keeps its own glyphs and gains spacing after its
+tailed l. No Lato 2.015 rebase or connected-ligature replacement is applied.
 """
 import argparse
 import copy
@@ -17,7 +18,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from glyphsLib import GSFont, to_designspace
 from glyphsLib import classes as gs
 from fontmake.font_project import FontProject
@@ -27,8 +28,11 @@ UPSTREAM = '83bd714f5'  # latofonts/lato-source master, fetched November 2026
 DONOR = 'fe9eda744'  # last reviewed Lato26 3.100 shapes and spacing
 CARLITO = '70ca4aaee'  # original Carlito Light, before lowercase revisions
 CACHE = ROOT / '.cache/ss05'
-SS05_LO_SPACING = 25  # A 0.0125 em increase, at every weight.
-SS05_CAPITAL_SPACING = {'J': 60, 'I.ss05': 40}
+ALTERNATE_SET = 'ss09'  # The first free set: upstream's italic uses ss08.
+SUFFIX = '.'+ALTERNATE_SET
+LO_SPACING = 25  # A 0.0125 em increase, at every weight.
+CAPITAL_SPACING = {'J': 60, 'I.ss05': 40}  # After our l.
+UPSTREAM_TAIL_SPACING = {'J': 60, 'I.ss05': 40}  # After upstream's longer-tailed l.ss05.
 HINT_OPTIONS = ('--no-info', '--ttfa-table', '--stem-width-mode=qsq', '--fallback-script=latn')
 GLYPHS_HINT_OPTIONS = ' '.join(option for option in HINT_OPTIONS if option != '--ttfa-table')
 export = importlib.import_module('11_export_editable_glyphs')
@@ -70,7 +74,7 @@ def upstream_source(style, donor):
     font.featurePrefixes = []
     font.kerning = {}
     font.userData = {}
-    font.note = f'Upstream {UPSTREAM}; custom lowercase forms are available only through ss05.'
+    font.note = f'Upstream {UPSTREAM}; custom lowercase forms are available only through {ALTERNATE_SET}.'
     # Use upstream vertical metrics, including in the editable sources.
     ma, mb = [m['fontMaster'] for m in data['masters']]
     reference = upstream_reference(style)
@@ -157,9 +161,9 @@ def configure_hinting(font):
 
 def effective(font, master_id, left, right):
     pairs = font.kerning[master_id]
-    if not hasattr(font, "_ss05_glyphs"):
-        font._ss05_glyphs = {g.name: g for g in font.glyphs}
-    gl, gr = font._ss05_glyphs[left], font._ss05_glyphs[right]
+    if not hasattr(font, "_glyphs_by_name"):
+        font._glyphs_by_name = {g.name: g for g in font.glyphs}
+    gl, gr = font._glyphs_by_name[left], font._glyphs_by_name[right]
     # Glyphs stores glyph-specific keys as IDs (names in this generated font).
     lk = '@MMK_L_'+gl.rightKerningGroup if gl.rightKerningGroup else left
     rk = '@MMK_R_'+gr.leftKerningGroup if gr.leftKerningGroup else right
@@ -172,11 +176,8 @@ def effective(font, master_id, left, right):
 def add_alternates(font, donor, style):
     manifest = json.loads(git_bytes(DONOR, 'sources/data/lowercase-revision.json'))
     names = [n for n in manifest['styles'][style]['glyphs'] if not n.endswith('.ss05')]
-    mapping = {name: name+'.ss05' for name in names}
-    # The existing l.ss05 slot receives OUR normal tailed l, not upstream's tail.
+    mapping = {name: name+SUFFIX for name in names}
     for name, alternate in mapping.items():
-        if font.glyphs[alternate]:
-            del font.glyphs[alternate]
         glyph = copy.deepcopy(donor.glyphs[name], {id(donor): None})
         glyph.name = alternate
         glyph.unicodes = []
@@ -186,9 +187,14 @@ def add_alternates(font, donor, style):
             for component in layer.components:
                 component.name = mapping.get(component.name, component.name)
         font.glyphs.append(glyph)
-    feature = font.features['ss05']
-    existing = set(re.findall(r'sub\s+(\S+)\s+by\s+\S+;', feature.code))
-    feature.code += '\n'+'\n'.join(f'sub {name} by {alt};' for name, alt in mapping.items() if name not in existing)
+    # The new set stands alone: it carries upstream's other ss05 alternates,
+    # and replaces upstream's tailed l forms when both sets are enabled.
+    upstream = dict(re.findall(r'sub\s+(\S+)\s+by\s+(\S+);', font.features['ss05'].code))
+    rules = [f'sub {name} by {alt};' for name, alt in mapping.items()]
+    rules += [f'sub {alt} by {mapping[name]};' for name, alt in upstream.items() if name in mapping]
+    rules += [f'sub {name} by {alt};' for name, alt in upstream.items() if name not in mapping]
+    index = next(i for i, feature in enumerate(font.features) if feature.name == 'ss05')+1
+    font.features.insert(index, gs.GSFeature(ALTERNATE_SET, '\n'.join(rules)))
     # Preserve explicit and class-based Lato26 spacing, but only on alternate
     # pairs. Keeping the original groups supplies upstream's unmodified pairs.
     all_names = [g.name for g in donor.glyphs if not g.name.endswith('.ss05')]
@@ -203,10 +209,13 @@ def add_alternates(font, donor, style):
                     font.setKerningForPair(master.id, a, b, value)
                     changed += 1
     for master in font.masters:
-        font.setKerningForPair(master.id, 'l.ss05', 'o',
-            effective(donor, master.id, 'l', 'o') + SS05_LO_SPACING)
-    font.userData['Lato26.ss05'] = {'upstream': UPSTREAM, 'donor': DONOR,
-                                  'alternates': mapping, 'loSpacingAddition': SS05_LO_SPACING}
+        font.setKerningForPair(master.id, 'l'+SUFFIX, 'o',
+            effective(donor, master.id, 'l', 'o') + LO_SPACING)
+    policy = json.loads(git_bytes(DONOR, 'sources/data/lowercase-spacing.json'))['punctuation_allowance']
+    tails = [name for name in policy['lefts'][style] if name.endswith('.ss05') and font.glyphs[name]]
+    font.userData['Lato26.'+ALTERNATE_SET] = {'upstream': UPSTREAM, 'donor': DONOR,
+                                  'alternates': mapping, 'loSpacingAddition': LO_SPACING,
+                                  'upstreamTailGlyphs': tails}
     return mapping, changed
 
 
@@ -222,25 +231,31 @@ def add_capital_spacing(font):
     pairs = {}
     for master in font.masters:
         pairs[master.id] = {}
-        for right, extra in SS05_CAPITAL_SPACING.items():
-            before = effective(font, master.id, 'l.ss05', right)
-            font.setKerningForPair(master.id, 'l.ss05', right, before+extra)
-            pairs[master.id][right] = {'before': before, 'after': before+extra}
-    font.userData['Lato26.ss05']['capitalSpacingAddition'] = SS05_CAPITAL_SPACING
-    font.userData['Lato26.ss05']['capitalSpacingPairs'] = pairs
+        for left, additions in (('l'+SUFFIX, CAPITAL_SPACING), ('l.ss05', UPSTREAM_TAIL_SPACING)):
+            pairs[master.id][left] = {}
+            for right, extra in additions.items():
+                before = effective(font, master.id, left, right)
+                font.setKerningForPair(master.id, left, right, before+extra)
+                pairs[master.id][left][right] = {'before': before, 'after': before+extra}
+    spec = font.userData['Lato26.'+ALTERNATE_SET]
+    spec['capitalSpacingAddition'] = CAPITAL_SPACING
+    spec['upstreamTailSpacingAddition'] = UPSTREAM_TAIL_SPACING
+    spec['capitalSpacingPairs'] = pairs
     return pairs
 
 
 def compile_variable(font, path):
     font.customParameters['Variable Font Origin'] = next(m.id for m in font.masters if m.axes[0] == 540)
     ds = designspace(font)
-    spec = font.userData.get('Lato26.ss05')
+    spec = font.userData.get('Lato26.'+ALTERNATE_SET)
     policy = None
     if spec:
         from punctuation_kerning import adjustment
         style = 'Ita' if font.masters[0].italicAngle else 'Upr'
         policy = json.loads(git_bytes(DONOR, 'sources/data/lowercase-spacing.json'))['punctuation_allowance']
         mapping = spec['alternates']
+        # Our alternates carry the allowance in their master kerning, which the
+        # exact nine-weight curve replaces below.
         policy['lefts'][style] = [mapping[n] for n in policy['lefts'][style] if n in mapping]
         for descriptor in ds.sources:
             if descriptor.layerName:
@@ -255,6 +270,9 @@ def compile_variable(font, path):
     if policy:
         from punctuation_kerning import append_variable_adjustments
         result = TTFont(path)
+        # Upstream's tailed l forms have no allowance of their own; they gain
+        # the same curve here.
+        policy['lefts'][style] += spec['upstreamTailGlyphs']
         append_variable_adjustments(result, style, policy)
         result.save(path)
 
@@ -264,13 +282,29 @@ def export_otf(font, path):
     from fontTools.fontBuilder import FontBuilder
     from fontTools.pens.t2CharStringPen import T2CharStringPen
     from fontTools.pens.qu2cuPen import Qu2CuPen
+    from fontTools.pens.filterPen import ContourFilterPen
     from fontTools.pens.reverseContourPen import ReverseContourPen
+
+    class ExplicitStartPen(ContourFilterPen):
+        """Start contours that have no on-curve point at their implied one.
+
+        Overlap removal drops implied on-curve points, so a round contour can
+        consist of off-curve points only; the cubic conversion needs a start.
+        """
+        def filterContour(self, contour):
+            operator, points = contour[0]
+            if operator != 'qCurveTo' or points[-1] is not None:
+                return contour
+            (ax, ay), (bx, by) = points[-2], points[0]
+            start = ((ax+bx)/2, (ay+by)/2)
+            return [('moveTo', (start,)), ('qCurveTo', points[:-1]+(start,)), ('closePath', ())]
+
     result = copy.deepcopy(font)
     glyph_set = font.getGlyphSet()
     strings = {}
     for name in font.getGlyphOrder():
         pen = T2CharStringPen(font['hmtx'][name][0], glyph_set)
-        glyph_set[name].draw(Qu2CuPen(ReverseContourPen(pen), max_err=.01, all_cubic=True))
+        glyph_set[name].draw(ExplicitStartPen(Qu2CuPen(ReverseContourPen(pen), max_err=.01, all_cubic=True)))
         strings[name] = pen.getCharString()
     for tag in ('glyf','loca','fpgm','prep','cvt ','gasp','TTFA','hdmx','VDMX','LTSH'):
         if tag in result:
@@ -389,6 +423,39 @@ def package(kinds=('Desktop', 'Variable')):
             archive.write(ROOT/'LICENSE.txt', 'LICENSE.txt')
 
 
+def build_statics(style, variable):
+    """Instantiate, hint and export the nine static weights of one style."""
+    import shutil
+    from static_overlaps import remove_overlaps
+    italic = 'Italic' if style == 'Ita' else ''
+    for weight, name in enumerate(build.WEIGHTS, 1):
+        label = 'Italic' if italic and name == 'Regular' else name+italic
+        static = instantiateVariableFont(variable, {'wght':weight*100}, inplace=False,
+                                         overlap=OverlapMode.KEEP_AND_DONT_SET_FLAGS)
+        # Statics drop the variable font's overlapping contours. ttfautohint
+        # reads overlaps as extra stems, which clots joins such as the waist
+        # of 8 and opens gaps where the arches of h, m and u meet their stems.
+        overlapping = remove_overlaps(static)
+        family = 'Lato26'
+        for nid, value in {1:family,2:label,4:family+' '+label,6:family+'-'+label,16:family,17:label}.items():
+            static['name'].setName(value,nid,3,1,0x409)
+            static['name'].setName(value,nid,1,0,0)
+        static['OS/2'].fsSelection = (static['OS/2'].fsSelection & ~0x61) | (1 if italic else 0) | (0x20 if weight == 7 else (0x40 if not italic else 0))
+        static['head'].macStyle = (1 if weight == 7 else 0) | (2 if italic else 0)
+        # Fresh hints use this font's own topology; historical Bold-a point
+        # controls refer to the former default a and must not be reused.
+        static = hint_current(static)
+        dest = ROOT/f'build/Lato3{style}2M/ds-ufo/masters/Lato26-{label}.ttf'
+        static.save(dest)
+        desktop = ROOT/f'build/Lato26-Desktop/Lato26/TTF/Lato26-{label}.ttf'
+        desktop.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(dest, desktop)
+        export_otf(static, dest.with_suffix('.otf'))
+        desktop_otf = ROOT/f'build/Lato26-Desktop/Lato26/OTF/Lato26-{label}.otf'
+        desktop_otf.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(dest.with_suffix('.otf'), desktop_otf)
+        print('Built', label+('; overlaps kept in '+' '.join(overlapping) if overlapping else ''), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--sources-only', action='store_true')
@@ -396,12 +463,22 @@ def main():
     ap.add_argument('--skip-carlito', action='store_true')
     ap.add_argument('--rehint-only', action='store_true',
                     help='Rehint existing static TTFs and refresh the desktop archive without rebuilding outlines')
+    ap.add_argument('--statics-only', action='store_true',
+                    help='Rebuild the static TTFs and OTFs and the desktop archive from the existing variable fonts')
     args = ap.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
     if args.rehint_only:
         if args.sources_only:
             ap.error('--rehint-only cannot be combined with --sources-only')
         rehint_existing(['Upr', 'Ita'] if args.style == 'all' else [args.style], args.skip_carlito)
+        return
+    if args.statics_only:
+        if args.sources_only:
+            ap.error('--statics-only cannot be combined with --sources-only')
+        for style in (['Upr', 'Ita'] if args.style == 'all' else [args.style]):
+            italic = 'Italic' if style == 'Ita' else ''
+            build_statics(style, TTFont(ROOT/f'build/Lato26-Variable/Lato26-Variable{italic}.ttf'))
+        package(('Desktop',))
         return
     report = {'upstream': subprocess.check_output(['git','rev-parse',UPSTREAM],cwd=ROOT,text=True).strip(),
               'donor': DONOR, 'static_hinting_options': HINT_OPTIONS, 'styles': {}}
@@ -422,9 +499,10 @@ def main():
         path = ROOT/f'sources/Lato26-{suffix}.glyphs'
         font.save(path)
         baseline.save(CACHE/f'upstream-{style}.glyphs')
-        report['styles'][style] = {'alternates':mapping, 'kerning_overrides':pairs,
-                                    'ss05_lo_spacing_addition':SS05_LO_SPACING,
-                                    'ss05_capital_spacing_addition':SS05_CAPITAL_SPACING,
+        report['styles'][style] = {'alternate_set':ALTERNATE_SET, 'alternates':mapping, 'kerning_overrides':pairs,
+                                    'lo_spacing_addition':LO_SPACING,
+                                    'capital_spacing_addition':CAPITAL_SPACING,
+                                    'upstream_tail_spacing_addition':UPSTREAM_TAIL_SPACING,
                                     'capital_spacing_pairs':capital_pairs}
         print(path, len(mapping), 'alternates;', pairs, 'pair overrides', flush=True)
         if args.sources_only:
@@ -439,28 +517,7 @@ def main():
         importlib.import_module('32_build_variable_fonts').normalize_names(variable, bool(italic))
         variable.save(output)
         web = copy.deepcopy(variable); web.flavor = 'woff2'; web.save(output.with_suffix('.woff2'))
-        for weight, name in enumerate(build.WEIGHTS, 1):
-            label = 'Italic' if italic and name == 'Regular' else name+italic
-            static = instantiateVariableFont(variable, {'wght':weight*100}, inplace=False)
-            family = 'Lato26'
-            for nid, value in {1:family,2:label,4:family+' '+label,6:family+'-'+label,16:family,17:label}.items():
-                static['name'].setName(value,nid,3,1,0x409)
-                static['name'].setName(value,nid,1,0,0)
-            static['OS/2'].fsSelection = (static['OS/2'].fsSelection & ~0x61) | (1 if italic else 0) | (0x20 if weight == 7 else (0x40 if not italic else 0))
-            static['head'].macStyle = (1 if weight == 7 else 0) | (2 if italic else 0)
-            # Fresh hints use this font's own topology; historical Bold-a point
-            # controls refer to the former default a and must not be reused.
-            static = hint_current(static)
-            dest = ROOT/f'build/Lato3{style}2M/ds-ufo/masters/Lato26-{label}.ttf'
-            static.save(dest)
-            desktop = ROOT/f'build/Lato26-Desktop/Lato26/TTF/Lato26-{label}.ttf'
-            desktop.parent.mkdir(parents=True,exist_ok=True); static.save(desktop)
-            export_otf(static, dest.with_suffix('.otf'))
-            desktop_otf = ROOT/f'build/Lato26-Desktop/Lato26/OTF/Lato26-{label}.otf'
-            desktop_otf.parent.mkdir(parents=True, exist_ok=True)
-            import shutil
-            shutil.copy2(dest.with_suffix('.otf'), desktop_otf)
-            print('Built', label, flush=True)
+        build_statics(style, variable)
     if not args.sources_only:
         if not args.skip_carlito:
             report['carlito'] = restore_carlito()

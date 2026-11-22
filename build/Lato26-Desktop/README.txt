@@ -1,8 +1,10 @@
-Lato26 Desktop — upstream Lato 3.100 with custom ss05
+Lato26 Desktop — upstream Lato 3.100 with custom ss09
 
-Default forms follow upstream Lato. Enable OpenType stylistic set ss05 to use
+Default forms follow upstream Lato. Enable OpenType stylistic set ss09 to use
 our tailed lowercase l, revised a and e, and their related forms and kerning.
-The existing upstream ss05 capital-I alternates remain available.
+ss09 also includes upstream's ss05 capital-I alternates, so it works alone.
+Upstream's ss05 keeps its own forms; its tailed l gains spacing before
+punctuation, J and the barred I.
 
 Upstream: latofonts/lato-source, commit 83bd714f5.
 Custom designs and spacing: Lato26 commit fe9eda744.

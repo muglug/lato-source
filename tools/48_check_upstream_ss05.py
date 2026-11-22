@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify default upstream outlines/layout and opt-in Lato26 forms."""
+"""Verify default upstream outlines/layout, ss05 spacing and opt-in Lato26 forms."""
 import importlib
 import json
 from functools import lru_cache
@@ -14,7 +14,7 @@ from punctuation_kerning import adjustment
 from glyphsLib import GSFont
 
 build = importlib.import_module('47_build_upstream_ss05')
-ROOT, CACHE = build.ROOT, build.CACHE
+ROOT, CACHE, SET = build.ROOT, build.CACHE, build.ALTERNATE_SET
 
 
 @lru_cache(maxsize=4)
@@ -22,12 +22,12 @@ def shaping_font(path):
     return hb.Face(path.read_bytes()), TTFont(path)
 
 
-def shape(path, text, weight, ss05=False):
+def shape(path, text, weight, *features):
     face, tt = shaping_font(path)
     font = hb.Font(face)
     font.set_variations({'wght': weight})
     buf = hb.Buffer(); buf.add_str(text); buf.guess_segment_properties()
-    hb.shape(font, buf, {'ss05':ss05})
+    hb.shape(font, buf, {tag: True for tag in features})
     return [(tt.getGlyphName(g.codepoint), p.x_advance, p.x_offset, p.y_offset)
             for g,p in zip(buf.glyph_infos,buf.glyph_positions)]
 
@@ -44,7 +44,11 @@ def main(styles=("Upr", "Ita")):
         for instance in source.instances:
             assert instance.customParameters['Autohint']
             assert instance.customParameters['TTFAutohint options'] == build.GLYPHS_HINT_OPTIONS
-        mapping = dict(source.userData['Lato26.ss05']['alternates'])
+        spec = source.userData['Lato26.'+SET]
+        mapping = dict(spec['alternates'])
+        tails = list(spec['upstreamTailGlyphs'])
+        # Names as shaped by the new set, from default or upstream ss05 names.
+        to_alt = {**mapping, **{name+'.ss05': alt for name, alt in mapping.items()}}
         spacing_path = CACHE/f'spacing-baseline-{style}.ttf'
         spacing_path.write_bytes(build.git_bytes('3cb00ee1b', str(path.relative_to(ROOT))))
         donor = build.load_donor(style)
@@ -81,6 +85,14 @@ def main(styles=("Upr", "Ita")):
                         expected = otRound(ka*(1-t)+kb*t)+adjustment(policy,right,design)
                         actual = pair_advance(a,mapping[left],right)
                         assert abs(actual-expected) <= 1, (style,weight,left,right,actual,expected)
+                # Upstream's tailed l forms gain the same allowance, and J spacing.
+                for left in tails:
+                    for right in policy['rights']:
+                        extra = pair_advance(a,left,right)-pair_advance(b,left,right)
+                        assert extra == adjustment(policy,right,design), (style,weight,left,right,extra)
+                for right, addition in build.UPSTREAM_TAIL_SPACING.items():
+                    extra = pair_advance(a,'l.ss05',right)-pair_advance(b,'l.ss05',right)
+                    assert abs(extra-addition) <= 1, (style,weight,right,extra)
         texts = ['Il1 a e l á é ł ľ æ œ fl ffi ffl la le lo lc ll lt l.',
                  'The quick brown fox jumps over the lazy dog. A little elegant letter.',
                  'αβγ Ελληνικά Кириллица аллея', 'a\u0301 e\u0301 l\u0301']
@@ -90,50 +102,60 @@ def main(styles=("Upr", "Ita")):
         for weight in range(100,901,50):
             for text in texts:
                 assert shape(path,text,weight) == shape(base_path,text,weight), (style,weight,'default shaping')
+                # ss05 keeps upstream's glyphs; only spacing after its tailed l changes.
+                assert [item[0] for item in shape(path,text,weight,'ss05')] == [
+                    item[0] for item in shape(base_path,text,weight,'ss05')], (style,weight,'ss05 glyphs')
+                # The new set gives the same result alone or on top of ss05.
+                assert shape(path,text,weight,SET) == shape(path,text,weight,'ss05',SET), (style,weight,'combined sets')
+            for text in ('la le lo lt ly ll', 'Il1 Illinois', 'fl ffl ffi', 'Jl Ja'):
+                assert shape(path,text,weight,'ss05') == shape(base_path,text,weight,'ss05'), (style,weight,text,'ss05 spacing')
             for char in ('a','e','l','á','é','ł','ľ'):
                 before=shape(path,char,weight)
-                after=shape(path,char,weight,True)
+                after=shape(path,char,weight,SET)
                 assert after[0][0] == mapping.get(before[0][0],before[0][0]), (style,weight,char,after)
             for text in ('fl','ffl'):
-                before=shape(base_path,text,weight,True)
-                after=shape(path,text,weight,True)
-                assert len(after) == 2 and after[-1][0] == 'l.ss05', (style,weight,text,after)
-                assert [p[0] for p in after] == [mapping.get(p[0],p[0]) for p in before], (style,weight,text,after)
-            assert shape(path,'ffi',weight,True) == shape(base_path,'ffi',weight,True)
-            for text in ('J', 'Ĵ', 'Ɉ', 'Ǉ', 'Ǌ', 'Ĳ', 'lJ', 'Jl', 'Ja', 'J\u0302'):
-                before = shape(base_path, text, weight, True)
-                after = shape(path, text, weight, True)
+                before=shape(base_path,text,weight,'ss05')
+                after=shape(path,text,weight,SET)
+                assert len(after) == 2 and after[-1][0] == 'l'+build.SUFFIX, (style,weight,text,after)
+                assert [p[0] for p in after] == [to_alt.get(p[0],p[0]) for p in before], (style,weight,text,after)
+            assert shape(path,'ffi',weight,SET) == shape(base_path,'ffi',weight,'ss05')
+            for text in ('J', 'Ĵ', 'Ɉ', 'Ǉ', 'Ǌ', 'Ĳ', 'lJ', 'Jl', 'Ja', 'J\u0302', 'I', 'Í', 'Il'):
+                before = shape(base_path, text, weight, 'ss05')
+                after = shape(path, text, weight, SET)
                 for old, new in zip(before, after, strict=True):
-                    expected_name = mapping.get(old[0], old[0])
+                    expected_name = to_alt.get(old[0], old[0])
                     assert new[0] == expected_name, (style, weight, text, old, new)
-            assert [item[1:] for item in shape(path, 'JJ', weight, True)] == [
+            assert [item[1:] for item in shape(path, 'JJ', weight, SET)] == [
                 item[1:] for item in shape(path, 'JJ', weight)]
             for text in ('J\u0301', 'J\u0307', 'J\u0323', 'J\u0301\u0323'):
                 before = shape(path, text, weight)
-                after = shape(path, text, weight, True)
+                after = shape(path, text, weight, SET)
                 assert before == after, (style, weight, text, 'mark attachment')
+            # The reviewed spacing, when its forms were still in ss05, plus
+            # the later capital additions.
             for text in ('lJ', 'lI', 'lJlI', 'lJlJ', 'lIlI', 'FillJitter', 'Jl', 'Il', 'JJ', 'II',
                          'la', 'le', 'lo', 'lĴ', 'lɈ', 'lǇ', 'lǊ', 'Ĳ'):
-                before = shape(spacing_path, text, weight, True)
-                after = shape(path, text, weight, True)
+                before = shape(spacing_path, text, weight, 'ss05')
+                after = shape(path, text, weight, SET)
                 expected = []
                 for index, item in enumerate(before):
-                    extra = build.SS05_CAPITAL_SPACING[before[index+1][0]] if (
+                    extra = build.CAPITAL_SPACING[before[index+1][0]] if (
                         item[0] == 'l.ss05' and index+1 < len(before)
                         and before[index+1][0] in ('J', 'I.ss05')) else 0
-                    expected.append((item[0], item[1]+extra, item[2], item[3]))
+                    expected.append((to_alt.get(item[0], item[0]), item[1]+extra, item[2], item[3]))
                 assert after == expected, (style, weight, text, before, after)
         for master in source.masters:
-            for right in ('J', 'I.ss05'):
-                pair = source.userData['Lato26.ss05']['capitalSpacingPairs'][master.id][right]
-                assert pair['after']-pair['before'] == build.SS05_CAPITAL_SPACING[right]
-                assert build.effective(source, master.id, 'l.ss05', right) == pair['after']
+            for left, additions in (('l'+build.SUFFIX, build.CAPITAL_SPACING), ('l.ss05', build.UPSTREAM_TAIL_SPACING)):
+                for right, extra in additions.items():
+                    pair = spec['capitalSpacingPairs'][master.id][left][right]
+                    assert pair['after']-pair['before'] == extra
+                    assert build.effective(source, master.id, left, right) == pair['after']
             for left in ['l','f_l','f_f_l']:
                 for char in 'abcdefghijklmnopqrstuvwxyz.,:;!?':
                     right = current.getBestCmap()[ord(char)]
                     alt = mapping[left]
                     other = mapping.get(right,right)
-                    extra = build.SS05_LO_SPACING if (left, right) == ('l', 'o') else 0
+                    extra = build.LO_SPACING if (left, right) == ('l', 'o') else 0
                     assert build.effective(source,master.id,alt,other) == build.effective(donor,master.id,left,right) + extra, (style,left,right)
         static_fonts = []
         for weight, name in enumerate(build.build.WEIGHTS, 1):
@@ -141,23 +163,31 @@ def main(styles=("Upr", "Ita")):
             for extension in ('ttf', 'otf'):
                 static_path = ROOT/f'build/Lato3{style}2M/ds-ufo/masters/Lato26-{label}.{extension}'
                 if extension == 'ttf':
-                    info = TTFont(static_path)['TTFA'].data.decode()
+                    static = TTFont(static_path)
+                    info = static['TTFA'].data.decode()
                     for setting in ('gray-stem-width-mode = quantized',
                                     'gdi-cleartype-stem-width-mode = strong',
                                     'dw-cleartype-stem-width-mode = quantized',
                                     'fallback-script = latn',
                                     'windows-compatibility = 0'):
                         assert setting in info, (static_path, setting)
-                for enabled in (False, True):
-                    for text in ('lJ', 'lI', 'FillJitter', 'fl', 'ffl', 'ffi', 'J\u0301\u0323'):
-                        expected = shape(path, text, weight*100, enabled)
-                        actual = shape(static_path, text, weight*100, enabled)
-                        assert actual == expected, (static_path, text, enabled, actual, expected)
+                    # Overlapping contours mislead the autohinter, so statics
+                    # merge the stems, arches and bowls the variable font keeps apart.
+                    for name in ('h', 'm', 'n', 'u'):
+                        assert static['glyf'][name].numberOfContours == 1, (static_path, name)
+                    assert static['glyf']['eight'].numberOfContours == 3, static_path
+                for features in ((), ('ss05',), (SET,)):
+                    for text in ('lJ', 'lI', 'l. l, l: l!', 'FillJitter', 'fl', 'ffl', 'ffi', 'J\u0301\u0323'):
+                        expected = shape(path, text, weight*100, *features)
+                        actual = shape(static_path, text, weight*100, *features)
+                        assert actual == expected, (static_path, text, features, actual, expected)
                 static_fonts.append(static_path.name)
-        result['styles'][style]={'unchanged_upstream_glyphs':len(unchanged),'alternate_glyphs':len(mapping),
-            'capital_spacing_addition':build.SS05_CAPITAL_SPACING,
-            'capital_spacing_pairs':['l.ss05 J', 'l.ss05 I.ss05'],
-            'ss05_ligatures':{'fl':'f + l.ss05', 'ffl':'f_f + l.ss05', 'ffi':'upstream'},
+        result['styles'][style]={'unchanged_upstream_glyphs':len(unchanged),'alternate_set':SET,'alternate_glyphs':len(mapping),
+            'capital_spacing_addition':build.CAPITAL_SPACING,
+            'capital_spacing_pairs':[f'l{build.SUFFIX} J', f'l{build.SUFFIX} I.ss05'],
+            'upstream_tail_spacing_addition':build.UPSTREAM_TAIL_SPACING,
+            'upstream_tail_glyphs':tails,
+            'ligatures':{'fl':f'f + l{build.SUFFIX}', 'ffl':f'f_f + l{build.SUFFIX}', 'ffi':'upstream'},
             'validated_static_fonts':static_fonts,
             'static_hinting_options':build.HINT_OPTIONS,
             'punctuation_curve_weights':list(range(100,901,100)), 'outline_weights':sorted(set(range(100,901,100)) | {250,550,850}), 'shaping_weights':list(range(100,901,50))}

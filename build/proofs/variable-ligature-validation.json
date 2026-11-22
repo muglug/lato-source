@@ -2,19 +2,38 @@
   "status": "passed",
   "styles": {
     "Upr": {
-      "unchanged_upstream_glyphs": 3042,
+      "unchanged_upstream_glyphs": 3055,
+      "alternate_set": "ss09",
       "alternate_glyphs": 117,
       "capital_spacing_addition": {
         "J": 60,
         "I.ss05": 40
       },
       "capital_spacing_pairs": [
-        "l.ss05 J",
-        "l.ss05 I.ss05"
+        "l.ss09 J",
+        "l.ss09 I.ss05"
       ],
-      "ss05_ligatures": {
-        "fl": "f + l.ss05",
-        "ffl": "f_f + l.ss05",
+      "upstream_tail_spacing_addition": {
+        "J": 60,
+        "I.ss05": 40
+      },
+      "upstream_tail_glyphs": [
+        "l.ss05",
+        "lacute.ss05",
+        "lbar.ss05",
+        "lcaron.ss05",
+        "lcircumflexbelow.ss05",
+        "lcommaaccent.ss05",
+        "ldotbelow.ss05",
+        "ldotbelowmacron.ss05",
+        "ldoublebar.ss05",
+        "llinebelow.ss05",
+        "lmiddletilde.ss05",
+        "lslash.ss05"
+      ],
+      "ligatures": {
+        "fl": "f + l.ss09",
+        "ffl": "f_f + l.ss09",
         "ffi": "upstream"
       },
       "validated_static_fonts": [
@@ -89,19 +108,38 @@
       ]
     },
     "Ita": {
-      "unchanged_upstream_glyphs": 3040,
+      "unchanged_upstream_glyphs": 3053,
+      "alternate_set": "ss09",
       "alternate_glyphs": 82,
       "capital_spacing_addition": {
         "J": 60,
         "I.ss05": 40
       },
       "capital_spacing_pairs": [
-        "l.ss05 J",
-        "l.ss05 I.ss05"
+        "l.ss09 J",
+        "l.ss09 I.ss05"
       ],
-      "ss05_ligatures": {
-        "fl": "f + l.ss05",
-        "ffl": "f_f + l.ss05",
+      "upstream_tail_spacing_addition": {
+        "J": 60,
+        "I.ss05": 40
+      },
+      "upstream_tail_glyphs": [
+        "l.ss05",
+        "lacute.ss05",
+        "lbar.ss05",
+        "lcaron.ss05",
+        "lcircumflexbelow.ss05",
+        "lcommaaccent.ss05",
+        "ldotbelow.ss05",
+        "ldotbelowmacron.ss05",
+        "ldoublebar.ss05",
+        "llinebelow.ss05",
+        "lmiddletilde.ss05",
+        "lslash.ss05"
+      ],
+      "ligatures": {
+        "fl": "f + l.ss09",
+        "ffl": "f_f + l.ss09",
         "ffi": "upstream"
       },
       "validated_static_fonts": [

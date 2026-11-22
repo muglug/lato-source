@@ -1,19 +1,27 @@
-# Lato26: upstream Lato 3 with custom ss05
+# Lato26: upstream Lato 3 with custom ss09
 
 The active build is based on `latofonts/lato-source` commit `83bd714f5`
 (Lato 3.100), the latest upstream commit fetched on November 17, 2026.
 Default outlines, substitutions, and kerning come from upstream.
 
-Enable stylistic set **ss05** to use our revised lowercase **l, a, and e**,
-including accented and related forms. Capital **J** retains its original
-uncapped outline. The `lJ` pair gains **60 font units** (0.03 em) and barred
-`lI` gains **40 font units** (0.02 em) of spacing with ss05 enabled,
-across upright and italic weights.
-Individual glyph advances remain unchanged. The existing `l.ss05` is replaced
-with our tailed `l`; upstream’s other ss05 alternates, including capital I, remain.
-With ss05 enabled, `fl` shapes as `f` + `l.ss05` and `ffl` as `ff` + `l.ss05`,
-matching webapp v3. Default ligatures and `ffi` remain unchanged.
-Custom spacing applies only to pairs involving the custom alternates.
+Enable stylistic set **ss09** to use our revised lowercase **l, a, and e**,
+including accented and related forms. The set stands alone: it also carries
+upstream’s other ss05 alternates, including the barred capital I, and gives
+the same result whether or not ss05 is enabled with it. Upstream’s italic
+already uses ss08. Capital **J** retains its original uncapped outline. With
+ss09 enabled, the `lJ` pair gains **60 font units** (0.03 em) and barred `lI`
+gains **40 font units** (0.02 em) of spacing, across upright and italic
+weights. Individual glyph advances remain unchanged. `fl` shapes as `f` +
+`l.ss09` and `ffl` as `ff` + `l.ss09`; default ligatures and `ffi` remain
+unchanged.
+
+Stylistic set **ss05** keeps upstream’s glyphs, including its longer-tailed
+`l`. Only the spacing after that `l` changes: the same weight-dependent
+allowance before punctuation as our own `l`, 60 font units before `J`, and
+40 before the barred `I`.
+
+Custom spacing applies only to pairs involving the custom alternates or
+upstream’s tailed `l`.
 The family retains the name **Lato26** to distinguish the modified release.
 
 Carlito26 Light and Light Italic retain their original lowercase designs from
@@ -32,6 +40,16 @@ To update only static TrueType hints and the desktop archive, preserving the
 compiled outlines, run `.venv/bin/python tools/47_build_upstream_ss05.py --rehint-only`.
 This also synchronizes the editable Glyphs export settings; variable fonts and
 CFF OTFs are unchanged.
+To rebuild the static TTFs and OTFs and the desktop archive from the existing
+variable fonts, run `.venv/bin/python tools/47_build_upstream_ss05.py --statics-only`.
+
+To carry the ss05 spacing and the ss09 alternates into the webapp's own Lato v3
+WOFF2 files, run
+`.venv/bin/python tools/54_build_webapp_fonts.py spacing|forms --webapp-fonts DIR --output DIR`.
+`spacing` adds only the kerning after upstream's tailed `l`; `forms` also adds
+the ss09 glyphs, substitutions, kerning, and mark anchors, then hints the file
+again with the options that reproduce its existing hints. Everything else in
+the webapp files is kept, and both stages check that.
 
 Compare the original and current `lJ`/`lI` spacing (+60/+40 units) using
 `.venv/bin/python tools/49_proof_ss05_j.py`.
@@ -73,7 +91,7 @@ NumPy, openstep-plist, typing_extensions, Brotli, uharfbuzz, and
 `ttfautohint-py==0.6.1` (native ttfautohint 1.8.4.16).
 
 - `sources/Lato26-Upright.glyphs` and `Lato26-Italic.glyphs`: editable sources,
-  with upstream defaults and the custom ss05 alternates at four masters.
+  with upstream defaults and the custom ss09 alternates at four masters.
 - `sources/Lato3*2M.vfj`: pristine upstream FontLab sources.
 - `build/Lato26-Desktop.zip`: nine weights, upright and italic, TTF and OTF.
 - `build/Lato26-Variable.zip`: upright and italic variables, weight 100–900.
@@ -81,10 +99,16 @@ NumPy, openstep-plist, typing_extensions, Brotli, uharfbuzz, and
   alternate-outline, and kerning checks.
 
 Static TTFs are freshly hinted for their compiled outlines; variable fonts are
-unhinted. The static recipe uses default `qsq` stem fitting plus
+unhinted. Static TTFs and OTFs merge the overlapping contours that the variable
+fonts keep for interpolation, because ttfautohint reads overlaps as extra
+stems: the waist of `8` clots, and gaps open where the arches of `h`, `m`, and
+`u` meet their stems. `tools/static_overlaps.py` checks every merged glyph
+against its original shape and keeps the original contours where skia-pathops
+gets it wrong, currently a few tone-letter ligatures in Thin, Semibold, and
+Bold. The static recipe uses default `qsq` stem fitting plus
 `--fallback-script=latn`, without the former Windows compatibility zones.
-Latin fallback gives unencoded ss05 alternates Latin reference stem widths;
-without it, the Bold `e.ss05` crossbar becomes too thin at 18px.
+Latin fallback gives unencoded alternates Latin reference stem widths;
+without it, the Bold `e.ss09` crossbar becomes too thin at 18px.
 The editable Glyphs export settings use the same recipe.
 The published specimen ships these hinted static TTFs at all nine weights,
 upright and italic, rather than the unhinted variable builds. Its refresh script
@@ -97,8 +121,11 @@ active pipeline. The Lato 2.015 rebase files and the notes below are historical.
 The sample site enables the custom forms explicitly:
 
 ```css
-font-feature-settings: "ss05" 1;
+font-feature-settings: "ss09" 1;
 ```
+
+The proof tools 49–53 and their saved output still enable ss05, which now shows
+upstream’s forms rather than ours.
 
 ## Historical 3.100 project notes
 
