@@ -1,0 +1,1265 @@
+#!/usr/bin/env python3
+"""Build Lato26 Mono from the Lato26 variable fonts.
+
+The recipe follows what 55_measure_mono_references.py found in Roboto ->
+Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.json):
+
+  * every spacing glyph sits in a 0.6 em cell; heights do not change
+  * a glyph is refitted to the ink width its sans width maps to, and the space
+    left over is split much as its side bearings were
+  * a squeezed or widened glyph keeps its stroke weights: the form changes
+    width, the strokes do not. Scaling alone would thin the stems of M to two
+    thirds and fatten those of f by half. Instead the x coordinates come from
+    a heavier (or lighter) point on Lato's weight axis than the y coordinates.
+    That point is found per glyph by measuring the stroke thickness of the
+    fitted outline itself until it matches the glyph at the weight asked for.
+    The horizontal strokes live in the y coordinates and are never touched,
+    so the crossbar of f or t keeps its weight and its proportion to the stem
+  * a glyph made only of diagonals (W, v, x) takes x and y from the same
+    heavier weight: mixing two weights would pull the edges of its strokes
+    out of parallel, and it has no horizontal stroke to protect
+  * the narrow stem letters are redrawn with serif bars. Lato already has the
+    forms: stylistic set ss05 carries a barred capital I and a tailed l. Here
+    they are the defaults; l shares the fitted t foot and l, i and j gain
+    a left-pointing bar. J has a left-only cap bar and a hook from the single-storey g
+  * a and e take the revised forms of Lato26's stylistic set ss09
+  * g takes Lato's single-storey form from ss04
+  * Lato's stylistic sets, and the alternates only they reached, are dropped.
+    The mono has one set of its own: ss01, the double-storey g
+  * H, M, N and U, the capitals that reach the edges of the box, are set to
+    exactly the width Roboto Mono gives them at each weight; so is r, which
+    both references widen and IBM Plex Mono much more than Roboto Mono
+  * across the weights a letter widens or narrows as the same letter of
+    Roboto Mono does, so that the two families keep step from Thin to Bold
+  * descenders are drawn down to the depth of Roboto Mono's; Lato's are
+    shallower and look tight in a mono. This is the one height that changes
+  * every printable ASCII character is shifted so that its ink balances,
+    left to right, where Roboto Mono's does
+  * full stops, commas, colons and semicolons are enlarged
+  * ASCII punctuation and symbols are centred where Roboto Mono has them, and
+    take its size wherever size is form and not the thickness of a stroke
+  * kerning and ligatures are removed
+
+Outlines are computed from the masters of the variable font, so the same code
+makes every weight, upright and italic.
+"""
+import argparse
+from collections import ChainMap
+from copy import copy
+import importlib
+import json
+import math
+import re
+import string
+import sys
+import unicodedata
+from typing import NamedTuple, Optional
+from array import array
+from pathlib import Path
+
+import numpy as np
+import pyclipper
+from fontTools import subset  # noqa: F401  (adds subset_feature_tags to GSUB/GPOS)
+from fontTools.misc.fixedTools import otRound
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables import otBase, otTables, ttProgram
+from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
+from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
+from fontTools.varLib.models import normalizeValue, piecewiseLinearMap
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+FAMILY = 'Lato26 Mono'
+# The references stop at Bold as well: past it there is no heavier master to
+# take the stems of a squeezed M from.
+WEIGHTS = {'Thin': 200, 'Light': 300, 'Regular': 400, 'Medium': 500, 'Semibold': 600, 'Bold': 700}
+DROPPED_FEATURES = {'kern', 'liga', 'dlig'}
+# Lato's stylistic sets and alternate menus are not carried over: the mono
+# makes its choices (below) and offers one option of its own.
+STYLISTIC = re.compile(r'ss\d\d|salt|aalt')
+
+# Letters redrawn with bars. Each entry names the glyph whose stem contour is
+# looked for, and the simple glyphs it is looked for in; composites built on
+# them follow. The lists are explicit because the same stem also stands in
+# Cyrillic and Greek letters that must not gain a bar.
+STEM_LETTERS = [
+    # (kind, glyph holding the stem contour, glyphs to redraw)
+    ('serif', 'I', ['Iota', 'I-cy', 'Palochka-cy', 'Istroke']),
+    ('flag+foot', 'idotless', ['i', 'idotless', 'istroke', 'i-cy']),
+    ('flag+hook', 'jdotless', ['j', 'jdotless', 'jdotlessstroke', 'je-cy']),
+    ('flag+tail', 'l.ss05', ['l', 'l.ss05', 'lslash.ss05', 'lcaron.ss05']),
+    ('flag+tail', 'l.ss09', ['l.ss09', 'lbelt.ss09', 'lcaron.ss09', 'lslash.ss09']),
+]
+# Lato has no zero that can be told from O, and both references add one. The
+# dot is Lato's own full stop, drawn tall, in the middle of the counter.
+DOTTED_ZEROS = ['zero', 'zero.lnum_pnum', 'zero.onum_pnum', 'zero.onum_tnum']
+# Plain glyphs that take the outline of their alternate in every master, so
+# that letters composed on them (Cyrillic Yi on I, l with middle dot on l)
+# are redrawn too.
+REPLACED = {'I': 'I.ss05', 'l': 'l.ss05'}
+# Lato's stylistic sets whose forms are the mono defaults, each with the glyph
+# name prefixes it leaves alone:
+#   ss04  Lato's single-storey g
+#   ss05  Lato's barred I and tailed l
+#   ss09  Lato26's revised a and e, with everything built on them; not its
+#         shorter-tailed l or its fl ligatures: the mono l is the ss05 one
+DEFAULT_SETS = {'ss04': (), 'ss05': (), 'ss09': ('l', 'f_')}
+# The one option the mono offers: Lato's ss04 turned round, as (new tag, name).
+OPTIONS = {'ss04': ('ss01', 'Double-storey g')}
+MAX_ZONE_STRETCH = 1.6  # Longest a tail or hook is drawn out to match the references.
+DOTS = ['period', 'comma', 'colon', 'semicolon', 'periodcentered']  # enlarged; the references leave quotes alone
+EDGE = 2  # Units kept clear of the cell's sides when a glyph is shifted to balance.
+LONG = 1.6  # A stroke-thick shape this much longer than it is wide is a stroke lying that way.
+NAMED = {'f': 'f', 't': 't'}  # reference character -> Lato glyph refitted to its width
+DESCENDING = 'gjpqy'  # as in 55_measure_mono_references.py
+DEEP = 0.6  # A lowercase letter reaching this share of the deepest descender has a descender.
+SKIPPED = 'Iiljftr'  # as in 55_measure_mono_references.py: not part of a family's mean widths
+STRIDE = 0.1  # Step along the weight axis, in its own units, when looking for the right x weight.
+UPRIGHT = 8  # How strongly upright edges outweigh leaning ones in a glyph's stroke thickness.
+LEVEL = 0.6  # An upward scanline meets a stroke lying nearer level than upright at this lean or more.
+STEMLESS = 0.6  # A glyph whose typical stroke is this much of its width has no stems to keep.
+NARROW = 1.6  # A glyph no wider than this many stems is a bare stroke: it is not refitted.
+TALL = 0.6  # Share of the x-height a glyph must reach to count as a letter-sized shape.
+ACCENT_AREA = 0.35  # A component this small beside the first one is an accent.
+
+
+# --------------------------------------------------------------------------
+# The weight axis
+
+
+class Axis:
+    """Weight in the font's own interpolation space, where masters are linear."""
+
+    def __init__(self, vf):
+        axis = vf['fvar'].axes[0]
+        assert axis.axisTag == 'wght' and len(vf['fvar'].axes) == 1
+        self.triple = (axis.minValue, axis.defaultValue, axis.maxValue)
+        self.warp = vf['avar'].segments['wght'] if 'avar' in vf else {-1: -1, 0: 0, 1: 1}
+        peaks = {-1.0, 0.0, 1.0}
+        for variations in vf['gvar'].variations.values():
+            peaks.update(v.axes['wght'][1] for v in variations)
+        self.peaks = np.array(sorted(peaks))
+
+    def position(self, weight):
+        return piecewiseLinearMap(normalizeValue(weight, self.triple), self.warp)
+
+    def weight(self, position):
+        value = piecewiseLinearMap(position, {v: k for k, v in self.warp.items()})
+        low, default, high = self.triple
+        return default+value*((high-default) if value > 0 else (default-low))
+
+    def at(self, data, position):
+        """Rows of `data` are masters; interpolate (or extrapolate) between them."""
+        peaks = self.peaks
+        i = int(np.clip(np.searchsorted(peaks, position)-1, 0, len(peaks)-2))
+        t = (position-peaks[i])/(peaks[i+1]-peaks[i])
+        return data[i]+t*(data[i+1]-data[i])
+
+
+# --------------------------------------------------------------------------
+# Redrawing the stem letters in each master
+
+
+def read(glyph):
+    """Contours of a simple glyph as [points (n, 2), flags]."""
+    points = np.array(glyph.coordinates, float).reshape(-1, 2)
+    flags = list(glyph.flags)
+    contours, start = [], 0
+    for end in glyph.endPtsOfContours:
+        contours.append([points[start:end+1].copy(), flags[start:end+1]])
+        start = end+1
+    return contours
+
+
+def write(glyph, contours):
+    glyph.coordinates = GlyphCoordinates([tuple(p) for points, _ in contours for p in points.tolist()])
+    glyph.flags = array('B', [f for _, flags in contours for f in flags])
+    ends, total = [], 0
+    for points, _ in contours:
+        total += len(points)
+        ends.append(total-1)
+    glyph.endPtsOfContours = ends
+    glyph.numberOfContours = len(contours)
+
+
+def upright(points, slant):
+    result = points.copy()
+    result[:, 0] -= result[:, 1]*slant
+    return result
+
+
+def slanted(points, slant):
+    result = points.copy()
+    result[:, 0] += result[:, 1]*slant
+    return result
+
+
+def bar(left, right, bottom, top, slant):
+    """A clockwise rectangle, sheared to the italic angle."""
+    return [slanted(np.array([[left, bottom], [left, top], [right, top], [right, bottom]], float), slant), [1]*4]
+
+
+def matching_contours(glyph, stem):
+    """Indices of the contours that are `stem` moved sideways."""
+    found = []
+    for index, (points, _) in enumerate(read(glyph)):
+        if len(points) == len(stem):
+            moved = points-stem
+            if np.abs(moved-moved[0]).max() <= 2 and abs(moved[0][1]) <= 2:
+                found.append(index)
+    return found
+
+
+def replace_plain(font, slant):
+    """Give each plain stem letter its alternate's outline, stem on stem."""
+    glyf = font['glyf']
+    for plain, alternate in REPLACED.items():
+        contours = read(glyf[alternate])
+        stem = upright(contours[0][0], slant)
+        head = stem[stem[:, 1] > stem[:, 1].max()-2]
+        shift = upright(read(glyf[plain])[0][0], slant)[:, 0].min()-head[:, 0].min()
+        for contour in contours:
+            contour[0][:, 0] += shift
+        write(glyf[plain], contours)
+
+
+def plan_edits(default):
+    """Decide, on the default master, which contours of which glyphs are redrawn."""
+    glyf = default['glyf']
+    plan, origin = [], {}
+    for kind, source, names in STEM_LETTERS:
+        if source not in glyf:
+            continue
+        stem = read(glyf[source])[0][0]
+        for name in names:
+            if name not in glyf or glyf[name].isComposite():
+                continue
+            indices = matching_contours(glyf[name], stem)
+            if indices:
+                plan.append((kind, name, indices))
+                origin[name] = (source, indices[0])
+    return plan, origin
+
+
+def edit_master(font, plan, model, slant):
+    """Redraw the stem letters of one master, in place."""
+    glyf = font['glyf']
+    em = font['head'].unitsPerEm
+    cap = [upright(points, slant) for points, _ in read(glyf['I.ss05'])]
+    cap_stem = np.ptp(cap[0][:, 0])
+    cap_bar = np.ptp(cap[1][:, 1])
+    lower_stem = np.ptp(upright(read(glyf['idotless'])[0][0], slant)[:, 0])
+    # The bars added to i, j and l are as heavy as Lato's own lowercase
+    # crossbars, so that bar and stem stand in the proportion they do in f and t.
+    lower_bar = np.mean([stem_and_bar(font, name)[1] for name in 'ft'])
+    widths, bars = model['named_ink_width'], model['bars']
+
+    # Capital I: Lato's own barred form, its bars drawn out to the reference width.
+    half = widths['I']*em/2
+    for name in ('I.ss05', 'I'):
+        contours = read(glyf[name])
+        centre = upright(contours[0][0], slant)[:, 0].mean()
+        for index in (1, 2):
+            points = upright(contours[index][0], slant)
+            points[:, 0] = np.where(points[:, 0] < centre, centre-half, centre+half)
+            contours[index][0] = slanted(points, slant)
+        write(glyf[name], contours)
+
+    dot, dot_flags = read(glyf['period'])[0]
+    dot = upright(dot, slant)
+    dot -= (dot.max(axis=0)+dot.min(axis=0))/2
+    wide = 0.6*cap_stem+0.04*em
+    dot *= [wide/np.ptp(dot[:, 0]), 1.7*wide/np.ptp(dot[:, 1])]
+    for name in DOTTED_ZEROS:
+        contours = read(glyf[name])
+        assert len(contours) == 2, name
+        counter = min((upright(points, slant) for points, _ in contours), key=lambda points: np.ptp(points[:, 0]))
+        middle = (counter.max(axis=0)+counter.min(axis=0))/2
+        write(glyf[name], contours+[[slanted(dot+middle, slant), list(dot_flags)]])
+
+    lean = (bars['i']['bottom'][0]-bars['i']['bottom'][1])/2*em  # the foot reaches a little further left
+    reach = (widths['i']*em-lower_stem)/2
+    flag = reach+lean
+    for kind, name, indices in plan:
+        contours = read(glyf[name])
+        added = []
+        for index in indices:
+            points = upright(contours[index][0], slant)
+            top = points[:, 1].max()
+            head = points[points[:, 1] > top-2]  # the flat top of the stem
+            left, right, bottom = head[:, 0].min(), head[:, 0].max(), points[:, 1].min()
+            if kind == 'serif':
+                middle = (left+right)/2
+                added += [bar(middle-half, middle+half, top-cap_bar, top, slant),
+                          bar(middle-half, middle+half, bottom, bottom+cap_bar, slant)]
+            elif kind == 'flag+foot':
+                added += [bar(left-flag, right, top-lower_bar, top, slant),
+                          bar(left-flag, right+reach-lean, bottom, bottom+lower_bar, slant)]
+            elif kind == 'flag+hook':
+                # Draw the hook out to the left, then match the bar to it.
+                hook = left-points[:, 0].min()
+                stretch = min(MAX_ZONE_STRETCH, bars['j']['bottom'][0]*em/hook)
+                points[:, 0] = np.where(points[:, 0] < left, left-(left-points[:, 0])*stretch, points[:, 0])
+                added.append(bar(left-min(bars['j']['top'][0]*em, hook*stretch), right, top-lower_bar, top, slant))
+            elif kind == 'flag+tail':
+                added.append(bar(left-flag, right, top-lower_bar, top, slant))
+            contours[index][0] = slanted(points, slant)
+        write(glyf[name], contours+added)
+
+
+# --------------------------------------------------------------------------
+# Master outlines
+
+
+class Outline:
+    """One glyph across the masters: x is held upright, slant removed."""
+
+    def __init__(self, x, y, ends, flags, advance):
+        self.x, self.y, self.ends, self.flags, self.advance = x, y, ends, flags, advance
+        # Where the outline can reach its edges: on-curve points, and the
+        # midpoints TrueType implies between two off-curve points.
+        on = np.array(flags, bool)
+        keep, pairs, start = list(np.nonzero(on)[0]), [], 0
+        for end in ends:
+            for i in range(start, end+1):
+                j = start if i == end else i+1
+                if not on[i] and not on[j]:
+                    pairs.append((i, j))
+            start = end+1
+        if pairs:
+            a, b = np.array(pairs).T
+            self.edge = np.concatenate([x[:, keep], (x[:, a]+x[:, b])/2], axis=1)
+            self.rise = np.concatenate([y[:, keep], (y[:, a]+y[:, b])/2], axis=1)
+        else:
+            self.edge, self.rise = x[:, keep], y[:, keep]
+
+    @property
+    def empty(self):
+        return not self.edge.shape[1]
+
+
+def polylines(x, y, ends, flags):
+    """Flatten TrueType contours to closed polylines."""
+    result, start = [], 0
+    for end in ends:
+        points = [((x[i], y[i]), flags[i]) for i in range(start, end+1)]
+        start = end+1
+        full = []
+        for i, (point, on) in enumerate(points):
+            after, after_on = points[(i+1) % len(points)]
+            full.append((point, on))
+            if not on and not after_on:
+                full.append((((point[0]+after[0])/2, (point[1]+after[1])/2), 1))
+        first = next((i for i, (_, on) in enumerate(full) if on), None)
+        if first is None:
+            continue
+        full = full[first:]+full[:first]+[full[first]]
+        line, i = [full[0][0]], 1
+        while i < len(full):
+            point, on = full[i]
+            if on:
+                line.append(point)
+                i += 1
+                continue
+            a, b = line[-1], full[i+1][0]
+            for t in (0.25, 0.5, 0.75, 1.0):
+                u = 1-t
+                line.append((u*u*a[0]+2*u*t*point[0]+t*t*b[0], u*u*a[1]+2*u*t*point[1]+t*t*b[1]))
+            i += 2
+        result.append(np.array(line))
+    return result
+
+
+def ink_runs(lines, level, axis):
+    """Runs of ink along a horizontal (axis 1) or vertical (axis 0) line."""
+    a = np.concatenate([line[:-1] for line in lines])
+    b = np.concatenate([line[1:] for line in lines])
+    other = 1-axis
+    crossing = (np.minimum(a[:, axis], b[:, axis]) <= level) & (level < np.maximum(a[:, axis], b[:, axis]))
+    p, q = a[crossing], b[crossing]
+    at = p[:, other]+(level-p[:, axis])/(q[:, axis]-p[:, axis])*(q[:, other]-p[:, other])
+    order = np.argsort(at)
+    runs, inside, entered = [], False, 0.0
+    for position, count in zip(at[order], np.cumsum(np.sign(q[:, axis]-p[:, axis])[order])):
+        if count and not inside:
+            inside, entered = True, position
+        elif not count and inside:
+            inside = False
+            runs.append((entered, position))
+    return runs
+
+
+def stem_and_bar(font, name):
+    """Exact thickness, in font units, of a letter's main stroke and of the
+    bar on its left (the crossbar of f and t, the bar of i, j and l), read
+    off the outline. The bar is None where there is none."""
+    glyf = font['glyf']
+    coordinates, ends, flags = glyf[name].getCoordinates(glyf)
+    points = np.array(coordinates, float).reshape(-1, 2)
+    slant = math.tan(math.radians(-font['post'].italicAngle))
+    x_height = font['OS/2'].sxHeight
+    lines = polylines(points[:, 0]-points[:, 1]*slant, points[:, 1], list(ends), [f & 1 for f in flags])
+    low = name.split('.')[0] in ('r', 'n', 'm', 'h', 'k', 'H', 'M', 'N', 'K')  # measured under arms and arches
+    stem = ink_runs(lines, (0.2 if low else 0.45)*x_height+0.3, 1)[0]
+    left = min(line[:, 0].min() for line in lines)
+    bars = []
+    for share in (0.3, 0.4, 0.5, 0.6, 0.7):
+        bars += [b-a for a, b in ink_runs(lines, left+share*(stem[0]-left)+0.3, 0) if a > 0.6*x_height]
+    return stem[1]-stem[0], float(np.median(bars)) if bars else None
+
+
+def centre_of_mass(paths):
+    """x where the ink of a shape balances: the centroid of its filled area,
+    overlapping contours merged first."""
+    clipper = pyclipper.Pyclipper()
+    clipper.AddPaths([[(round(x*16), round(y*16)) for x, y in path] for path in paths if len(path) > 2],
+                     pyclipper.PT_SUBJECT, True)
+    area = moment = 0.0
+    for path in clipper.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO):
+        x, y = np.array(path, float).T/16
+        cross = x*np.roll(y, -1)-np.roll(x, -1)*y
+        area += cross.sum()/2
+        moment += ((x+np.roll(x, -1))*cross).sum()/6
+    return moment/area
+
+
+class Scan:
+    """Runs of ink along scanlines through the middle of an outline whose y
+    coordinates are settled, for any x coordinates: used to try one fit after
+    another. Pass the coordinates the other way round to scan upwards."""
+
+    def __init__(self, ya, yb, margin=0.2):
+        low, high = min(ya.min(), yb.min()), max(ya.max(), yb.max())
+        self.levels = []
+        for level in np.linspace(low+margin*(high-low), high-margin*(high-low), 9)+0.37:
+            crossing = np.nonzero((np.minimum(ya, yb) <= level) & (level < np.maximum(ya, yb)))[0]
+            if len(crossing):
+                rise = yb[crossing]-ya[crossing]
+                self.levels.append((crossing, (level-ya[crossing])/rise, rise))
+
+    def runs(self, xa, xb):
+        """(length, lean of the edge entered, lean of the edge left) per run;
+        the lean is 1 for an edge square to the scanline."""
+        found = []
+        for crossing, share, rise in self.levels:
+            run = xb[crossing]-xa[crossing]
+            at = xa[crossing]+share*run
+            lean = np.abs(rise)/np.hypot(run, rise)
+            order = np.argsort(at)
+            winding = np.cumsum(np.sign(rise)[order])
+            inside, entered = False, 0
+            for i, count in zip(order, winding):
+                if count and not inside:
+                    inside, entered = True, i
+                elif not count and inside:
+                    inside = False
+                    found.append((at[i]-at[entered], lean[entered], lean[i]))
+        return found
+
+    def thickness(self, xa, xb):
+        """Typical stroke thickness. Each run is turned to the thickness
+        across the stroke by the lean of its edges, so that a diagonal counts
+        by its true thickness. Runs between upright edges weigh most: where a
+        glyph has stems they speak for it, and the sides of a bowl count at
+        their thickest. The median leaves out crossbars and joins."""
+        runs = self.runs(xa, xb)
+        if not runs:
+            return None
+        length, a, b = np.array(runs).T
+        across, weight = length*(a+b)/2, (a*b)**UPRIGHT
+        order = np.argsort(across)
+        heap = np.cumsum(weight[order])
+        return float(across[order][np.searchsorted(heap, heap[-1]/2)])
+
+
+def load_masters(vf, axis, slant, pivot):
+    """Instantiate each master, redraw its stem letters, and flatten every glyph.
+
+    Italics are held upright about `pivot`, half the x-height, so that a glyph
+    centred in the cell stays centred where the eye reads it once slanted."""
+    fonts = [instantiateVariableFont(vf, {'wght': axis.weight(p)}, inplace=False,
+                                     overlap=OverlapMode.KEEP_AND_DONT_SET_FLAGS) for p in axis.peaks]
+    default = fonts[int(np.nonzero(axis.peaks == 0)[0][0])]
+    for font in fonts:
+        replace_plain(font, slant)
+    plan, origin = plan_edits(default)
+    # Where each redrawn stem stood before the edit, to line glyphs up on it later.
+    stems = {name: np.array([upright(read(f['glyf'][name])[index][0], slant)[:, 0].min() for f in fonts])
+             for name, (source, index) in origin.items()}
+    for font in fonts:
+        edit_master(font, plan, MODEL, slant)
+
+    tables = [font['glyf'] for font in fonts]
+    outlines = {}
+    for name in vf.getGlyphOrder():
+        advances = np.array([font['hmtx'][name][0] for font in fonts], float)
+        outlines[name] = master_outline(name, tables, advances, slant, pivot)
+    tails = {name: indices for kind, name, indices in plan if kind == 'flag+tail'}
+    return fonts, default, outlines, origin, stems, tails
+
+
+def master_outline(name, tables, advances, slant, pivot):
+    xs, ys = [], []
+    for table in tables:
+        coordinates, ends, flags = table[name].getCoordinates(table)
+        points = np.array(coordinates, float).reshape(-1, 2)
+        xs.append(points[:, 0]-(points[:, 1]-pivot)*slant)
+        ys.append(points[:, 1])
+    outline = Outline(np.array(xs), np.array(ys), list(ends), [f & 1 for f in flags], advances)
+    # The outline as line segments, master by master: flattening is
+    # linear, so segments interpolate exactly as the points do.
+    lines = [polylines(x, y, outline.ends, outline.flags) for x, y in zip(outline.x, outline.y)]
+    if lines[0]:
+        start = np.array([np.concatenate([line[:-1] for line in master]) for master in lines], np.float32)
+        end = np.array([np.concatenate([line[1:] for line in master]) for master in lines], np.float32)
+        outline.segments = start[:, :, 0], end[:, :, 0], start[:, :, 1], end[:, :, 1]
+        outline.paths = np.cumsum([len(line)-1 for line in lines[0]])[:-1]  # where one contour's segments end
+    else:
+        outline.segments = None
+    return outline
+
+
+def hook_segment(points, flags, level):
+    """The continuous run below a cut across the two straight sides of a stem."""
+    below = points[:, 1] < level
+    starts = np.flatnonzero(below & ~np.roll(below, 1))
+    if len(starts) != 1:
+        raise ValueError('Expected one hook below the stem cut')
+    indices = (starts[0]+np.arange(below.sum())) % len(points)
+    return points[indices].copy(), [flags[i] for i in indices]
+
+
+def cap_j(glyf, name, slant, em):
+    """Bring the single-storey g hook up to J's baseline and cap stem weight."""
+    points = upright(read(glyf[name])[0][0], slant)
+    top = points[:, 1].max()
+    head = points[points[:, 1] == top, 0]
+    left, right = head.min(), head.max()
+    donor, flags = read(glyf['g.salt'])[0]
+    hook, flags = hook_segment(upright(donor, slant), flags, 0.16*em)
+    outer, inner = hook[0, 0], hook[-1, 0]
+    # Keep a cap-weight stem, extending the curved part left of its inner edge.
+    x = hook[:, 0]
+    reach = max(inner-x.min(), left-points[:, 0].min()+0.09*em)
+    hook[:, 0] = left + np.where(x < inner, (x-inner)*reach/(inner-x.min()),
+                                 (x-inner)*(right-left)/(outer-inner))
+    hook[:, 1] = points[:, 1].min()+(hook[:, 1]-hook[:, 1].min())*(right-left)/(outer-inner)
+    contour = np.vstack(([right, top], hook, [left, top]))
+    thickness = np.ptp(read(glyf['I.ss05'])[1][0][:, 1])
+    return [[slanted(contour, slant), [1, *flags, 1]],
+            bar(left-0.17*em, right, top-thickness, top, slant)]
+
+
+def redraw_tails(fitter, fonts, tails, weight):
+    """Use the finished t foot at this weight, before placing l and its accents."""
+    t = fitter.outlines['t']
+    pos, rise, scale = fitter.own('t', weight)
+    points = np.column_stack((fitter.axis.at(t.x, pos)*scale, fitter.axis.at(t.y, rise)))
+    end = t.ends[0]+1  # the second contour is the crossbar
+    foot, flags = hook_segment(points[:end], t.flags[:end], 0.55*fitter.x_height)
+    foot[:, 0] -= (foot[0, 0]+foot[-1, 0])/2
+    tables = []
+    for font in fonts:
+        glyf = font['glyf']
+        changed = {}
+        for name, indices in tails.items():
+            contours = read(glyf[name])
+            for i in indices:
+                stem = upright(contours[i][0], fitter.slant)
+                top = stem[:, 1].max()
+                head = stem[stem[:, 1] == top, 0]
+                left, right = head.min(), head.max()
+                contour = np.vstack(([left, top], [right, top], foot+[(left+right)/2, 0]))
+                contours[i] = [slanted(contour, fitter.slant), [1, 1, *flags]]
+            changed[name] = copy(glyf[name])
+            write(changed[name], contours)
+        for name in ('J', 'Je-cy'):
+            changed[name] = copy(glyf[name])
+            write(changed[name], cap_j(glyf, name, fitter.slant, fitter.em))
+        tables.append(ChainMap(changed, glyf))
+
+    # Flatten through the revised bases, including nested accents and digraphs.
+    affected = set(tables[0].maps[0])
+    glyf = fonts[0]['glyf']
+    composites = {n: set(glyf[n].getComponentNames(glyf)) for n in fitter.outlines if glyf[n].isComposite()}
+    while more := {n for n, parts in composites.items() if n not in affected and parts & affected}:
+        affected.update(more)
+    for name in affected:
+        fitter.outlines[name] = master_outline(name, tables, fitter.outlines[name].advance, fitter.slant, fitter.pivot)
+
+
+def bases(default, fonts, outlines, origin, stems, marks, twins):
+    """Glyphs that take their fit from another: a letter with accents follows
+    the bare letter, so that its base comes out identical."""
+    glyf = default['glyf']
+    follow = {}
+    for name in default.getGlyphOrder():
+        glyph = glyf[name]
+        if glyph.isComposite():
+            first = glyph.components[0]
+            base = outlines[first.glyphName]
+            if (first.glyphName in marks or base.empty or hasattr(first, 'transform')
+                    or any(f['glyf'][name].components[0].y for f in fonts)):
+                continue
+            area = np.ptp(base.edge[1])*np.ptp(base.rise[1])
+            if all(c.glyphName in marks or outlines[c.glyphName].empty
+                   or np.ptp(outlines[c.glyphName].edge[1])*np.ptp(outlines[c.glyphName].rise[1]) < ACCENT_AREA*area
+                   for c in glyph.components[1:]):
+                follow[name] = (first.glyphName, np.array([f['glyf'][name].components[0].x for f in fonts], float),
+                                len(base.flags))
+        elif name in origin and origin[name][0] != name and origin[name][0] in origin:
+            source = origin[name][0]
+            follow[name] = (source, stems[name]-stems[source], None)
+    # A letter drawn exactly as a box capital (Greek Eta and Cyrillic En are
+    # H) keeps step with it.
+    for name, outline in outlines.items():
+        if name in follow or name in twins or glyf[name].isComposite():
+            continue
+        for twin in twins:
+            base = outlines[twin]
+            if outline.ends == base.ends and outline.flags == base.flags:
+                moved = outline.x[1]-base.x[1]
+                if np.abs(moved-moved[0]).max() <= 1 and np.abs(outline.y[1]-base.y[1]).max() <= 1:
+                    follow[name] = (twin, outline.x[:, 0]-base.x[:, 0], None)
+    return follow
+
+
+# --------------------------------------------------------------------------
+# Fitting a glyph to the cell
+
+
+def kinds(outlines, cmap):
+    """Capital, lowercase or other, for every glyph: alternates take the kind
+    of the encoded glyph they are named after."""
+    encoded = {}
+    for code, name in cmap.items():
+        category = unicodedata.category(chr(code))
+        encoded.setdefault(name, 'upper' if category == 'Lu' else 'lower' if category.startswith('L') else 'other')
+    return {name: encoded.get(name, encoded.get(name.split('.')[0], 'other')) for name in outlines}
+
+
+class Fit(NamedTuple):
+    """How one glyph is fitted at one weight."""
+    position: float  # where on the weight axis x is taken from
+    rise: float  # and y
+    scale: float  # horizontal scale
+    shift: float  # horizontal shift, after scaling
+    # The glyph whose heights y is brought back to when it comes from another
+    # weight, and how many leading points that covers: all of them (None), or
+    # a base letter's, leaving the accents after it at the weight asked for.
+    # No glyph at all for a symbol placed by `lift`.
+    levelled: Optional[tuple]
+    lift: tuple = (1.0, 0.0)  # vertical scale and shift, for symbols set to Roboto Mono's box
+
+
+class Fitter:
+    def __init__(self, axis, outlines, marks, em, x_height, cmap, defaults, composites, slant, pivot):
+        self.axis, self.outlines, self.marks = axis, outlines, marks
+        self.slant, self.pivot = slant, pivot
+        self.em = em
+        self.cell = MODEL['cell']*em
+        self.x_height = x_height
+        # Stroke weight along the axis, for telling bare strokes from letters.
+        self.stem = np.array([(self.thickness(outlines['n'], p)+self.thickness(outlines['H'], p))/2
+                              for p in axis.peaks])
+        self.dot = np.ptp(outlines['period'].edge, axis=1)
+        self.curves = {kind: np.array(curve) for kind, curve in MODEL['ink_width'].items()}
+        self.kinds = kinds(outlines, cmap)
+        skipped = {cmap[ord(ch)] for ch in SKIPPED}
+
+        def letter(ch):  # the form the mono shows for a character
+            return outlines[defaults.get(cmap[ord(ch)], cmap[ord(ch)])]
+
+        # Lato's own mean widths along the axis, the yardsticks its glyphs are read against.
+        self.units = {kind: np.mean([np.ptp(letter(ch).edge, axis=1) for ch in members
+                                     if cmap[ord(ch)] not in skipped], axis=0)
+                      for kind, members in (('upper', string.ascii_uppercase), ('lower', string.ascii_lowercase),
+                                            ('other', string.digits))}
+        self.named = {cmap[ord(ch)]: MODEL['named_ink_width'][ch]*em for ch in NAMED}
+        # H, M, N, U and r are set to Roboto Mono's width for them at each weight.
+        self.box = {cmap[ord(ch)]: np.array(rows) for ch, rows in MODEL['matched_widths'].items()}
+        # Every printable ASCII character balances, left to right, where Roboto Mono's does.
+        self.masses = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows)
+                       for ch, rows in MODEL['centre_of_mass'].items()}
+        # ASCII punctuation and symbols sit where Roboto Mono puts them.
+        self.symbols = {cmap[ord(ch)]: np.array(rows) for ch, rows in MODEL['symbol_boxes'].items()}
+        self.fixed = {'I.ss05', 'I', 'J', 'Je-cy'} | {name for _, _, names in STEM_LETTERS for name in names}
+        # Descenders: Lato's are shallower than Roboto Mono's and look tight in
+        # the mono, so they are drawn down to Roboto Mono's depth.
+        self.depth = np.array(MODEL['descender'])
+        self.deepest = np.max([self.reach(letter(ch)) for ch in DESCENDING], axis=0)
+        self.deep = {name for name, outline in outlines.items()
+                     if name not in composites and name not in marks and outline.segments is not None
+                     and self.kinds.get(name) == 'lower' and self.reach(outline)[1] >= DEEP*self.deepest[1]
+                     and outline.rise[1].max() >= 0.5*x_height}  # a letter standing on the line, not a mark below it
+        self.widest = MODEL['widest_ink']*em  # at Regular
+        grown = MODEL['weight_growth']
+        self.grows = {}
+        for ch, rows in grown['glyphs'].items():
+            self.grows[cmap[ord(ch)]] = self.grows[defaults.get(cmap[ord(ch)], cmap[ord(ch)])] = np.array(rows)
+        self.grows_kind = {kind: np.array(rows) for kind, rows in grown['kinds'].items()}
+        self.grows_widest = np.array(grown['widest'])
+        # How much of the squeeze the stems give way to, from M, W, m and w.
+        self.give = (1-MODEL['squeezed_vertical_stroke'])/(1-MODEL['squeezed_width'])
+
+    def width(self, outline, position):
+        return np.ptp(self.axis.at(outline.edge, position))
+
+    @staticmethod
+    def reach(outline):
+        """How far below the baseline an outline goes, master by master."""
+        return -np.concatenate(outline.segments[2:], axis=1).min(axis=1)
+
+    def descend(self, y, depth, weight):
+        """Draw a descender down to Roboto Mono's depth. Everything below the
+        baseline is stretched except the lowest band, one stroke thick, which
+        only moves: the foot of a hook keeps its weight."""
+        factor = float(np.interp(self.axis.weight(weight), self.depth[:, 0], self.depth[:, 1]))*self.em/self.axis.at(self.deepest, weight)
+        if factor <= 1:
+            return y
+        drop = depth*(factor-1)
+        body = depth-self.axis.at(self.stem, weight)  # from the baseline down to the lowest band
+        if body < 0.4*depth:
+            return np.where(y < 0, y*factor, y)
+        return np.where(y >= 0, y, np.where(y >= -body, y*(body+drop)/body, y-drop))
+
+    def growth(self, name, weight):
+        """How much wider than at Regular a glyph is drawn at `weight`: what
+        Roboto Mono does for the same letter, or for its kind of glyph."""
+        rows = self.grows.get(name, self.grows_kind[self.kinds.get(name, 'other')])
+        return float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))
+
+    def target(self, name, weight):
+        """Ink width for a glyph at `weight`: its width in the Regular mono,
+        read off the curves from Lato's own Regular proportions, then widened
+        or narrowed with weight as Roboto Mono's letters are. Without that
+        last step a bold y is four fifths the width of Roboto Mono's."""
+        if name in self.box:
+            rows = self.box[name]
+            return float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.em
+        if name in self.named:
+            return self.named[name]*self.growth(name, weight)
+        kind = self.kinds.get(name, 'other')
+        curve = self.curves[kind]
+        width, unit = self.width(self.outlines[name], 0.0), self.axis.at(self.units[kind], 0.0)
+        if width/unit < curve[0, 0]:  # narrower than anything measured: keep the first ratio
+            target = width*curve[0, 1]/curve[0, 0]*self.em/unit
+        else:
+            target = min(self.widest, float(np.interp(width/unit, curve[:, 0], curve[:, 1]))*self.em)
+        # Figures and symbols are squeezed where they must be, never widened:
+        # the references leave them alone, and small forms such as superiors
+        # would otherwise be read as narrow letters.
+        if kind == 'other':
+            target = min(target, width)
+        return target*self.growth(name, weight)
+
+    def thickness(self, outline, weight, position=None, scale=1.0, scan=None):
+        """Stroke thickness with y taken at `weight` and x at `position`."""
+        xa, xb, ya, yb = outline.segments
+        scan = scan or Scan(self.axis.at(ya, weight), self.axis.at(yb, weight))
+        position = weight if position is None else position
+        return scan.thickness(self.axis.at(xa, position)*scale, self.axis.at(xb, position)*scale)
+
+    def barless(self, outline, weight):
+        """True for a glyph none of whose strokes lies nearer level than
+        upright: W, v, N, a slash. An r or a k has no bar, but its arm
+        carries horizontal weight all the same."""
+        xa, xb, ya, yb = (self.axis.at(v, weight) for v in outline.segments)
+        height = max(ya.max(), yb.max())-min(ya.min(), yb.min())
+        runs = Scan(xa, xb, 0.1).runs(ya, yb)
+        return sum(length < 0.4*height and a > LEVEL and b > LEVEL for length, a, b in runs) < 2
+
+    def solve(self, outline, target, weight):
+        """(x position, y position) on the weight axis, such that scaling the
+        glyph to `target` leaves its strokes as thick as they are at `weight`.
+
+        The thickness is measured on the fitted outline itself, not assumed
+        from the stems of the masters: diagonals gain weight at their own
+        rate. A glyph with horizontal strokes keeps its y coordinates, and
+        with them the weight of those strokes. One without has nothing to
+        protect there, and taking x and y from different weights would pull
+        the two edges of each diagonal out of parallel, so it takes both from
+        the same heavier weight."""
+        axis = self.axis
+        if outline.segments is None:
+            return weight, weight
+        width = self.width(outline, weight)
+        scan = Scan(axis.at(outline.segments[2], weight), axis.at(outline.segments[3], weight))
+        now = self.thickness(outline, weight, scan=scan)
+        if now is None or now > STEMLESS*width:
+            return weight, weight
+        together = self.barless(outline, 0.0)  # judged on the default master, so every weight agrees
+        squeeze = target/width
+        wanted = now*(1-self.give*(1-squeeze) if squeeze < 1 else 1.0)
+
+        def excess(position):
+            scale = target/self.width(outline, position)
+            if together:
+                return self.thickness(outline, position, position, scale)-wanted
+            return self.thickness(outline, weight, position, scale, scan)-wanted
+
+        position = self.seek(excess, weight)
+        return position, (position if together else weight)
+
+    def seek(self, excess, weight):
+        """Where on the weight axis `excess` (strokes too thick: positive)
+        comes to nothing. Walk from the weight asked for towards heavier or
+        lighter until it changes sign, then close in. Far-apart x and y can
+        cross an outline over itself, so the ends of the axis are not tried
+        first."""
+        heavier = excess(weight) < 0
+        near, limit = weight, float(self.axis.peaks[-1] if heavier else self.axis.peaks[0])
+        while True:
+            far = min(near+STRIDE, limit) if heavier else max(near-STRIDE, limit)
+            try:
+                crossed = (excess(far) < 0) != heavier
+            except TypeError:  # the outline has no strokes left to measure there
+                return near
+            if crossed:
+                break
+            if far == limit:
+                return limit
+            near = far
+        for _ in range(14):
+            middle = (near+far)/2
+            near, far = (middle, far) if (excess(middle) < 0) == heavier else (near, middle)
+        return (near+far)/2
+
+    def dot_weight(self, weight):
+        """The heavier weight a full stop is taken from, to enlarge it."""
+        return float(np.interp(MODEL['dot_scale']*self.axis.at(self.dot, weight), self.dot, self.axis.peaks))
+
+    def boxed(self, name, weight):
+        """Fit an ASCII symbol to the place Roboto Mono gives it in the cell.
+
+        Its ink is centred where Roboto Mono's is, across and up. Its size
+        follows too wherever size is form: the span of a bracket, the reach
+        of an asterisk, the length of a hyphen. Where a dimension is simply
+        the thickness of a stroke (the width of a bar, the height of a
+        hyphen, a dot either way) it stays Lato's. And where a shape is
+        resized its strokes keep their weight, x and y each taken from the
+        point on the weight axis that makes them so."""
+        outline, axis = self.outlines[name], self.axis
+        rows = self.symbols[name]
+        left, right, bottom, top = (float(np.interp(axis.weight(weight), rows[:, 0], rows[:, i]))*self.em for i in (1, 2, 3, 4))
+        left, right = max(left, 0.0), min(right, self.cell)  # Roboto Mono's bold ampersand leans out of its cell
+        base = self.dot_weight(weight) if name in DOTS else weight
+        xa, xb, ya, yb = outline.segments
+        span, level = np.concatenate([xa, xb], axis=1), np.concatenate([ya, yb], axis=1)  # every point of the flattened outline
+
+        def wide(position):
+            return float(np.ptp(axis.at(span, position)))
+
+        def tall(position):
+            return float(np.ptp(axis.at(level, position)))
+
+        def across(nx, ny, sx, sy):  # thickness of upright strokes
+            return Scan(axis.at(ya, ny)*sy, axis.at(yb, ny)*sy).thickness(axis.at(xa, nx)*sx, axis.at(xb, nx)*sx)
+
+        def up(nx, ny, sx, sy):  # thickness of level strokes
+            return Scan(axis.at(xa, nx)*sx, axis.at(xb, nx)*sx).thickness(axis.at(ya, ny)*sy, axis.at(yb, ny)*sy)
+
+        def kind(thickness, size, other):
+            if thickness is not None and thickness < STEMLESS*size:
+                return 'form'
+            return 'length' if size > LONG*other else 'stroke'
+
+        # What each dimension is, is judged on the default master, so that
+        # every weight treats the symbol alike; a bold asterisk is still a form.
+        # Lato's italic keeps | upright, so with the slant removed it leans
+        # back and its box is far wider than its stroke. Width is judged in
+        # whichever frame, upright or as drawn, shows the shape narrower;
+        # read the first way the bar was squeezed to half its weight.
+        drawn = float(np.ptp(axis.at(span, 0.0)+(axis.at(level, 0.0)-self.pivot)*self.slant))
+        x_kind = kind(across(0.0, 0.0, 1, 1), min(wide(0.0), drawn), tall(0.0))
+        y_kind = kind(up(0.0, 0.0, 1, 1), tall(0.0), wide(0.0))
+        stem, bar = across(base, base, 1, 1), up(base, base, 1, 1)
+        if stem is None and x_kind == 'form':  # nothing to measure at this weight: resize freely
+            x_kind = 'length'
+        if bar is None and y_kind == 'form':
+            y_kind = 'length'
+
+        def sx(position):
+            return 1.0 if x_kind == 'stroke' else (right-left)/wide(position)
+
+        def sy(position):
+            return 1.0 if y_kind == 'stroke' else (top-bottom)/tall(position)
+
+        nx = ny = base
+        if x_kind == y_kind == 'form' and self.barless(outline, 0.0):
+            nx = ny = self.seek(lambda n: across(n, n, sx(n), sy(n))-stem, base)
+        else:
+            if x_kind == 'form':
+                nx = self.seek(lambda n: across(n, base, sx(n), sy(base))-stem, base)
+            if y_kind == 'form':
+                ny = self.seek(lambda n: up(nx, n, sx(nx), sy(n))-bar, base)
+        edge, rise = axis.at(span, nx)*sx(nx), axis.at(level, ny)*sy(ny)
+        return Fit(nx, ny, sx(nx), (left+right)/2-(edge.min()+edge.max())/2, None,
+                   (sy(ny), (bottom+top)/2-(rise.min()+rise.max())/2))
+
+
+    def own(self, name, weight):
+        """(x position, y position, x scale) for a glyph fitted on its own."""
+        outline = self.outlines[name]
+        if name in DOTS:
+            position = self.dot_weight(weight)
+            return position, position, 1.0
+        width = self.width(outline, weight)
+        height = np.ptp(self.axis.at(outline.rise, weight))
+        stem = self.axis.at(self.stem, weight)
+        letter = height >= TALL*self.x_height and width >= NARROW*stem
+        if name in self.fixed or (not letter and name not in self.named):
+            widest = self.widest*float(np.interp(self.axis.weight(weight), self.grows_widest[:, 0], self.grows_widest[:, 1]))
+            if width <= widest:
+                return weight, weight, 1.0
+            target = widest
+        else:
+            target = self.target(name, weight)
+        position, rise = self.solve(outline, target, weight)
+        return position, rise, target/self.width(outline, position)
+
+    def place(self, outline, weight, position, scale):
+        """Shift that splits the leftover space much as the side bearings did."""
+        edge = self.axis.at(outline.edge, weight)
+        left, right = edge.min(), self.axis.at(outline.advance, weight)-edge.max()
+        share = 0.5
+        if left+right > 0.02*self.em:
+            share = 0.5+MODEL['placement']*(float(np.clip(left/(left+right), 0, 1))-0.5)
+        fitted = self.axis.at(outline.edge, position)*scale
+        return (self.cell-np.ptp(fitted))*share-fitted.min()
+
+    def fit(self, name, weight, done):
+        """The Fit of one glyph at one weight."""
+        if name in done:
+            return done[name]
+        outline = self.outlines[name]
+        result = None
+        if name in self.follow:
+            base, offset, count = self.follow[name]
+            led = self.fit(base, weight, done)
+            shift = led.shift-led.scale*self.axis.at(offset, led.position)
+            edge = self.axis.at(outline.edge, led.position)*led.scale+shift
+            if edge.min() >= 0 and edge.max() <= self.cell:
+                result = led._replace(shift=shift, levelled=led.levelled and (led.levelled[0], count))
+        if result is None:
+            if name in self.symbols:
+                result = self.boxed(name, weight)
+            else:
+                position, rise, scale = self.own(name, weight)
+                result = Fit(position, rise, scale, self.place(outline, weight, position, scale), (name, None))
+            # A glyph that an ASCII character follows (the dotless i that i
+            # is built on) is balanced as that character, so the two agree.
+            judged, offset = self.led.get(name, (name, None))
+            if judged in self.masses:
+                result = self.balance(judged, weight, result, offset)
+        done[name] = result
+        return result
+
+    def balance(self, name, weight, fitted, offset=None):
+        """Shift a fit so that the ink of `name` balances, left to right,
+        where the same character of Roboto Mono does, as far as the cell
+        allows. `offset` is where `name` stands from the glyph being fitted."""
+        outline, rows = self.outlines[name], self.masses[name]
+        xa, xb, ya, yb = outline.segments
+        x = self.axis.at(xa, fitted.position)*fitted.scale+fitted.shift
+        if offset is not None:
+            x -= fitted.scale*self.axis.at(offset, fitted.position)
+        y = self.axis.at(ya, fitted.rise)*fitted.lift[0]+fitted.lift[1]
+        if fitted.levelled and fitted.levelled[0] in self.deep:
+            y = self.descend(y, self.axis.at(self.reach(self.outlines[fitted.levelled[0]]), weight), weight)
+        paths = np.split(np.column_stack([x, y]), outline.paths)
+        wanted = float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.em
+        low, high = EDGE-x.min(), self.cell-EDGE-x.max()
+        if low > high:
+            return fitted
+        return fitted._replace(shift=fitted.shift+float(np.clip(wanted-centre_of_mass(paths), low, high)))
+
+    def heights(self, name, weight, fitted):
+        """y coordinates for a fitted glyph. Where they are taken from another
+        weight they are stretched back, by a hair, to the top and bottom the
+        glyph has at the weight asked for; a descender is then drawn down; a
+        symbol goes where its lift puts it."""
+        outline = self.outlines[name]
+        if fitted.levelled is None:
+            return self.axis.at(outline.y, fitted.rise)*fitted.lift[0]+fitted.lift[1]
+        levelled, count = fitted.levelled
+        y = self.axis.at(outline.y, weight)
+        if fitted.rise != weight:
+            level = np.concatenate(self.outlines[levelled].segments[2:], axis=1)  # every point of the flattened outline
+            there, here = self.axis.at(level, fitted.rise), self.axis.at(level, weight)
+            moved = here.min()+(self.axis.at(outline.y, fitted.rise)-there.min())*np.ptp(here)/np.ptp(there)
+            y[:count] = moved[:count]
+        if levelled in self.deep:
+            y[:count] = self.descend(y[:count], self.axis.at(self.reach(self.outlines[levelled]), weight), weight)
+        return y
+
+
+# --------------------------------------------------------------------------
+# Assembling a font
+
+
+def simple_glyph(x, y, outline):
+    glyph = Glyph()
+    glyph.numberOfContours = len(outline.ends)
+    glyph.coordinates = GlyphCoordinates([(otRound(a), otRound(b)) for a, b in zip(x, y)])
+    glyph.flags = array('B', outline.flags)
+    glyph.endPtsOfContours = list(outline.ends)
+    glyph.program = ttProgram.Program()
+    glyph.program.fromBytecode(b'')
+    return glyph
+
+
+def move_anchors(font, mapping):
+    """Carry mark attachment points on base glyphs along with their outlines."""
+    for lookup in font['GPOS'].table.LookupList.Lookup:
+        for sub in lookup.SubTable:
+            kind = lookup.LookupType
+            if kind == 9:
+                kind, sub = sub.ExtensionLookupType, sub.ExtSubTable
+            if kind == 4:
+                for name, record in zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord):
+                    for anchor in record.BaseAnchor:
+                        if anchor is not None and name in mapping:
+                            anchor.XCoordinate = otRound(mapping[name](anchor.XCoordinate, anchor.YCoordinate))
+            elif kind == 5:
+                for name, attach in zip(sub.LigatureCoverage.glyphs, sub.LigatureArray.LigatureAttach):
+                    for component in attach.ComponentRecord:
+                        for anchor in component.LigatureAnchor:
+                            if anchor is not None and name in mapping:
+                                anchor.XCoordinate = otRound(mapping[name](anchor.XCoordinate, anchor.YCoordinate))
+
+
+def default_alternates(font):
+    """Glyph -> the alternate that stands in for it, from DEFAULT_SETS; and
+    the lookups of those sets, by feature tag."""
+    table = font['GSUB'].table
+    mapping, lookups = {}, {}
+    for record in table.FeatureList.FeatureRecord:
+        if record.FeatureTag in DEFAULT_SETS:
+            for index in record.Feature.LookupListIndex:
+                lookups[index] = record.FeatureTag
+                for sub in table.LookupList.Lookup[index].SubTable:
+                    sub = getattr(sub, 'ExtSubTable', sub)
+                    mapping.update({name: alternate for name, alternate in sub.mapping.items()
+                                    if not name.startswith(DEFAULT_SETS[record.FeatureTag])})
+    return mapping, lookups
+
+
+def admit(item, mapping, order):
+    """Wherever a context names a plain form, let it name the alternate too."""
+    if isinstance(item, otTables.Coverage):
+        item.glyphs = sorted(set(item.glyphs) | {mapping[name] for name in item.glyphs if name in mapping},
+                             key=order.__getitem__)
+    elif isinstance(item, otTables.ClassDef):
+        item.classDefs.update({mapping[name]: value for name, value in list(item.classDefs.items())
+                               if name in mapping and mapping[name] not in item.classDefs})
+    elif isinstance(item, otBase.BaseTable):
+        for value in vars(item).values():
+            admit(value, mapping, order)
+    elif isinstance(item, list):
+        for value in item:
+            admit(value, mapping, order)
+
+
+def restyle(font):
+    """Make the alternates of DEFAULT_SETS the defaults and drop Lato's
+    stylistic sets.
+
+    Characters are re-encoded to the alternates. Every remaining substitution
+    that started from a plain form starts from its alternate as well (so the
+    superior of the new e is still found, and a mark after the barred I still
+    takes its capital form), and one that led to a plain form leads to the
+    alternate. Each set in OPTIONS is turned round and kept under a new tag."""
+    table = font['GSUB'].table
+    mapping, own = default_alternates(font)
+    order = font.getReverseGlyphMap()
+    for cmap in font['cmap'].tables:
+        if cmap.isUnicode():
+            for code, name in list(cmap.cmap.items()):
+                if name in mapping:
+                    cmap.cmap[code] = mapping[name]
+    for index, lookup in enumerate(table.LookupList.Lookup):
+        for sub in lookup.SubTable:
+            sub = getattr(sub, 'ExtSubTable', sub)
+            if index in own:
+                if own[index] in OPTIONS:
+                    sub.mapping = {alternate: name for name, alternate in sub.mapping.items()}
+            elif sub.LookupType == 1:
+                moved = {name: mapping.get(result, result) for name, result in sub.mapping.items()}
+                for name, result in list(moved.items()):
+                    if name in mapping:
+                        moved.setdefault(mapping[name], result)
+                sub.mapping = moved
+            elif sub.LookupType in (5, 6):
+                admit(sub, mapping, order)
+
+    tags = {r.FeatureTag for r in table.FeatureList.FeatureRecord}
+    font['GSUB'].subset_feature_tags({t for t in tags if t not in DROPPED_FEATURES
+                                      and (t in OPTIONS or not STYLISTIC.fullmatch(t))})
+    font['GSUB'].prune_lookups()
+    for record in table.FeatureList.FeatureRecord:
+        if record.FeatureTag in OPTIONS:
+            record.FeatureTag, label = OPTIONS[record.FeatureTag]
+            record.Feature.FeatureParams = otTables.FeatureParamsStylisticSet()
+            record.Feature.FeatureParams.Version = 0
+            record.Feature.FeatureParams.UINameID = font['name'].addName(label)
+    # Feature records are kept in order of tag; the scripts refer to them by position.
+    records = table.FeatureList.FeatureRecord
+    order = sorted(range(len(records)), key=lambda i: records[i].FeatureTag)
+    place = {old: new for new, old in enumerate(order)}
+    table.FeatureList.FeatureRecord = [records[i] for i in order]
+    for script in table.ScriptList.ScriptRecord:
+        for system in [script.Script.DefaultLangSys]+[r.LangSys for r in script.Script.LangSysRecord]:
+            if system is not None:
+                system.FeatureIndex = sorted(place[i] for i in system.FeatureIndex)
+                if system.ReqFeatureIndex != 0xFFFF:
+                    system.ReqFeatureIndex = place[system.ReqFeatureIndex]
+    return mapping
+
+
+def prune_glyphs(font):
+    """Drop the glyphs nothing leads to any more: Lato's other alternates, and
+    the plain forms the defaults replaced."""
+    options = subset.Options()
+    options.layout_features = ['*']
+    options.layout_scripts = ['*']
+    options.name_IDs = ['*']
+    options.name_languages = ['*']
+    options.name_legacy = True
+    options.legacy_cmap = True
+    options.symbol_cmap = True
+    options.glyph_names = True
+    options.notdef_outline = True
+    options.prune_unicode_ranges = False
+    options.prune_codepage_ranges = False
+    options.drop_tables = []
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=set(font.getBestCmap()))
+    subsetter.subset(font)
+
+
+def set_names(font, label, italic, bold):
+    names = font['name']
+    for nid, value in {1: FAMILY, 2: label, 4: FAMILY+' '+label, 6: FAMILY.replace(' ', '')+'-'+label,
+                       16: FAMILY, 17: label}.items():
+        names.setName(value, nid, 3, 1, 0x409)
+        names.setName(value, nid, 1, 0, 0)
+    names.names = [n for n in names.names if n.nameID != 25]
+    unique = names.getDebugName(5).split(';')[0]+';'+FAMILY.replace(' ', '')+'-'+label
+    names.setName(unique, 3, 3, 1, 0x409)
+    names.setName(unique, 3, 1, 0, 0)
+    font['OS/2'].fsSelection = (font['OS/2'].fsSelection & ~0x61) | (1 if italic else 0) | (0x20 if bold else (0 if italic else 0x40))
+    font['head'].macStyle = (1 if bold else 0) | (2 if italic else 0)
+
+
+def build(vf, axis, slant, pivot, masters, label, weight, italic):
+    fonts, default, originals, origin, stems, tails = masters
+    outlines = originals.copy()
+    em = vf['head'].unitsPerEm
+    cell = otRound(MODEL['cell']*em)
+    font = instantiateVariableFont(vf, {'wght': weight}, inplace=False, overlap=OverlapMode.KEEP_AND_DONT_SET_FLAGS)
+    classes = font['GDEF'].table.GlyphClassDef.classDefs
+    marks = {n for n in font.getGlyphOrder() if classes.get(n) == 3 or not default['hmtx'][n][0]}
+    fitter = Fitter(axis, outlines, marks, em, font['OS/2'].sxHeight, vf.getBestCmap(),
+                    default_alternates(font)[0], {n for n in font.getGlyphOrder() if default['glyf'][n].isComposite()},
+                    slant, pivot)
+    here = axis.position(weight)
+    redraw_tails(fitter, fonts, tails, here)
+    follow = bases(default, fonts, outlines, origin, stems, marks,
+                   [vf.getBestCmap()[ord(ch)] for ch in MODEL['matched_widths']])
+    fitter.follow = follow
+    fitter.led = {follow[n][0]: (n, follow[n][1]) for n in fitter.masses if n in follow}
+
+    glyf, hmtx = font['glyf'], font['hmtx']
+    anchors, done, report = {}, {}, {}
+    for name in font.getGlyphOrder():
+        outline = outlines[name]
+        if name in marks or outline.empty:
+            x, y = axis.at(outline.x, here), axis.at(outline.y, here)
+            advance = 0 if name in marks else cell
+        else:
+            fitted = fitter.fit(name, here, done)
+            position, scale, shift = fitted.position, fitted.scale, fitted.shift
+            y = fitter.heights(name, here, fitted)
+            x = axis.at(outline.x, position)*scale+shift
+            advance = cell
+            before, after = axis.at(outline.edge, here), axis.at(outline.edge, position)
+            anchors[name] = (lambda ax, ay, b=before, a=after, s=scale, d=shift:
+                             ((ax-(ay-pivot)*slant-b.min())/max(np.ptp(b), 1)*np.ptp(a)+a.min())*s+d+(ay-pivot)*slant)
+            report[name] = {'x_weight': round(axis.weight(position)), 'scale': round(scale, 3),
+                            'ink': round(float(np.ptp(axis.at(outline.edge, position))*scale))}
+        glyph = glyf[name] = simple_glyph(x+(y-pivot)*slant, y, outline) if not outline.empty else Glyph()
+        if outline.empty:
+            glyph.numberOfContours = 0
+        glyph.recalcBounds(glyf)
+        hmtx[name] = (advance, getattr(glyph, 'xMin', 0))
+
+    move_anchors(font, anchors)
+    restyle(font)
+    font['GPOS'].subset_feature_tags({r.FeatureTag for r in font['GPOS'].table.FeatureList.FeatureRecord}-DROPPED_FEATURES)
+    font['GPOS'].prune_lookups()
+    carets = font['GDEF'].table.LigCaretList
+    if carets is not None:
+        font['GDEF'].table.LigCaretList = None  # positions inside ligatures that no longer apply
+    font['post'].isFixedPitch = 1
+    font['OS/2'].xAvgCharWidth = cell
+    font['OS/2'].panose.bFamilyType, font['OS/2'].panose.bProportion = 2, 9
+    font['hhea'].advanceWidthMax = cell
+    for tag in ('STAT',):
+        if tag in font:
+            del font[tag]
+    set_names(font, label, italic, weight == 700)
+    prune_glyphs(font)
+    return font, report
+
+
+def main():
+    global MODEL
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--style', choices=['Upr', 'Ita', 'all'], default='all')
+    ap.add_argument('--weights', nargs='*', choices=list(WEIGHTS), default=list(WEIGHTS))
+    ap.add_argument('--model', type=Path, default=ROOT/'sources/data/mono-references.json')
+    ap.add_argument('--output', type=Path, default=ROOT/'build/Lato26-Mono')
+    ap.add_argument('--no-hint', action='store_true', help='Skip ttfautohint and the CFF export, for quick proofs')
+    args = ap.parse_args()
+    MODEL = json.loads(args.model.read_text())['model']
+    upstream = importlib.import_module('47_build_upstream_ss05')
+    from static_overlaps import remove_overlaps
+    upstream.CACHE.mkdir(parents=True, exist_ok=True)
+
+    record = ROOT/'.cache/lato-mono/fit.json'
+    record.parent.mkdir(parents=True, exist_ok=True)
+    reports = json.loads(record.read_text()) if record.exists() else {}
+    for style in (['Upr', 'Ita'] if args.style == 'all' else [args.style]):
+        italic = style == 'Ita'
+        vf = TTFont(ROOT/f'build/Lato26-Variable/Lato26-Variable{"Italic" if italic else ""}.ttf')
+        slant = math.tan(math.radians(-vf['post'].italicAngle))
+        axis = Axis(vf)
+        print('Reading masters at', [round(axis.weight(p)) for p in axis.peaks], flush=True)
+        pivot = vf['OS/2'].sxHeight/2
+        masters = load_masters(vf, axis, slant, pivot)
+        for name in args.weights:
+            label = ('Italic' if name == 'Regular' else name+'Italic') if italic else name
+            font, report = build(vf, axis, slant, pivot, masters, label, WEIGHTS[name], italic)
+            overlapping = remove_overlaps(font)
+            if not args.no_hint:
+                font = upstream.hint_current(font)
+            path = args.output/'TTF'/f'{FAMILY.replace(" ", "")}-{label}.ttf'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            font.save(path)
+            if not args.no_hint:
+                otf = args.output/'OTF'/path.with_suffix('.otf').name
+                otf.parent.mkdir(parents=True, exist_ok=True)
+                upstream.export_otf(font, otf)
+            reports[label] = report
+            print('Built', label+('; overlaps kept in '+' '.join(overlapping) if overlapping else ''), flush=True)
+    # For each glyph: the weight its x coordinates were taken from, the
+    # horizontal scale applied, and the ink width it arrived at.
+    record.write_text(json.dumps(reports, indent=1)+'\n')
+    if not args.no_hint:
+        upstream.package(('Mono',))
+
+
+if __name__ == '__main__':
+    main()

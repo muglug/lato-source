@@ -28,6 +28,152 @@ Carlito26 Light and Light Italic retain their original lowercase designs from
 commit `70ca4aaee`; the later l/a/e revisions are removed, including related
 forms. Their existing advance widths and layout tables are preserved.
 
+## Lato26 Mono
+
+A monospaced companion, generated from the Lato26 variable fonts: six weights,
+Thin to Bold, upright and italic, in `build/Lato26-Mono/` and
+`build/Lato26-Mono.zip`. Every spacing glyph is 1200 units wide (0.6 em).
+
+```sh
+.venv/bin/python tools/56_build_lato_mono.py
+.venv/bin/python tools/58_check_lato_mono.py
+.venv/bin/python tools/57_proof_lato_mono.py   # sheets in output/lato-mono/
+```
+
+The recipe is measured, not guessed. `tools/55_measure_mono_references.py`
+compares Roboto with Roboto Mono and IBM Plex Sans with IBM Plex Mono and
+writes what their designers did to `sources/data/mono-references.json`; the
+build reads only that file. Both families agree on the essentials:
+
+- The cell is 0.6 em. The build keeps the heights of the selected Lato source outlines, with the descender adjustment described below.
+- A glyph's mono width follows from how wide it is beside its family's other
+  capitals, lowercase or figures. `M`, `W`, `m` and `w` lose about 30% of
+  their width, `f` and `t` gain 50%.
+- Stroke weights stay. The squeezed letters keep about 91% of their stems,
+  and horizontal strokes do not change at all.
+- `I`, `i`, `j` and `l` are redrawn with serif bars to fill the cell, `0` is
+  marked to tell it from `O`, and full stops and colons are about 20% larger.
+
+**Widening the form, not the strokes.** Scaling `M` to two thirds of its
+width would thin its stems to two thirds; scaling `f` up by half would fatten
+its stem by half and leave the crossbar as it was. Instead each glyph takes
+its x coordinates from a heavier or lighter point on Lato's weight axis than
+its y coordinates, and is then scaled to the target width. The build finds
+that point per glyph by measuring the stroke thickness of the fitted outline
+itself, until it matches the glyph at the weight asked for. Horizontal
+strokes live in the y coordinates and are never touched. A Regular `M` takes
+its x from about weight 710, a Regular `f` from about 320.
+
+- Widened letters keep both strokes exactly. The stem of `f` and `t` is 53,
+  96, 179, 196, 215 and 247 units from Thin to Bold in Lato26 and within a
+  unit of that in the mono; their crossbars keep Lato26's y coordinates. So
+  the proportion of crossbar to stem is Lato's at every weight.
+- Squeezed letters give up a little stem, at the rate the references did: in
+  Regular `H` keeps 94% and `M` 89%.
+- A glyph made only of diagonals (`W`, `V`, `v`, `w`, `x`, `y`) takes both
+  coordinates from the same heavier weight. It has no horizontal stroke to
+  protect, and mixing two weights would pull the two edges of each diagonal
+  out of parallel. Its heights are then levelled back to the weight asked for.
+- Italics are fitted with the slant removed, about half the x-height, and
+  put back. Accented letters reuse the fit of their base, so `é` contains
+  exactly `e`.
+
+**Letters from Lato's own alternates.** The mono makes its choices from the
+forms Lato already has, and re-encodes the characters to them:
+
+- ss05's barred capital `I` and tailed `l`. The bars of `I` are widened and
+  the foot of `l` copies the fitted `t` curve at each weight. The letters `l`, `i` and `j`
+  gain a left-pointing bar. Those added bars are as heavy as the crossbars
+  of Lato's own `f` and `t` at each weight, on stems that are not changed.
+  `i` also gets a foot, as in both references, and the hook of `j` is drawn
+  out. Greek `Ι`, Cyrillic `І` and `Ї`, and `ŀ` take the same forms; a few
+  phonetic letters built on a bare `l` stem, such as `ɬ`, keep it.
+- ss04's single-storey `g`. Its upturned hook also supplies the longer tail of
+  capital `J`, aligned to the baseline. The top bar extends only to the left and takes its thickness from capital `I`.
+- ss09's revised `a` and `e`, with everything built on them (`æ`, `œ`, `ə`,
+  the accented and Cyrillic forms). The italic `a` has no ss09 form.
+- The zero's dot is Lato's full stop, drawn tall; Lato has no zero alternate.
+
+Lato's stylistic sets (ss01-ss09, `salt`, `aalt`) are not carried over, and
+the glyphs only they reached are removed along with the plain forms the
+defaults replaced and the ligatures: about 2,670 glyphs remain of 3,172, with
+every character still encoded. Features that started from a plain form
+(superiors, ordinals, capital forms of marks) start from the new default. The
+mono has one stylistic set of its own: **ss01** gives the double-storey `g`.
+
+**Matched to Roboto Mono outright.** Six things take Roboto Mono's own
+measurements, weight by weight, instead of the general curves:
+
+- How letters change width with weight. A glyph's width is settled in
+  Regular, from Lato's own proportions, and from there it widens or narrows
+  as the same letter of Roboto Mono does: about 6% wider in Bold on average,
+  12% for `r`, `k`, `A` and `B`, and 5% narrower in Thin. Glyphs with no
+  ASCII counterpart take the average for capitals, lowercase or figures.
+  Without this every weight had Regular's widths, and a Bold `y` was 82% as
+  wide as Roboto Mono's against 89% in Regular; it is now 89% in both.
+- `H`, `M`, `N` and `U`, the capitals that stand on two stems and reach the
+  edges of the box. Roboto Mono draws all four to one width (0.46 em in
+  Regular) and the mono uses exactly that. Greek `Η`, `Μ`, `Ν` and Cyrillic
+  `Н`, `М`, which are the same outlines, follow.
+- `r`. Both references widen it, IBM Plex Mono far more than Roboto Mono;
+  taking Roboto Mono's width (0.36 em in Regular, against 0.42 for the
+  median of the two) leaves it nearer Lato's own.
+- Descender depth. Lato's descenders reach 0.18 em below the baseline and
+  look tight in a mono; Roboto Mono's reach 0.213 em, and Lato26 Mono's are
+  drawn down to that. Everything below the baseline is stretched except the
+  lowest band, one stroke thick, which only moves, so the foot of `g`, `j`
+  and `y` keeps its weight. This is the one height that departs from
+  Lato26; it stays inside the font's declared descent, so line spacing is
+  unchanged.
+- Horizontal balance. Every printable ASCII character is shifted so that
+  the centre of mass of its ink falls where Roboto Mono's does, as far as
+  the cell allows; accented letters move with their base. Only `&`, `K` and
+  `R` in the heavier weights are stopped by the edge of the cell.
+- The 32 ASCII punctuation marks and symbols. Each sits as high as Roboto
+  Mono's, balanced left to right as above, and takes Roboto Mono's size
+  wherever size is form: the span of a bracket, the reach of an asterisk, the length of a
+  hyphen, the gap of an equals sign. Where a dimension is only the
+  thickness of a stroke (the width of `|`, the height of `-` and `_`, a dot
+  either way) it stays Lato's, and a resized shape keeps Lato's stroke
+  weight, by the same choice of weights as above, now in both directions.
+  Figures are left alone: apart from `1`, which keeps Lato's foot, they are
+  already within about 4% of Roboto Mono's widths.
+
+`tools/59_compare_roboto_mono.py` lays the result over Roboto Mono for every
+printable ASCII character, unscaled, and reports how much of the ink the two
+do not share. For Regular that is 0.22 on average and for Bold 0.19, against
+0.35 and 0.30 before these steps; what remains is the shape of the letters,
+not their placement. In Bold the strokes are also lighter than Roboto
+Mono's where a letter is squeezed, for the reason under Limits.
+
+The italic keeps Lato's 7 degrees, and its `|` stays upright as in Lato
+Italic. Roboto's sans and mono italics both lean
+9.85 degrees on their stems (the files declare 12 and 10), so there is no
+reduction there to copy; IBM Plex does stand its mono italic up, from 11.4
+to 9.5 degrees. Both are recorded in the model.
+
+Kerning and the `liga`/`dlig` ligatures are removed, mark attachment points
+move with their bases, and the statics are hinted with the Lato26 recipe.
+
+**Limits.** The family stops at Bold because a squeezed letter needs strokes
+from a master heavier than itself. Lato's `W` is a full em wide and loses
+half of it: its strokes keep about 84% of their thickness in Regular, and
+73% in Bold, where they already come from Black. The stems of a Bold `M`
+keep 74%. There is no variable mono font, and no slashed zero. Lato26's own
+ss09 `l`, with its shorter tail, is not available in the mono.
+
+`tools/58_check_lato_mono.py` verifies all of the above on the built fonts:
+fixed pitch, ink inside the cell, unchanged heights, the stems and crossbars
+quoted here, the widths and symbol positions taken from Roboto Mono, the
+default forms and ss01, shaping without kerning or ligatures, and mark
+placement.
+
+To measure the references again, put `roboto-v20-latin-regular.ttf`,
+`roboto-v20-latin-700.ttf`, `roboto-v20-latin-italic.ttf`,
+`RobotoMono-wght.ttf`, `RobotoMono-Italic-wght.ttf` and the Light, Regular,
+Bold and Italic OTFs of IBM Plex Sans and IBM Plex Mono in
+`.cache/mono-references/`.
+
 ## Build and check
 
 ```sh

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Render proof sheets for Lato26 Mono into output/lato-mono/.
+
+  alphabet-<style>.png  Lato26 above Lato26 Mono, the mono rows on a cell grid;
+                        the last row shows the mono's one option, ss01
+  weights.png           every weight of the mono, upright (and italic if built)
+  code.png              a code sample at text sizes
+  stems-<style>.png     letters that were squeezed or widened, enlarged, beside
+                        the Lato26 original at the same weight
+"""
+import argparse
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+MONO = ROOT/'build/Lato26-Mono/TTF'
+SANS = ROOT/'build/Lato26-Desktop/Lato26/TTF'
+OUT = ROOT/'output/lato-mono'
+INK, GREY, RULE = (25, 25, 25), (120, 120, 120), (222, 228, 240)
+ROWS = ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789 .,:;!?\'"()[]{}',
+        '+-=<>*/\\|_#%&@$~^ Illi1 O0o', 'ÀÉÎÕÜ àéîõü ĳ łľ ïíì ĵ ß æ œ']
+CODE = '''def fit(glyph, weight):
+    """Squeeze M, widen f; keep the stems."""
+    target = curve[glyph.ink_width]
+    x = solve(glyph, target, weight)
+    return x, target / glyph.width(x)
+
+for name in ("Illi1", "O0o", "mwMW"):
+    print(f"{name:<8}|{fit(name, 400)!r:>12}|")
+if a != b and c >= d: total += [1, 2, 3][i] * 0.5
+'''
+OPTION = 'logging ağĝ'
+SQUEEZED = 'MWmw@%HOnoe ftr Iilj lt Jg'
+
+
+def face(directory, family, label, size):
+    return ImageFont.truetype(str(directory/f'{family}-{label}.ttf'), size)
+
+
+def label_font(size=18):
+    return face(SANS, 'Lato26', 'Regular', size)
+
+
+def alphabet(regular, path):
+    size, pad, line = 54, 30, 78
+    sans, mono = face(SANS, 'Lato26', regular, size), face(MONO, 'Lato26Mono', regular, size)
+    cell = mono.getlength('n')
+    width = int(pad*2+cell*max(len(r) for r in ROWS))
+    image = Image.new('RGB', (width, pad*2+len(ROWS)*(line*2+34)+line+34), 'white')
+    draw = ImageDraw.Draw(image)
+    y = pad
+    for row in ROWS:
+        draw.text((pad, y), 'Lato26 '+regular, font=label_font(15), fill=GREY)
+        draw.text((pad, y+line), row, font=sans, fill=INK, anchor='ls')
+        y += line+10
+        for i in range(len(row)+1):
+            draw.line([(pad+i*cell, y+12), (pad+i*cell, y+line+16)], fill=RULE)
+        draw.text((pad, y), 'Lato26 Mono '+regular, font=label_font(15), fill=GREY)
+        draw.text((pad, y+line), row, font=mono, fill=INK, anchor='ls')
+        y += line+24
+    draw.text((pad, y), 'Lato26 Mono '+regular+', default then ss01 (double-storey g)', font=label_font(15), fill=GREY)
+    draw.text((pad, y+line), OPTION, font=mono, fill=INK, anchor='ls')
+    draw.text((pad+cell*(len(OPTION)+2), y+line), OPTION, font=mono, fill=INK, anchor='ls', features=['ss01'])
+    image.save(path)
+
+
+def weights(labels, path):
+    size, pad, line = 40, 30, 60
+    text = 'Hamburgefonstiv Illi1 mwMW 0123'
+    image = Image.new('RGB', (int(pad*2+size*0.6*len(text)+170), pad*2+len(labels)*line), 'white')
+    draw = ImageDraw.Draw(image)
+    for i, label in enumerate(labels):
+        y = pad+i*line+size
+        draw.text((pad, y), label, font=label_font(15), fill=GREY, anchor='ls')
+        draw.text((pad+170, y), text, font=face(MONO, 'Lato26Mono', label, size), fill=INK, anchor='ls')
+    image.save(path)
+
+
+def code(labels, path):
+    pad = 30
+    lines = CODE.splitlines()
+    blocks = [(label, size) for label in labels for size in (15, 22)]
+    height = pad+sum(int(size*1.5)*len(lines)+50 for _, size in blocks)
+    image = Image.new('RGB', (1150, height), 'white')
+    draw = ImageDraw.Draw(image)
+    y = pad
+    for label, size in blocks:
+        draw.text((pad, y), f'Lato26 Mono {label}, {size} px', font=label_font(15), fill=GREY)
+        y += 26
+        font = face(MONO, 'Lato26Mono', label, size)
+        for text in lines:
+            draw.text((pad, y), text, font=font, fill=INK)
+            y += int(size*1.5)
+        y += 24
+    image.save(path)
+
+
+def stems(labels, path):
+    size, pad = 150, 30
+    line = int(size*1.25)
+    image = Image.new('RGB', (int(pad*2+size*0.6*len(SQUEEZED))+40, pad+len(labels)*(line*2+40)), 'white')
+    draw = ImageDraw.Draw(image)
+    y = pad
+    for label in labels:
+        for family, directory in (('Lato26', SANS), ('Lato26Mono', MONO)):
+            draw.text((pad, y), f'{family} {label}', font=label_font(15), fill=GREY)
+            draw.text((pad, y+line-20), SQUEEZED, font=face(directory, family, label, size), fill=INK, anchor='ls')
+            y += line+10
+        y += 20
+    image.save(path)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    built = [p.stem.split('-', 1)[1] for p in sorted(MONO.glob('Lato26Mono-*.ttf'))]
+    order = ['Thin', 'Light', 'Regular', 'Medium', 'Semibold', 'Bold']
+    upright = [w for w in order if w in built]
+    italic = [w for w in (('Italic' if o == 'Regular' else o+'Italic') for o in order) if w in built]
+    for style, labels in (('upright', upright), ('italic', italic)):
+        if not labels:
+            continue
+        regular = 'Regular' if style == 'upright' else 'Italic'
+        if regular in labels:
+            alphabet(regular, OUT/f'alphabet-{style}.png')
+        stems([l for l in labels if l.replace('Italic', '') in ('Thin', '', 'Regular', 'Bold')], OUT/f'stems-{style}.png')
+    weights(upright+italic, OUT/'weights.png')
+    code([l for l in ('Regular', 'Bold', 'Italic') if l in built], OUT/'code.png')
+    print('Wrote', OUT)
+
+
+if __name__ == '__main__':
+    main()
