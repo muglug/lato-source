@@ -7,9 +7,19 @@
   code.png              a code sample at text sizes
   stems-<style>.png     letters that were squeezed or widened, enlarged, beside
                         the Lato26 original at the same weight
+
+Also refreshes compare.html, the code specimen that sets Lato26 Mono beside
+Roboto Mono, Noto Sans Mono and their sans families: its embedded Lato26 Mono
+Regular and Italic are replaced with the fonts just built. The rest of the
+page, the other families included, is left as it is.
 """
 import argparse
+import base64
+import io
+import re
 from pathlib import Path
+
+from fontTools.ttLib import TTFont
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -111,6 +121,26 @@ def stems(labels, path):
     image.save(path)
 
 
+def refresh_comparison(path):
+    """Embed the current Lato26 Mono Regular and Italic in the comparison page."""
+    page = path.read_text()
+
+    def embed(match):
+        face = match.group(0)
+        if '"Lato specimen"' not in face:
+            return face
+        font = TTFont(MONO/f'Lato26Mono-{"Italic" if "font-style: italic" in face else "Regular"}.ttf')
+        font.flavor = 'woff2'
+        packed = io.BytesIO()
+        font.save(packed)
+        data = 'url("data:font/woff2;base64,'+base64.b64encode(packed.getvalue()).decode()+'") format("woff2")'
+        return re.sub(r'url\("data:[^"]*"\) format\("[^"]*"\)', lambda _: data, face)
+
+    refreshed, faces = re.subn(r'@font-face\s*\{[^}]*\}', embed, page)
+    assert faces and refreshed.count('"Lato specimen"; ') >= 2, 'no Lato26 Mono faces found in the comparison page'
+    path.write_text(refreshed)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.parse_args()
@@ -128,6 +158,8 @@ def main():
         stems([l for l in labels if l.replace('Italic', '') in ('Thin', '', 'Regular', 'Bold')], OUT/f'stems-{style}.png')
     weights(upright+italic, OUT/'weights.png')
     code([l for l in ('Regular', 'Bold', 'Italic') if l in built], OUT/'code.png')
+    if (OUT/'compare.html').exists() and {'Regular', 'Italic'} <= set(built):
+        refresh_comparison(OUT/'compare.html')
     print('Wrote', OUT)
 
 
