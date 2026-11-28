@@ -11,7 +11,8 @@ character both families encode and records what the designers changed:
   * shape: which letters were redrawn rather than refitted (stretch the sans
     glyph onto the mono glyph's ink box and see how much still disagrees)
   * the width of Roboto Mono's H, M, N, U and r at each weight, which the
-    build matches outright, and the depth of its descenders
+    build matches outright, the depth of its descenders, and its x-height
+    as a share of its cap height
   * how every letter and figure of Roboto Mono widens with weight
   * where Roboto Mono places each ASCII punctuation mark and symbol in the
     cell, and where the ink of every ASCII character balances left to right
@@ -315,6 +316,10 @@ def main():
         # width); r is here so that it is widened no more than Roboto Mono's.
         'matched_widths': {ch: [[weight, round(measure(load(args.fonts/BOX_FONT, weight), ch)['ink'], 4)]
                                 for weight in range(100, 800, 100)] for ch in MATCHED},
+        # Roboto Mono's x-height as a share of its cap height: [weight, top of x / top of H].
+        'x_height': [[weight, round(measure(load(args.fonts/BOX_FONT, weight), 'x')['top']
+                                    / measure(load(args.fonts/BOX_FONT, weight), 'H')['top'], 4)]
+                     for weight in range(100, 800, 100)],
         # How far Roboto Mono's deepest descender reaches below the baseline (em).
         'descender': [[weight, round(max(-measure(load(args.fonts/BOX_FONT, weight), ch)['bottom'] for ch in DESCENDING), 4)]
                       for weight in range(100, 800, 100)],

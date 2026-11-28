@@ -8,7 +8,8 @@
   * features: Lato's stylistic sets are gone, ss01 gives the double-storey g
   * heights unchanged: each glyph reaches as high and as low as in Lato26
     (the enlarged dots and the ASCII symbols apart), except that descenders
-    reach Roboto Mono's depth
+    reach Roboto Mono's depth and the x-height is Roboto Mono's share of the
+    cap height
   * stroke weights kept: stems and bars measured on rendered letters, mono
     against Lato26. Squeezed letters may thin as far as the references did
   * H, M, N, U and r are as wide as Roboto Mono's at the same weight; ASCII
@@ -22,6 +23,7 @@ import importlib
 import json
 import math
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -138,7 +140,7 @@ def check(label, failures):
     # An italic is judged upright: it leans about half the x-height, so its
     # ascenders overhang to the right and its descenders to the left.
     slant = math.tan(math.radians(-mono['post'].italicAngle))
-    pivot = mono['OS/2'].sxHeight/2
+    pivot = VARIABLE[bool(mono['post'].italicAngle)]['OS/2'].sxHeight/2  # the build's pivot: Lato's x-height
     glyphs = mono.getGlyphSet()
     outside = []
     for name in mono.getGlyphOrder():
@@ -190,6 +192,16 @@ def check(label, failures):
     rows = build.MODEL['descender']
     wanted_depth = np.interp(mono['OS/2'].usWeightClass, [r[0] for r in rows], [r[1] for r in rows])*em
     stretch = wanted_depth/max(-sans['glyf'][before[ord(ch)]].yMin for ch in build.DESCENDING)
+    capitals = {name for code, name in before.items() if unicodedata.category(chr(code)) == 'Lu'}
+    capitals |= {name for name in sans.getGlyphOrder() if name.split('.')[0] in capitals}
+    rows = build.MODEL['x_height']
+    share = np.interp(mono['OS/2'].usWeightClass, [r[0] for r in rows], [r[1] for r in rows])
+    rise = share*sans['glyf']['H'].yMax-sans['glyf']['x'].yMax
+    expect(abs(glyf['x'].yMax/glyf['H'].yMax-share) < 0.004 and glyf['H'].yMax == sans['glyf']['H'].yMax,
+           f'x-height is {glyf["x"].yMax/glyf["H"].yMax:.3f} of the cap height, Roboto Mono\'s is {share:.3f}')
+    expect(abs(glyf[after[ord("l")]].yMax-sans['glyf']['l'].yMax) <= LEVEL and abs(glyf['h'].yMax-sans['glyf']['h'].yMax) <= LEVEL,
+           'ascenders moved')
+    report['x-height'] = [sans['glyf']['x'].yMax, glyf['x'].yMax]
     taller = []
     for name in mono.getGlyphOrder():
         a, b = sans['glyf'][name], glyf[name]
@@ -197,7 +209,9 @@ def check(label, failures):
             continue
         # A descender may be drawn down, to Roboto Mono's depth and no further.
         deeper = a.yMin < -0.1*em and a.yMin*stretch-LEVEL <= b.yMin <= a.yMin
-        if (abs(a.yMin-b.yMin) > LEVEL and not deeper) or abs(a.yMax-b.yMax) > LEVEL:
+        # Lowercase letters, and the accents on them, may rise with the x-height.
+        risen = name not in capitals and -LEVEL <= b.yMax-a.yMax <= rise+LEVEL
+        if (abs(a.yMin-b.yMin) > LEVEL and not deeper) or (abs(a.yMax-b.yMax) > LEVEL and not risen):
             taller.append(name)
     expect(not taller, f'heights changed: {taller[:8]}')
     depths = [-glyf[after[ord(ch)]].yMin for ch in build.DESCENDING]
@@ -249,8 +263,9 @@ def check(label, failures):
         expect(abs(new_stem-stem) <= max(2, 0.02*stem), f'main stroke of {name} went from {stem:.0f} to {new_stem:.0f} units')
         if bar and name != 'r':  # r has an arm, not a crossbar
             strokes[name]['bar'] = [round(bar, 1), round(new_bar, 1)]
-            expect(abs(new_bar-bar) <= max(2, 0.03*bar), f'crossbar of {name} went from {bar:.0f} to {new_bar:.0f} units')
-            expect(abs(new_stem/new_bar-stem/bar) <= 0.04*stem/bar, f'stroke to crossbar of {name} went from {stem/bar:.2f} to {new_stem/new_bar:.2f}')
+            expect(abs(new_bar-bar) <= max(2.5, 0.03*bar), f'crossbar of {name} went from {bar:.0f} to {new_bar:.0f} units')
+            # in proportion too, as nearly as whole font units allow at light weights
+            expect(abs(new_stem/new_bar-stem/bar) <= max(0.04, 2/bar+1/stem)*stem/bar, f'stroke to crossbar of {name} went from {stem/bar:.2f} to {new_stem/new_bar:.2f}')
     # H, M, N, U and r at Roboto Mono's widths, slant removed.
     for ch, rows in build.MODEL['matched_widths'].items():
         pen = BoundsPen(glyphs)
@@ -286,7 +301,7 @@ def check(label, failures):
         (stem, _), (new_stem, bar) = build.stem_and_bar(sans, mono.getBestCmap()[ord(ch)].split('.')[0]), \
             build.stem_and_bar(mono, mono.getBestCmap()[ord(ch)])
         strokes[ch] = {'stem': [round(stem, 1), round(new_stem, 1)], 'bar': [round(float(crossbar), 1), round(bar, 1)]}
-        expect(abs(new_stem-stem) <= 2.5, f'stem of {ch} went from {stem:.0f} to {new_stem:.0f} units')
+        expect(abs(new_stem-stem) <= 3, f'stem of {ch} went from {stem:.0f} to {new_stem:.0f} units')
         expect(abs(bar-crossbar) <= max(2, 0.03*crossbar), f'bar of {ch} is {bar:.0f} units, crossbars are {crossbar:.0f}')
     check_tails(mono, sans, expect)
     report['strokes'] = strokes

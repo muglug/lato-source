@@ -4,7 +4,8 @@
 The recipe follows what 55_measure_mono_references.py found in Roboto ->
 Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.json):
 
-  * every spacing glyph sits in a 0.6 em cell; heights do not change
+  * every spacing glyph sits in a 0.6 em cell; cap height and ascenders do
+    not change
   * a glyph is refitted to the ink width its sans width maps to, and the space
     left over is split much as its side bearings were
   * a squeezed or widened glyph keeps its stroke weights: the form changes
@@ -32,7 +33,9 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
   * across the weights a letter widens or narrows as the same letter of
     Roboto Mono does, so that the two families keep step from Thin to Bold
   * descenders are drawn down to the depth of Roboto Mono's; Lato's are
-    shallower and look tight in a mono. This is the one height that changes
+    shallower and look tight in a mono
+  * the x-height is raised to the share of the cap height it has in Roboto
+    Mono (0.743, from Lato's 0.707); cap height and ascenders stay Lato's
   * every printable ASCII character is shifted so that its ink balances,
     left to right, where Roboto Mono's does
   * full stops, commas, colons and semicolons are enlarged
@@ -113,6 +116,8 @@ EDGE = 2  # Units kept clear of the cell's sides when a glyph is shifted to bala
 LONG = 1.6  # A stroke-thick shape this much longer than it is wide is a stroke lying that way.
 NAMED = {'f': 'f', 't': 't'}  # reference character -> Lato glyph refitted to its width
 DESCENDING = 'gjpqy'  # as in 55_measure_mono_references.py
+BAND = 0.09  # Least depth, as a share of the x-height, of the band at the x-height that moves up whole.
+CLEAR = 1.03  # Share of the x-height above which a separate shape is a dot or an accent, not part of the letter.
 DEEP = 0.6  # A lowercase letter reaching this share of the deepest descender has a descender.
 SKIPPED = 'Iiljftr'  # as in 55_measure_mono_references.py: not part of a family's mean widths
 STRIDE = 0.1  # Step along the weight axis, in its own units, when looking for the right x weight.
@@ -685,6 +690,15 @@ class Fitter:
         # ASCII punctuation and symbols sit where Roboto Mono puts them.
         self.symbols = {cmap[ord(ch)]: np.array(rows) for ch, rows in MODEL['symbol_boxes'].items()}
         self.fixed = {'I.ss05', 'I', 'J', 'Je-cy'} | {name for _, _, names in STEM_LETTERS for name in names}
+        # The x-height is raised to the share of the cap height it has in
+        # Roboto Mono, for lowercase letters that stand on the baseline (or
+        # below it) and reach the x-height.
+        self.x_share = np.array(MODEL['x_height'])
+        self.clears = {}
+        self.x_top, self.cap_top = outlines[cmap[ord('x')]].rise.max(axis=1), outlines[cmap[ord('H')]].rise.max(axis=1)
+        self.raised = {name for name, outline in outlines.items()
+                       if name not in marks and outline.segments is not None and self.kinds.get(name) == 'lower'
+                       and outline.rise[1].min() <= 0.1*self.x_top[1] and outline.rise[1].max() >= 0.9*self.x_top[1]}
         # Descenders: Lato's are shallower than Roboto Mono's and look tight in
         # the mono, so they are drawn down to Roboto Mono's depth.
         self.depth = np.array(MODEL['descender'])
@@ -961,14 +975,10 @@ class Fitter:
         where the same character of Roboto Mono does, as far as the cell
         allows. `offset` is where `name` stands from the glyph being fitted."""
         outline, rows = self.outlines[name], self.masses[name]
-        xa, xb, ya, yb = outline.segments
-        x = self.axis.at(xa, fitted.position)*fitted.scale+fitted.shift
+        x = self.axis.at(outline.x, fitted.position)*fitted.scale+fitted.shift
         if offset is not None:
             x -= fitted.scale*self.axis.at(offset, fitted.position)
-        y = self.axis.at(ya, fitted.rise)*fitted.lift[0]+fitted.lift[1]
-        if fitted.levelled and fitted.levelled[0] in self.deep:
-            y = self.descend(y, self.axis.at(self.reach(self.outlines[fitted.levelled[0]]), weight), weight)
-        paths = np.split(np.column_stack([x, y]), outline.paths)
+        paths = polylines(x, self.heights(name, weight, fitted), outline.ends, outline.flags)
         wanted = float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.em
         low, high = EDGE-x.min(), self.cell-EDGE-x.max()
         if low > high:
@@ -992,7 +1002,70 @@ class Fitter:
             y[:count] = moved[:count]
         if levelled in self.deep:
             y[:count] = self.descend(y[:count], self.axis.at(self.reach(self.outlines[levelled]), weight), weight)
+        if levelled in self.raised:
+            y = self.raise_x_height(y, outline.ends, self.clear_above(name), weight)
         return y
+
+    def clear_above(self, name):
+        """For each contour of a glyph, whether it stands clear above the
+        letter: wholly over the x-height and touching nothing that comes
+        down below it. A dot or an accent does; the bar added to the top of
+        l does not, though it is a contour of its own."""
+        if name not in self.clears:
+            outline = self.outlines[name]
+            line = self.x_top[1]*CLEAR
+            boxes, start = [], 0
+            for end in outline.ends:
+                x, y = outline.x[1][start:end+1], outline.y[1][start:end+1]
+                boxes.append((x.min(), x.max(), y.min(), y.max()))
+                start = end+1
+            letter = [b for b in boxes if b[2] <= line]
+            self.clears[name] = [b[2] > line and not any(b[0] < o[1] and o[0] < b[1] and b[2] < o[3] and o[2] < b[3]
+                                                          for o in letter) for b in boxes]
+        return self.clears[name]
+
+    def x_heights(self, weight):
+        """(Lato's x-height, how far it is raised) at `weight`: up to the share
+        of the cap height that Roboto Mono's x-height has."""
+        rows = self.x_share
+        before = self.axis.at(self.x_top, weight)
+        after = float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.axis.at(self.cap_top, weight)
+        return before, max(after-before, 0.0)
+
+    def raise_x_height(self, y, ends, clears, weight):
+        """Raise the x-height of a lowercase letter without touching its
+        strokes or its other heights.
+
+        One stroke's depth at the baseline stays put and one at the x-height
+        moves up whole, so the feet, bars, arches and bowl tops keep their
+        weight; the body between them is stretched. Above the x-height an
+        ascender is taken up less and less, and its top, one stroke deep,
+        not at all. A dot or an accent standing clear above the letter moves
+        up by half the rise, which keeps its distance in proportion."""
+        before, rise = self.x_heights(weight)
+        if not rise:
+            return y
+        stroke = self.axis.at(self.stem, weight)
+        # The band that moves up whole: a stroke deep, and never so shallow
+        # that it misses the crossbar of t, which sits a little under the
+        # x-height however light the weight.
+        band = max(stroke, BAND*before)
+        clear = before*CLEAR  # above the overshoot of the roundest letter
+        result, start = y.copy(), 0
+        for end, apart in zip(ends, clears):
+            part = y[start:end+1]
+            if apart:
+                moved = part+rise/2
+            else:
+                body = (before-stroke-band+rise)/(before-stroke-band)
+                crown = part.max()-stroke  # where the top stroke of an ascender begins
+                above = (part+rise*(crown-part)/(crown-clear)) if crown > clear else part+rise
+                moved = np.select([part <= stroke, part <= before-band, part <= clear, part < crown],
+                                  [part, stroke+(part-stroke)*body, part+rise, above],
+                                  part if crown > clear else part+rise)
+            result[start:end+1] = moved
+            start = end+1
+        return result
 
 
 # --------------------------------------------------------------------------
@@ -1010,8 +1083,20 @@ def simple_glyph(x, y, outline):
     return glyph
 
 
-def move_anchors(font, mapping):
-    """Carry mark attachment points on base glyphs along with their outlines."""
+def move_anchors(font, mapping, lifts):
+    """Carry mark attachment points on base glyphs along with their outlines:
+    across by `mapping`, and those at the x-height up by `lifts`, as far as
+    the accents drawn into the font were moved."""
+
+    def place(name, anchor):
+        if anchor is None or name not in mapping:
+            return
+        anchor.XCoordinate = otRound(mapping[name](anchor.XCoordinate, anchor.YCoordinate))
+        if name in lifts:
+            height, rise = lifts[name]
+            if 0.9*height <= anchor.YCoordinate <= 1.1*height:
+                anchor.YCoordinate = otRound(anchor.YCoordinate+rise)
+
     for lookup in font['GPOS'].table.LookupList.Lookup:
         for sub in lookup.SubTable:
             kind = lookup.LookupType
@@ -1020,14 +1105,12 @@ def move_anchors(font, mapping):
             if kind == 4:
                 for name, record in zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord):
                     for anchor in record.BaseAnchor:
-                        if anchor is not None and name in mapping:
-                            anchor.XCoordinate = otRound(mapping[name](anchor.XCoordinate, anchor.YCoordinate))
+                        place(name, anchor)
             elif kind == 5:
                 for name, attach in zip(sub.LigatureCoverage.glyphs, sub.LigatureArray.LigatureAttach):
                     for component in attach.ComponentRecord:
                         for anchor in component.LigatureAnchor:
-                            if anchor is not None and name in mapping:
-                                anchor.XCoordinate = otRound(mapping[name](anchor.XCoordinate, anchor.YCoordinate))
+                            place(name, anchor)
 
 
 def default_alternates(font):
@@ -1195,7 +1278,10 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic):
         glyph.recalcBounds(glyf)
         hmtx[name] = (advance, getattr(glyph, 'xMin', 0))
 
-    move_anchors(font, anchors)
+    x_height, rise = fitter.x_heights(here)
+    move_anchors(font, anchors, {name: (x_height, rise/2) for name, fitted in done.items()
+                                 if fitted.levelled and fitted.levelled[0] in fitter.raised})
+    font['OS/2'].sxHeight = otRound(x_height+rise)
     restyle(font)
     font['GPOS'].subset_feature_tags({r.FeatureTag for r in font['GPOS'].table.FeatureList.FeatureRecord}-DROPPED_FEATURES)
     font['GPOS'].prune_lookups()

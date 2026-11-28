@@ -122,9 +122,16 @@ measurements, weight by weight, instead of the general curves:
   look tight in a mono; Roboto Mono's reach 0.213 em, and Lato26 Mono's are
   drawn down to that. Everything below the baseline is stretched except the
   lowest band, one stroke thick, which only moves, so the foot of `g`, `j`
-  and `y` keeps its weight. This is the one height that departs from
-  Lato26; it stays inside the font's declared descent, so line spacing is
-  unchanged.
+  and `y` keeps its weight. It stays inside the font's declared descent, so
+  line spacing is unchanged.
+- x-height. Roboto Mono's x-height is 0.743 of its cap height at every
+  weight; Lato's is 0.707. Lato26 Mono's lowercase is raised to Roboto
+  Mono's share of Lato's own cap height (1012 to 1063 units in Regular),
+  while cap height and ascenders stay Lato's. A stroke's depth at the
+  baseline stays put and a band at the x-height moves up whole, so feet,
+  bars, arches and bowl tops keep their weight, and the body between is
+  stretched. Dots and accents above the letter move up by half the rise.
+  With the descenders, these are the only heights that depart from Lato26.
 - Horizontal balance. Every printable ASCII character is shifted so that
   the centre of mass of its ink falls where Roboto Mono's does, as far as
   the cell allows; accented letters move with their base. Only `&`, `K` and
@@ -141,7 +148,7 @@ measurements, weight by weight, instead of the general curves:
 
 `tools/59_compare_roboto_mono.py` lays the result over Roboto Mono for every
 printable ASCII character, unscaled, and reports how much of the ink the two
-do not share. For Regular that is 0.22 on average and for Bold 0.19, against
+do not share. For Regular that is 0.21 on average and for Bold 0.20, against
 0.35 and 0.30 before these steps; what remains is the shape of the letters,
 not their placement. In Bold the strokes are also lighter than Roboto
 Mono's where a letter is squeezed, for the reason under Limits.

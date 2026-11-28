@@ -2,11 +2,12 @@ Lato26 Mono — Lato26 refitted to a fixed 0.6 em cell
 
 Six weights, Thin to Bold, upright and italic, TTF and OTF.
 
-Every spacing glyph is 1200 units wide (2000 per em). Heights (descenders
-apart), stroke weights and the shapes of the letters follow Lato26. Wide letters are squeezed and
-narrow ones widened with their strokes kept: the horizontal coordinates are
-taken from a heavier or lighter point on Lato's weight axis than the vertical
-ones.
+Every spacing glyph is 1200 units wide (2000 per em). Cap height,
+ascenders, stroke weights and the shapes of the letters follow Lato26; the
+x-height is raised and descenders lengthened to Roboto Mono's proportions.
+Wide letters are squeezed and narrow ones widened with their strokes kept:
+the horizontal coordinates are taken from a heavier or lighter point on
+Lato's weight axis than the vertical ones.
 
 The defaults are chosen from Lato's own alternates: the barred capital I and
 tailed l (Lato's ss05), the single-storey g (ss04) and Lato26's revised a and
