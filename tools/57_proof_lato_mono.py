@@ -7,6 +7,14 @@
   code.png              a code sample at text sizes
   stems-<style>.png     letters that were squeezed or widened, enlarged, beside
                         the Lato26 original at the same weight
+  pairs-regular.png     every printable ASCII character, Lato26 Regular beside
+                        Lato26 Mono Regular. Lato26 is shown in the alternate
+                        the mono form was made from (the barred I, tailed l,
+                        single-storey g, ss09 a and e), so that each pair
+                        differs only by the fitting
+  pairs-closeup.png     the same, much enlarged, for the letters given with
+                        --closeup (by default those built on a spine or a
+                        level diagonal, where widening shows first)
 
 Also refreshes compare.html, the code specimen that sets Lato26 Mono beside
 Roboto Mono, Noto Sans Mono and their sans families: its embedded Lato26 Mono
@@ -121,6 +129,38 @@ def stems(labels, path):
     image.save(path)
 
 
+# The stylistic sets that turn Lato26's defaults into the forms the mono uses.
+# ss09 would also swap the tailed l for its own shorter one, so l goes without.
+NEAREST = ['ss04', 'ss05', 'ss09']
+NEAREST_FOR = {'l': ['ss04', 'ss05']}
+
+
+def pairs(text, size, columns, path):
+    """Lato26 Regular (left, grey rule under it) beside Lato26 Mono Regular,
+    one pair per character, on a shared baseline with each font's x-height
+    and the cap height ruled in."""
+    sans, mono = face(SANS, 'Lato26', 'Regular', size), face(MONO, 'Lato26Mono', 'Regular', size)
+    wide, cell, gap = round(size*1.08), round(size*0.6), round(size*0.14)
+    box, line = wide+cell+3*gap, round(size*1.45)
+    rows = -(-len(text)//columns)
+    image = Image.new('RGB', (columns*box+gap, rows*line+gap), 'white')
+    draw = ImageDraw.Draw(image)
+    heights = {key: -font.getbbox(ch, anchor='ls')[1] for key, font, ch in
+               (('cap', sans, 'H'), ('sans x', sans, 'x'), ('mono x', mono, 'x'))}
+    for i, ch in enumerate(text):
+        x, y = gap+(i % columns)*box, gap+(i//columns)*line+round(size*1.02)
+        features = NEAREST_FOR.get(ch, NEAREST)
+        left = x+(wide-sans.getlength(ch, features=features))/2
+        for level in (0, heights['cap']):
+            draw.line([(x, y-level), (x+wide+gap+cell, y-level)], fill=RULE)
+        draw.line([(x, y-heights['sans x']), (x+wide, y-heights['sans x'])], fill=RULE)
+        draw.line([(x+wide+gap, y-heights['mono x']), (x+wide+gap+cell, y-heights['mono x'])], fill=RULE)
+        draw.text((left, y), ch, font=sans, fill=INK, anchor='ls', features=features)
+        draw.text((x+wide+gap, y), ch, font=mono, fill=INK, anchor='ls')
+        draw.line([(x, y+round(size*0.33)), (x+wide, y+round(size*0.33))], fill=GREY)
+    image.save(path)
+
+
 def refresh_comparison(path):
     """Embed the current Lato26 Mono Regular and Italic in the comparison page."""
     page = path.read_text()
@@ -129,7 +169,8 @@ def refresh_comparison(path):
         face = match.group(0)
         if '"Lato specimen"' not in face:
             return face
-        font = TTFont(MONO/f'Lato26Mono-{"Italic" if "font-style: italic" in face else "Regular"}.ttf')
+        # Keep the font's own timestamp, so that an unchanged build leaves the page unchanged.
+        font = TTFont(MONO/f'Lato26Mono-{"Italic" if "font-style: italic" in face else "Regular"}.ttf', recalcTimestamp=False)
         font.flavor = 'woff2'
         packed = io.BytesIO()
         font.save(packed)
@@ -143,7 +184,8 @@ def refresh_comparison(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.parse_args()
+    ap.add_argument('--closeup', default='sftlSaecgz2358', help='letters for the enlarged pairs sheet')
+    args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     built = [p.stem.split('-', 1)[1] for p in sorted(MONO.glob('Lato26Mono-*.ttf'))]
     order = ['Thin', 'Light', 'Regular', 'Medium', 'Semibold', 'Bold']
@@ -158,6 +200,9 @@ def main():
         stems([l for l in labels if l.replace('Italic', '') in ('Thin', '', 'Regular', 'Bold')], OUT/f'stems-{style}.png')
     weights(upright+italic, OUT/'weights.png')
     code([l for l in ('Regular', 'Bold', 'Italic') if l in built], OUT/'code.png')
+    if 'Regular' in built:
+        pairs(''.join(chr(code) for code in range(0x21, 0x7F)), 110, 8, OUT/'pairs-regular.png')
+        pairs(args.closeup, 420, 4, OUT/'pairs-closeup.png')
     if (OUT/'compare.html').exists() and {'Regular', 'Italic'} <= set(built):
         refresh_comparison(OUT/'compare.html')
     print('Wrote', OUT)

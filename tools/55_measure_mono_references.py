@@ -320,6 +320,9 @@ def main():
         'x_height': [[weight, round(measure(load(args.fonts/BOX_FONT, weight), 'x')['top']
                                     / measure(load(args.fonts/BOX_FONT, weight), 'H')['top'], 4)]
                      for weight in range(100, 800, 100)],
+        # How high the hook of Roboto Mono's f reaches (em): above its ascenders.
+        'f_height': [[weight, round(measure(load(args.fonts/BOX_FONT, weight), 'f')['top'], 4)]
+                     for weight in range(100, 800, 100)],
         # How far Roboto Mono's deepest descender reaches below the baseline (em).
         'descender': [[weight, round(max(-measure(load(args.fonts/BOX_FONT, weight), ch)['bottom'] for ch in DESCENDING), 4)]
                       for weight in range(100, 800, 100)],

@@ -38,6 +38,10 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     Mono (0.743, from Lato's 0.707); cap height and ascenders stay Lato's
   * every printable ASCII character is shifted so that its ink balances,
     left to right, where Roboto Mono's does
+  * f takes the foot of the fitted t, turned over, as its hook, and reaches
+    as high as Roboto Mono's f; widening had drawn Lato's hook out flat
+  * the spine of s is brought back to the weight it has beside its arcs in
+    Lato; widening and the taller x-height had made it heavier
   * full stops, commas, colons and semicolons are enlarged
   * ASCII punctuation and symbols are centred where Roboto Mono has them, and
     take its size wherever size is form and not the thickness of a stroke
@@ -48,7 +52,7 @@ makes every weight, upright and italic.
 """
 import argparse
 from collections import ChainMap
-from copy import copy
+from copy import copy, deepcopy
 import importlib
 import json
 import math
@@ -115,6 +119,7 @@ DOTS = ['period', 'comma', 'colon', 'semicolon', 'periodcentered']  # enlarged; 
 EDGE = 2  # Units kept clear of the cell's sides when a glyph is shifted to balance.
 LONG = 1.6  # A stroke-thick shape this much longer than it is wide is a stroke lying that way.
 NAMED = {'f': 'f', 't': 't'}  # reference character -> Lato glyph refitted to its width
+SPINED = 's'  # S is hardly resized and keeps its proportion unaided
 DESCENDING = 'gjpqy'  # as in 55_measure_mono_references.py
 BAND = 0.09  # Least depth, as a share of the x-height, of the band at the x-height that moves up whole.
 CLEAR = 1.03  # Share of the x-height above which a separate shape is a dot or an accent, not part of the letter.
@@ -429,6 +434,37 @@ def centre_of_mass(paths):
     return moment/area
 
 
+def spine_and_arcs(lines):
+    """Measure a letter built like s: a spine between two arcs.
+
+    Upward scanlines through the middle of the letter each cross the bottom
+    arc, the spine and the top arc. Returns their mean thicknesses across
+    the stroke, in that order, and four heights: the top of the bottom arc,
+    the foot and head of the spine, and the underside of the top arc, as far
+    as those scanlines reach. None if the letter is not built that way."""
+    a = np.concatenate([line[:-1] for line in lines])
+    b = np.concatenate([line[1:] for line in lines])
+    found = []
+    for crossing, share, rise in Scan(a[:, 0], b[:, 0], 0.3).levels:
+        run = b[crossing, 1]-a[crossing, 1]
+        at = a[crossing, 1]+share*run
+        lean = np.abs(rise)/np.hypot(run, rise)
+        order = np.argsort(at)
+        inside, entered, runs = False, 0, []
+        for i, count in zip(order, np.cumsum(np.sign(rise)[order])):
+            if count and not inside:
+                inside, entered = True, i
+            elif not count and inside:
+                inside = False
+                runs.append((at[entered], at[i], (at[i]-at[entered])*(lean[i]+lean[entered])/2))
+        if len(runs) == 3:
+            found.append(runs)
+    if len(found) < 3:
+        return None
+    found = np.array(found)
+    return found[:, :, 2].mean(axis=0), (found[:, 0, 1].max(), found[:, 1, 0].min(), found[:, 1, 1].max(), found[:, 2, 0].min())
+
+
 class Scan:
     """Runs of ink along scanlines through the middle of an outline whose y
     coordinates are settled, for any x coordinates: used to try one fit after
@@ -556,6 +592,50 @@ def cap_j(glyf, name, slant, em):
             bar(left-0.17*em, right, top-thickness, top, slant)]
 
 
+def run_of(mask):
+    """Indices of the one unbroken run of a closed contour picked out by `mask`."""
+    starts = np.flatnonzero(mask & ~np.roll(mask, 1))
+    if len(starts) != 1:
+        raise ValueError('Expected one unbroken run')
+    return (starts[0]+np.arange(mask.sum())) % len(mask)
+
+
+def hooked_f(fitter, weight):
+    """f with the hook Lato gives it: the foot of t, turned over.
+
+    Widening f by half, as the references do, draws its hook out flat. The
+    foot of the fitted t is the same curve in Lato and has the room it needs,
+    so the top of the stem is replaced with that foot upside down, raised
+    until the hook reaches as high as Roboto Mono's f. Returns the finished
+    contours, upright, and the height of the old top."""
+    axis, f, t = fitter.axis, fitter.outlines['f'], fitter.outlines['t']
+    drawn = {}
+    for name, outline in (('f', f), ('t', t)):
+        position, rise, scale = fitter.own(name, weight)
+        fitted = Fit(position, rise, scale, 0.0, (name, None))
+        drawn[name] = np.column_stack((axis.at(outline.x, position)*scale, fitter.heights(name, weight, fitted)))
+    end = t.ends[0]+1  # the first contour is the stem and foot, the second the crossbar
+    cut = 0.55*fitter.x_height
+    foot = run_of(axis.at(t.y, weight)[:end] < cut)  # as l takes it: from the right side of the stem round to the left
+    turned = drawn['t'][foot][::-1]*[1, -1]  # now from the left side, over the top, to the right
+    turned_flags = [t.flags[i] for i in foot][::-1]
+    top = float(np.interp(axis.weight(weight), fitter.f_top[:, 0], fitter.f_top[:, 1]))*fitter.em
+
+    end = f.ends[0]+1
+    stem, flags = drawn['f'][:end], f.flags[:end]
+    level = top-(turned[:, 1].max()-turned[0, 1])  # where the turned foot joins the stem
+    old = run_of(stem[:, 1] > level)
+    below = np.roll(np.arange(end), -((old[-1]+1) % end))[:end-len(old)]  # from the right side down and round to the left
+    sides = stem[below[0], 0], stem[below[-1], 0]
+    turned = turned+[sum(sides)/2-(turned[0, 0]+turned[-1, 0])/2, top-turned[:, 1].max()]
+    contours = [[np.vstack((stem[below], turned)), [flags[i] for i in below]+turned_flags]]
+    start = end
+    for end in f.ends[1:]:
+        contours.append([drawn['f'][start:end+1], f.flags[start:end+1]])
+        start = end+1
+    return contours, stem[:, 1].max()
+
+
 def redraw_tails(fitter, fonts, tails, weight):
     """Use the finished t foot at this weight, before placing l and its accents."""
     t = fitter.outlines['t']
@@ -564,6 +644,9 @@ def redraw_tails(fitter, fonts, tails, weight):
     end = t.ends[0]+1  # the second contour is the crossbar
     foot, flags = hook_segment(points[:end], t.flags[:end], 0.55*fitter.x_height)
     foot[:, 0] -= (foot[0, 0]+foot[-1, 0])/2
+    hook, old_top = hooked_f(fitter, weight)
+    fitter.fixed.add('f')  # drawn at its final width and heights: placed, not fitted again
+    fitter.finished.add('f')
     tables = []
     for font in fonts:
         glyf = font['glyf']
@@ -582,6 +665,16 @@ def redraw_tails(fitter, fonts, tails, weight):
         for name in ('J', 'Je-cy'):
             changed[name] = copy(glyf[name])
             write(changed[name], cap_j(glyf, name, fitter.slant, fitter.em))
+        # The finished f, the same in every master, drawn at the slant.
+        changed['f'] = copy(glyf['f'])
+        write(changed['f'], [[np.column_stack((points[:, 0]+(points[:, 1]-fitter.pivot)*fitter.slant, points[:, 1])), flags]
+                             for points, flags in hook])
+        for name in fitter.outlines:  # a mark over f goes up with its hook
+            if glyf[name].isComposite() and glyf[name].components[0].glyphName == 'f':
+                changed[name] = deepcopy(glyf[name])
+                for part in changed[name].components[1:]:
+                    if part.y+glyf[part.glyphName].getCoordinates(glyf)[0].calcBounds()[1] > fitter.x_height:
+                        part.y += otRound(hook[0][0][:, 1].max()-old_top)
         tables.append(ChainMap(changed, glyf))
 
     # Flatten through the revised bases, including nested accents and digraphs.
@@ -694,6 +787,11 @@ class Fitter:
         # Roboto Mono, for lowercase letters that stand on the baseline (or
         # below it) and reach the x-height.
         self.x_share = np.array(MODEL['x_height'])
+        self.f_top = np.array(MODEL['f_height'])
+        self.finished = set()  # glyphs drawn with their final heights already
+        # Letters built as a spine between two arcs, whose spine is rebalanced after fitting.
+        self.spined = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]) for ch in SPINED}
+        self.spines = {}
         self.clears = {}
         self.x_top, self.cap_top = outlines[cmap[ord('x')]].rise.max(axis=1), outlines[cmap[ord('H')]].rise.max(axis=1)
         self.raised = {name for name, outline in outlines.items()
@@ -1000,11 +1098,55 @@ class Fitter:
             there, here = self.axis.at(level, fitted.rise), self.axis.at(level, weight)
             moved = here.min()+(self.axis.at(outline.y, fitted.rise)-there.min())*np.ptp(here)/np.ptp(there)
             y[:count] = moved[:count]
+        if levelled in self.finished:
+            return y
         if levelled in self.deep:
             y[:count] = self.descend(y[:count], self.axis.at(self.reach(self.outlines[levelled]), weight), weight)
         if levelled in self.raised:
             y = self.raise_x_height(y, outline.ends, self.clear_above(name), weight)
+        if levelled in self.spined:
+            y[:count] = self.thin_spine(levelled, weight, fitted, y[:count])
         return y
+
+    def thin_spine(self, name, weight, fitted, y):
+        """Bring the spine of s back into proportion with its arcs.
+
+        Widening s lays its spine flatter, and raising the x-height deepens
+        it, so across the stroke it comes out heavier while the arcs, which
+        are level, keep Lato's weight exactly. The band the spine runs
+        through is drawn in about its middle, and the counters either side
+        take up the room, until spine and arcs stand in the proportion they
+        have in Lato at this weight. The arcs do not move."""
+        if name not in self.spines:
+            outline = self.outlines[name]
+            x = self.axis.at(outline.x, fitted.position)*fitted.scale
+            before = spine_and_arcs(polylines(self.axis.at(outline.x, weight), self.axis.at(outline.y, weight),
+                                              outline.ends, outline.flags))
+            after = spine_and_arcs(polylines(x, y, outline.ends, outline.flags))
+            self.spines[name] = None
+            if before and after:
+                wanted = before[0][1]/(before[0][0]+before[0][2])
+                arc, foot, head, under = after[1]
+                middle = (foot+head)/2
+
+                def drawn_in(share):
+                    return [arc, middle-share*(middle-foot), middle+share*(head-middle), under]
+
+                def excess(share):
+                    moved = np.where((y > arc) & (y < under), np.interp(y, [arc, foot, head, under], drawn_in(share)), y)
+                    strokes = spine_and_arcs(polylines(x, moved, outline.ends, outline.flags))[0]
+                    return strokes[1]/(strokes[0]+strokes[2])-wanted
+
+                if arc < foot < head < under and excess(1.0) > 0:
+                    low, high = 0.7, 1.0
+                    for _ in range(12):
+                        middle_share = (low+high)/2
+                        low, high = (middle_share, high) if excess(middle_share) < 0 else (low, middle_share)
+                    self.spines[name] = [arc, foot, head, under], drawn_in((low+high)/2)
+        if self.spines[name] is None:
+            return y
+        knots, moved = self.spines[name]
+        return np.where((y > knots[0]) & (y < knots[3]), np.interp(y, knots, moved), y)
 
     def clear_above(self, name):
         """For each contour of a glyph, whether it stands clear above the

@@ -78,6 +78,21 @@ its x from about weight 710, a Regular `f` from about 320.
   put back. Accented letters reuse the fit of their base, so `é` contains
   exactly `e`.
 
+**Two letters put right by hand.** Fitting alone left `f` and `s` feeling
+unlike Lato's:
+
+- `f`. Widening it by half, as the references do, drew its hook out flat.
+  The hook is now the foot of the fitted `t` turned over, the curve Lato
+  gives both letters, on the stem and crossbar that the fit had already
+  given `f`. A mark over `f`, as in `ḟ`, goes up with the hook.
+- `s`. Widening lays its spine flatter and the taller x-height deepens it,
+  so across the stroke the spine came out about 6% heavier while the arcs,
+  being level, kept Lato's weight exactly. The band the spine runs through
+  is drawn in about its middle, and the counters either side take up the
+  room, until spine and arcs stand in the proportion they have in Lato at
+  that weight. The arcs do not move. `S` is hardly resized and needs none
+  of this.
+
 **Letters from Lato's own alternates.** The mono makes its choices from the
 forms Lato already has, and re-encodes the characters to them:
 
@@ -131,7 +146,10 @@ measurements, weight by weight, instead of the general curves:
   baseline stays put and a band at the x-height moves up whole, so feet,
   bars, arches and bowl tops keep their weight, and the body between is
   stretched. Dots and accents above the letter move up by half the rise.
-  With the descenders, these are the only heights that depart from Lato26.
+- The height of `f`. Roboto Mono's `f` rises above its ascenders, to
+  0.771 em in Regular, and Lato26 Mono's is raised to the same height.
+  With the descenders and the x-height, these are the only heights that
+  depart from Lato26.
 - Horizontal balance. Every printable ASCII character is shifted so that
   the centre of mass of its ink falls where Roboto Mono's does, as far as
   the cell allows; accented letters move with their base. Only `&`, `K` and

@@ -211,6 +211,7 @@ def check(label, failures):
         deeper = a.yMin < -0.1*em and a.yMin*stretch-LEVEL <= b.yMin <= a.yMin
         # Lowercase letters, and the accents on them, may rise with the x-height.
         risen = name not in capitals and -LEVEL <= b.yMax-a.yMax <= rise+LEVEL
+        risen = risen or name in ('f', 'fdotaccent', 'fpalatalhook')  # f's hook is raised to Roboto Mono's, checked below
         if (abs(a.yMin-b.yMin) > LEVEL and not deeper) or (abs(a.yMax-b.yMax) > LEVEL and not risen):
             taller.append(name)
     expect(not taller, f'heights changed: {taller[:8]}')
@@ -294,6 +295,20 @@ def check(label, failures):
             astray.append(ch)
     expect(not astray, f'not balanced where Roboto Mono\'s are: {" ".join(astray)}')
     report['off balance, held by the cell'] = {ch: v for ch, v in balance.items() if abs(v) > 5}
+    # s: spine and arcs in the proportion they have in Lato26.
+    def spine(font, name):
+        table = font['glyf']
+        coordinates, ends, flags = table[name].getCoordinates(table)
+        points = np.array(coordinates, float).reshape(-1, 2)
+        lean = math.tan(math.radians(-font['post'].italicAngle))
+        strokes = build.spine_and_arcs(build.polylines(points[:, 0]-points[:, 1]*lean, points[:, 1], list(ends), [f & 1 for f in flags]))[0]
+        return strokes[1]/(strokes[0]+strokes[2])
+    strokes['s'] = {'spine to arcs': [round(spine(sans, 's'), 3), round(spine(mono, 's'), 3)]}
+    expect(abs(spine(mono, 's')/spine(sans, 's')-1) < 0.03, f's spine to arcs went from {spine(sans, "s"):.3f} to {spine(mono, "s"):.3f}')
+    # f: its hook reaches Roboto Mono's height, on Lato's stem.
+    rows = build.MODEL['f_height']
+    f_top = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*em
+    expect(abs(glyf['f'].yMax-f_top) <= 3, f'f reaches {glyf["f"].yMax}, Roboto Mono\'s reaches {f_top:.0f}')
     # The bars added to i, j and l: as heavy as Lato26's own lowercase
     # crossbars, on stems that have not changed.
     crossbar = np.mean([build.stem_and_bar(sans, name)[1] for name in 'ft'])
