@@ -91,7 +91,8 @@ def check_tails(mono, sans, expect):
                f'l and t feet differ at y={height}')
 
     stem = runs(jay, 0.8*x_height)[0]
-    cap = runs(jay, mono['glyf']['J'].yMax-8)[0]
+    # The bar's top rises to the stem, as the crossbar of t does, so take it where it is longest.
+    cap = max((runs(jay, mono['glyf']['J'].yMax-below)[0] for below in (8, 16, 24, 32, 48, 64)), key=np.ptp)
     expect(cap[0] < stem[0]-100 and abs(cap[1]-stem[1]) <= 2, 'J bar must extend only to the left')
     old = upright_lines(sans, 'J')
     reach = stem[0]-min(line[:, 0].min() for line in jay)

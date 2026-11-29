@@ -100,6 +100,8 @@ forms Lato already has, and re-encodes the characters to them:
   the foot of `l` copies the fitted `t` curve at each weight. The letters `l`, `i` and `j`
   gain a left-pointing bar. Those added bars are as heavy as the crossbars
   of Lato's own `f` and `t` at each weight, on stems that are not changed.
+  Each begins as the crossbar of the fitted `t` does, with a rounded lower
+  corner and a top edge that rises to the stem, and so does the cap bar of `J`.
   `i` also gets a foot, as in both references, and the hook of `j` is drawn
   out. Greek `Ι`, Cyrillic `І` and `Ї`, and `ŀ` take the same forms; a few
   phonetic letters built on a bare `l` stem, such as `ɬ`, keep it.

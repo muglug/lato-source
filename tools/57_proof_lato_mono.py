@@ -184,7 +184,7 @@ def refresh_comparison(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--closeup', default='sftlSaecgz2358', help='letters for the enlarged pairs sheet')
+    ap.add_argument('--closeup', default='sftlijJISaecgz23', help='letters for the enlarged pairs sheet')
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     built = [p.stem.split('-', 1)[1] for p in sorted(MONO.glob('Lato26Mono-*.ttf'))]

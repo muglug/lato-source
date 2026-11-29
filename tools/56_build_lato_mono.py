@@ -22,7 +22,9 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
   * the narrow stem letters are redrawn with serif bars. Lato already has the
     forms: stylistic set ss05 carries a barred capital I and a tailed l. Here
     they are the defaults; l shares the fitted t foot and l, i and j gain
-    a left-pointing bar. J has a left-only cap bar and a hook from the single-storey g
+    a left-pointing bar. J has a left-only cap bar and a hook from the single-storey g.
+    Those upper bars begin as the crossbar of the fitted t does: a rounded
+    lower corner and a top edge that rises to the stem
   * a and e take the revised forms of Lato26's stylistic set ss09
   * g takes Lato's single-storey form from ss04
   * Lato's stylistic sets, and the alternates only they reached, are dropped.
@@ -291,10 +293,13 @@ def edit_master(font, plan, model, slant):
     lean = (bars['i']['bottom'][0]-bars['i']['bottom'][1])/2*em  # the foot reaches a little further left
     reach = (widths['i']*em-lower_stem)/2
     flag = reach+lean
+    upper = {}  # glyph -> (contour of an upper bar, contour of the stem it sits on), for redraw_tails
     for kind, name, indices in plan:
         contours = read(glyf[name])
         added = []
         for index in indices:
+            if kind.startswith('flag'):
+                upper.setdefault(name, []).append((len(contours)+len(added), index))
             points = upright(contours[index][0], slant)
             top = points[:, 1].max()
             head = points[points[:, 1] > top-2]  # the flat top of the stem
@@ -316,6 +321,7 @@ def edit_master(font, plan, model, slant):
                 added.append(bar(left-flag, right, top-lower_bar, top, slant))
             contours[index][0] = slanted(points, slant)
         write(glyf[name], contours+added)
+    return upper
 
 
 # --------------------------------------------------------------------------
@@ -529,7 +535,7 @@ def load_masters(vf, axis, slant, pivot):
     stems = {name: np.array([upright(read(f['glyf'][name])[index][0], slant)[:, 0].min() for f in fonts])
              for name, (source, index) in origin.items()}
     for font in fonts:
-        edit_master(font, plan, MODEL, slant)
+        upper = edit_master(font, plan, MODEL, slant)
 
     tables = [font['glyf'] for font in fonts]
     outlines = {}
@@ -537,7 +543,7 @@ def load_masters(vf, axis, slant, pivot):
         advances = np.array([font['hmtx'][name][0] for font in fonts], float)
         outlines[name] = master_outline(name, tables, advances, slant, pivot)
     tails = {name: indices for kind, name, indices in plan if kind == 'flag+tail'}
-    return fonts, default, outlines, origin, stems, tails
+    return fonts, default, outlines, origin, stems, tails, upper
 
 
 def master_outline(name, tables, advances, slant, pivot):
@@ -571,7 +577,7 @@ def hook_segment(points, flags, level):
     return points[indices].copy(), [flags[i] for i in indices]
 
 
-def cap_j(glyf, name, slant, em):
+def cap_j(glyf, name, slant, em, lead):
     """Bring the single-storey g hook up to J's baseline and cap stem weight."""
     points = upright(read(glyf[name])[0][0], slant)
     top = points[:, 1].max()
@@ -589,7 +595,7 @@ def cap_j(glyf, name, slant, em):
     contour = np.vstack(([right, top], hook, [left, top]))
     thickness = np.ptp(read(glyf['I.ss05'])[1][0][:, 1])
     return [[slanted(contour, slant), [1, *flags, 1]],
-            bar(left-0.17*em, right, top-thickness, top, slant)]
+            led_bar(lead, left-0.17*em, left, right, top-thickness, top, slant, along=False)]
 
 
 def run_of(mask):
@@ -598,6 +604,55 @@ def run_of(mask):
     if len(starts) != 1:
         raise ValueError('Expected one unbroken run')
     return (starts[0]+np.arange(mask.sum())) % len(mask)
+
+
+def finished(fitter, name, weight):
+    """A glyph as the mono will draw it at `weight`, unplaced: upright points (n, 2)."""
+    outline = fitter.outlines[name]
+    position, rise, scale = fitter.own(name, weight)
+    fitted = Fit(position, rise, scale, 0.0, (name, None))
+    return np.column_stack((fitter.axis.at(outline.x, position)*scale, fitter.heights(name, weight, fitted)))
+
+
+def lead_in(fitter, weight):
+    """The left end of the fitted t's crossbar: a rounded lower corner and a
+    top edge that rises to the stem. Returned as the points of that end, each
+    held either to the end of the bar or to the stem, with its height as a
+    share of the bar's thickness, ready to be set on another bar."""
+    t = fitter.outlines['t']
+    points = finished(fitter, 't', weight)
+    stem = polylines(points[:t.ends[0]+1, 0], points[:t.ends[0]+1, 1], [t.ends[0]], t.flags[:t.ends[0]+1])
+    bar_points, flags = points[t.ends[0]+1:], t.flags[t.ends[0]+1:]
+    # Walk the crossbar from its lower right corner round the left end to its upper right.
+    corners = np.argsort(bar_points[:, 0])[-2:]  # the right end; in the italic it is not quite square
+    lower = corners[np.argmin(bar_points[corners, 1])]
+    order = (lower+1+np.arange(len(bar_points)-2)) % len(bar_points)
+    assert set(corners) == set(range(len(bar_points)))-set(order), 'unexpected t crossbar'
+    bottom, top = bar_points[:, 1].min(), bar_points[corners, 1].max()
+    left = bar_points[:, 0].min()
+    stem_left = ink_runs(stem, bottom-0.02*fitter.em, 1)[0][0]
+    end = bar_points[order, 0] < (left+stem_left)/2
+    return {'from end': np.where(end, bar_points[order, 0]-left, np.nan),
+            'from stem': np.where(end, np.nan, bar_points[order, 0]-stem_left),
+            'height': (bar_points[order, 1]-bottom)/(top-bottom), 'flags': [flags[i] for i in order]}
+
+
+def led_bar(lead, left, stem_left, right, bottom, top, slant, along=True):
+    """A bar from `left` to `right` under `top`, its left end shaped as `lead`.
+
+    The top never passes `top`: on t the crossbar peaks a hair above itself
+    where it meets the cut stem, and these stems are square. `top`-`bottom`
+    is the weight the bar should have: along its arm, where a crossbar is
+    measured and where the rising edge makes it a little thinner than at the
+    stem (`along`), or at the stem itself, to match a square-ended bar."""
+    thickness = top-bottom
+    if along:
+        end = np.nanmax(np.where(np.isnan(lead['from end']), np.nan, lead['height']))  # the top of the bar at its left end
+        thickness /= (min(end, 1)+1)/2
+    x = np.where(np.isnan(lead['from end']), stem_left+lead['from stem'], left+lead['from end'])
+    y = np.minimum(top-thickness+lead['height']*thickness, top)
+    contour = np.vstack(([right, top], [right, top-thickness], np.column_stack((x, y))))
+    return [slanted(contour, slant), [1, 1, *lead['flags']]]
 
 
 def hooked_f(fitter, weight):
@@ -609,11 +664,7 @@ def hooked_f(fitter, weight):
     until the hook reaches as high as Roboto Mono's f. Returns the finished
     contours, upright, and the height of the old top."""
     axis, f, t = fitter.axis, fitter.outlines['f'], fitter.outlines['t']
-    drawn = {}
-    for name, outline in (('f', f), ('t', t)):
-        position, rise, scale = fitter.own(name, weight)
-        fitted = Fit(position, rise, scale, 0.0, (name, None))
-        drawn[name] = np.column_stack((axis.at(outline.x, position)*scale, fitter.heights(name, weight, fitted)))
+    drawn = {name: finished(fitter, name, weight) for name in 'ft'}
     end = t.ends[0]+1  # the first contour is the stem and foot, the second the crossbar
     cut = 0.55*fitter.x_height
     foot = run_of(axis.at(t.y, weight)[:end] < cut)  # as l takes it: from the right side of the stem round to the left
@@ -636,8 +687,10 @@ def hooked_f(fitter, weight):
     return contours, stem[:, 1].max()
 
 
-def redraw_tails(fitter, fonts, tails, weight):
-    """Use the finished t foot at this weight, before placing l and its accents."""
+def redraw_tails(fitter, fonts, tails, upper, weight):
+    """Use the finished t at this weight, before placing l and its accents:
+    its foot for the tail of l and, turned over, for the hook of f; and the
+    left end of its crossbar for the upper bars of l, i, j and J."""
     t = fitter.outlines['t']
     pos, rise, scale = fitter.own('t', weight)
     points = np.column_stack((fitter.axis.at(t.x, pos)*scale, fitter.axis.at(t.y, rise)))
@@ -645,6 +698,7 @@ def redraw_tails(fitter, fonts, tails, weight):
     foot, flags = hook_segment(points[:end], t.flags[:end], 0.55*fitter.x_height)
     foot[:, 0] -= (foot[0, 0]+foot[-1, 0])/2
     hook, old_top = hooked_f(fitter, weight)
+    lead = lead_in(fitter, weight)
     fitter.fixed.add('f')  # drawn at its final width and heights: placed, not fitted again
     fitter.finished.add('f')
     tables = []
@@ -664,7 +718,17 @@ def redraw_tails(fitter, fonts, tails, weight):
             write(changed[name], contours)
         for name in ('J', 'Je-cy'):
             changed[name] = copy(glyf[name])
-            write(changed[name], cap_j(glyf, name, fitter.slant, fitter.em))
+            write(changed[name], cap_j(glyf, name, fitter.slant, fitter.em, lead))
+        for name, bars in upper.items():  # the bars added to l, i and j
+            changed.setdefault(name, copy(glyf[name]))
+            contours = read(changed[name])
+            for index, stem_index in bars:
+                box = upright(contours[index][0], fitter.slant)
+                stem = upright(contours[stem_index][0], fitter.slant)
+                stem_left = stem[stem[:, 1] > stem[:, 1].max()-2, 0].min()
+                contours[index] = led_bar(lead, box[:, 0].min(), stem_left, box[:, 0].max(),
+                                          box[:, 1].min(), box[:, 1].max(), fitter.slant)
+            write(changed[name], contours)
         # The finished f, the same in every master, drawn at the slant.
         changed['f'] = copy(glyf['f'])
         write(changed['f'], [[np.column_stack((points[:, 0]+(points[:, 1]-fitter.pivot)*fitter.slant, points[:, 1])), flags]
@@ -1379,7 +1443,7 @@ def set_names(font, label, italic, bold):
 
 
 def build(vf, axis, slant, pivot, masters, label, weight, italic):
-    fonts, default, originals, origin, stems, tails = masters
+    fonts, default, originals, origin, stems, tails, upper = masters
     outlines = originals.copy()
     em = vf['head'].unitsPerEm
     cell = otRound(MODEL['cell']*em)
@@ -1390,7 +1454,7 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic):
                     default_alternates(font)[0], {n for n in font.getGlyphOrder() if default['glyf'][n].isComposite()},
                     slant, pivot)
     here = axis.position(weight)
-    redraw_tails(fitter, fonts, tails, here)
+    redraw_tails(fitter, fonts, tails, upper, here)
     follow = bases(default, fonts, outlines, origin, stems, marks,
                    [vf.getBestCmap()[ord(ch)] for ch in MODEL['matched_widths']])
     fitter.follow = follow
