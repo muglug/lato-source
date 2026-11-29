@@ -44,6 +44,10 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     as high as Roboto Mono's f; widening had drawn Lato's hook out flat
   * the spine of s is brought back to the weight it has beside its arcs in
     Lato; widening and the taller x-height had made it heavier
+  * the stroke under the bowl of a is thickened towards that of g, so that
+    hinting does not thin it away at text sizes
+  * from Regular up, each weight is fitted from a heavier weight of Lato, so
+    that it carries as much ink as Roboto Mono at the weight it is sold as
   * full stops, commas, colons and semicolons are enlarged
   * ASCII punctuation and symbols are centred where Roboto Mono has them, and
     take its size wherever size is form and not the thickness of a stroke
@@ -83,6 +87,11 @@ FAMILY = 'Lato26 Mono'
 # The references stop at Bold as well: past it there is no heavier master to
 # take the stems of a squeezed M from.
 WEIGHTS = {'Thin': 200, 'Light': 300, 'Regular': 400, 'Medium': 500, 'Semibold': 600, 'Bold': 700}
+# From Regular up, Lato at a given weight is lighter than Roboto Mono at the
+# same weight, so each of these is fitted from a heavier weight of Lato, found
+# by --calibrate and kept in SOURCES_FILE. Thin and Light are Lato's own.
+CALIBRATED = ('Regular', 'Medium', 'Semibold', 'Bold')
+SOURCES_FILE = ROOT/'sources/data/mono-weights.json'
 DROPPED_FEATURES = {'kern', 'liga', 'dlig'}
 # Lato's stylistic sets and alternate menus are not carried over: the mono
 # makes its choices (below) and offers one option of its own.
@@ -116,6 +125,7 @@ REPLACED = {'I': 'I.ss05', 'l': 'l.ss05'}
 DEFAULT_SETS = {'ss04': (), 'ss05': (), 'ss09': ('l', 'f_')}
 # The one option the mono offers: Lato's ss04 turned round, as (new tag, name).
 OPTIONS = {'ss04': ('ss01', 'Double-storey g')}
+BOWL = 0.6  # How far the floor of a's bowl is thickened towards that of g's.
 MAX_ZONE_STRETCH = 1.6  # Longest a tail or hook is drawn out to match the references.
 DOTS = ['period', 'comma', 'colon', 'semicolon', 'periodcentered']  # enlarged; the references leave quotes alone
 EDGE = 2  # Units kept clear of the cell's sides when a glyph is shifted to balance.
@@ -127,6 +137,9 @@ BAND = 0.09  # Least depth, as a share of the x-height, of the band at the x-hei
 CLEAR = 1.03  # Share of the x-height above which a separate shape is a dot or an accent, not part of the letter.
 DEEP = 0.6  # A lowercase letter reaching this share of the deepest descender has a descender.
 SKIPPED = 'Iiljftr'  # as in 55_measure_mono_references.py: not part of a family's mean widths
+BEYOND = 0.5  # How far past the heaviest master, in the axis's own units, a squeezed glyph may take its x from.
+OPEN = 0.33  # Share of a stroke that the counters must still average in width for that to be allowed,
+MERGED = 0.7  # and the share of the gaps crossed between strokes that must still be there.
 STRIDE = 0.1  # Step along the weight axis, in its own units, when looking for the right x weight.
 UPRIGHT = 8  # How strongly upright edges outweigh leaning ones in a glyph's stroke thickness.
 LEVEL = 0.6  # An upward scanline meets a stroke lying nearer level than upright at this lean or more.
@@ -324,6 +337,90 @@ def edit_master(font, plan, model, slant):
     return upper
 
 
+def glyph_lines(glyph, slant):
+    """A simple glyph, upright, as closed polylines; and its contours."""
+    contours = [(upright(points, slant), flags) for points, flags in read(glyph)]
+    points = np.vstack([points for points, _ in contours])
+    lines = polylines(points[:, 0], points[:, 1], list(np.cumsum([len(c) for c, _ in contours])-1),
+                      [flag & 1 for _, flags in contours for flag in flags])
+    return lines, contours
+
+
+def bowl_floor(glyph, slant, em):
+    """The stroke a bowl stands on, where it is thinnest: (thickness, x there,
+    top of the stroke, underside of the stroke above it)."""
+    lines, _ = glyph_lines(glyph, slant)
+    left = min(line[:, 0].min() for line in lines)
+    right = max(line[:, 0].max() for line in lines)
+    found = []
+    for x in np.linspace(left+0.3*(right-left), left+0.6*(right-left), 7)+0.3:
+        runs = ink_runs(lines, x, 0)
+        floor = next((i for i, run in enumerate(runs) if abs(run[0]) < 0.05*em), None)
+        if floor is not None and floor+1 < len(runs):
+            found.append((runs[floor][1]-runs[floor][0], x, runs[floor][1], runs[floor+1][0]))
+    return min(found)
+
+
+def bowl_lift(glyph, rise, slant, em):
+    """How far each point of a bowl's contour goes up to thicken its floor by
+    `rise`: (index of the contour, lift per point).
+
+    The points lifted are those along the floor's upper edge, the bottom of
+    the counter: found as the on-curve points with ink just under them and
+    none just over, from the floor up to the middle of the counter. The lift
+    is whole at the floor and tapers to nothing by the middle, so the sides
+    and top of the bowl are as they were."""
+    lines, contours = glyph_lines(glyph, slant)
+    _, _, top, under = bowl_floor(glyph, slant, em)
+    middle = (top+under)/2
+
+    def inked(x, y):
+        return any(low < y < high for low, high in ink_runs(lines, x+0.3, 0))
+
+    for index, (points, flags) in enumerate(contours):
+        edge = [i for i, ((x, y), flag) in enumerate(zip(points, flags))
+                if flag & 1 and top-0.01*em <= y <= middle and inked(x, y-3) and not inked(x, y+3)]
+        if edge:
+            count = len(points)
+            first, last = edge[0], edge[-1]
+            while not flags[(first-1) % count] & 1:  # the control points either side belong to the edge too
+                first -= 1
+            while not flags[(last+1) % count] & 1:
+                last += 1
+            lift = np.zeros(count)
+            along = np.arange(first, last+1) % count
+            lift[along] = rise*np.clip((middle-points[along, 1])/(middle-top), 0, 1)
+            return index, lift
+    raise ValueError('no bowl floor found')
+
+
+def thicken_bowls(fonts, default, letter, like, slant):
+    """Give the bowl of a a sturdier floor, in every master.
+
+    In Lato26's a the stroke under the bowl is a fifth thinner than under
+    the bowls of g, o and d, and at text sizes the hinting thins it further
+    than theirs. The bottom of the counter is raised part of the way to
+    where the counter of g sits. Every glyph drawn with the same bowl
+    follows."""
+    em = default['head'].unitsPerEm
+    index = bowl_lift(default['glyf'][letter], 1.0, slant, em)[0]
+    bowl = read(default['glyf'][letter])[index][0]
+    shared = [(name, matching_contours(default['glyf'][name], bowl)) for name in default.getGlyphOrder()
+              if default['glyf'][name].numberOfContours > 0]
+    for font in fonts:
+        glyf = font['glyf']
+        rise = BOWL*(bowl_floor(glyf[like], slant, em)[0]-bowl_floor(glyf[letter], slant, em)[0])
+        if rise <= 0:
+            continue
+        _, lift = bowl_lift(glyf[letter], rise, slant, em)
+        for name, indices in shared:
+            if indices:
+                contours = read(glyf[name])
+                for i in indices:
+                    contours[i][0] = contours[i][0]+np.column_stack((lift*slant, lift))
+                write(glyf[name], contours)
+
+
 # --------------------------------------------------------------------------
 # Master outlines
 
@@ -504,6 +601,24 @@ class Scan:
                     found.append((at[i]-at[entered], lean[entered], lean[i]))
         return found
 
+    def counters(self, xa, xb):
+        """(how many gaps the scanlines cross between runs of ink, their mean
+        width): whether the counters are open. The mean, because where
+        diagonals meet the gap narrows to nothing by design."""
+        gaps = []
+        for crossing, share, rise in self.levels:
+            at = xa[crossing]+share*(xb[crossing]-xa[crossing])
+            order = np.argsort(at)
+            inside, left = False, None
+            for position, count in zip(at[order], np.cumsum(np.sign(rise)[order])):
+                if count and not inside:
+                    inside = True
+                    if left is not None:
+                        gaps.append(position-left)
+                elif not count and inside:
+                    inside, left = False, position
+        return len(gaps), (float(np.mean(gaps)) if gaps else np.inf)
+
     def thickness(self, xa, xb):
         """Typical stroke thickness. Each run is turned to the thickness
         across the stroke by the lean of its edges, so that a diagonal counts
@@ -536,6 +651,9 @@ def load_masters(vf, axis, slant, pivot):
              for name, (source, index) in origin.items()}
     for font in fonts:
         upper = edit_master(font, plan, MODEL, slant)
+    # The a the mono uses, and the g its bowl is judged against.
+    chosen, cmap = default_alternates(vf)[0], vf.getBestCmap()
+    thicken_bowls(fonts, default, *(chosen.get(cmap[ord(ch)], cmap[ord(ch)]) for ch in 'ag'), slant)
 
     tables = [font['glyf'] for font in fonts]
     outlines = {}
@@ -670,7 +788,7 @@ def hooked_f(fitter, weight):
     foot = run_of(axis.at(t.y, weight)[:end] < cut)  # as l takes it: from the right side of the stem round to the left
     turned = drawn['t'][foot][::-1]*[1, -1]  # now from the left side, over the top, to the right
     turned_flags = [t.flags[i] for i in foot][::-1]
-    top = float(np.interp(axis.weight(weight), fitter.f_top[:, 0], fitter.f_top[:, 1]))*fitter.em
+    top = float(np.interp(fitter.declared, fitter.f_top[:, 0], fitter.f_top[:, 1]))*fitter.em
 
     end = f.ends[0]+1
     stem, flags = drawn['f'][:end], f.flags[:end]
@@ -816,9 +934,12 @@ class Fit(NamedTuple):
 
 
 class Fitter:
-    def __init__(self, axis, outlines, marks, em, x_height, cmap, defaults, composites, slant, pivot):
+    def __init__(self, axis, outlines, marks, em, x_height, cmap, defaults, composites, slant, pivot, declared):
         self.axis, self.outlines, self.marks = axis, outlines, marks
         self.slant, self.pivot = slant, pivot
+        # The weight the font is sold as. Everything taken from Roboto Mono is
+        # read at this weight, whichever weight of Lato the outlines come from.
+        self.declared = declared
         self.em = em
         self.cell = MODEL['cell']*em
         self.x_height = x_height
@@ -891,7 +1012,7 @@ class Fitter:
         """Draw a descender down to Roboto Mono's depth. Everything below the
         baseline is stretched except the lowest band, one stroke thick, which
         only moves: the foot of a hook keeps its weight."""
-        factor = float(np.interp(self.axis.weight(weight), self.depth[:, 0], self.depth[:, 1]))*self.em/self.axis.at(self.deepest, weight)
+        factor = float(np.interp(self.declared, self.depth[:, 0], self.depth[:, 1]))*self.em/self.axis.at(self.deepest, weight)
         if factor <= 1:
             return y
         drop = depth*(factor-1)
@@ -904,7 +1025,7 @@ class Fitter:
         """How much wider than at Regular a glyph is drawn at `weight`: what
         Roboto Mono does for the same letter, or for its kind of glyph."""
         rows = self.grows.get(name, self.grows_kind[self.kinds.get(name, 'other')])
-        return float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))
+        return float(np.interp(self.declared, rows[:, 0], rows[:, 1]))
 
     def target(self, name, weight):
         """Ink width for a glyph at `weight`: its width in the Regular mono,
@@ -913,7 +1034,7 @@ class Fitter:
         last step a bold y is four fifths the width of Roboto Mono's."""
         if name in self.box:
             rows = self.box[name]
-            return float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.em
+            return float(np.interp(self.declared, rows[:, 0], rows[:, 1]))*self.em
         if name in self.named:
             return self.named[name]*self.growth(name, weight)
         kind = self.kinds.get(name, 'other')
@@ -975,19 +1096,41 @@ class Fitter:
                 return self.thickness(outline, position, position, scale)-wanted
             return self.thickness(outline, weight, position, scale, scan)-wanted
 
-        position = self.seek(excess, weight)
+        xa, xb, ya, yb = outline.segments
+
+        def counters(position):
+            rise = position if together else weight
+            return Scan(axis.at(ya, rise), axis.at(yb, rise)).counters(
+                axis.at(xa, position)*target/self.width(outline, position),
+                axis.at(xb, position)*target/self.width(outline, position))
+
+        gaps = counters(weight)[0]
+
+        def open_at(position):
+            """Past the heaviest master the outline is Lato drawn on: allowed
+            only while most of the counters the scanlines cross are still
+            there (strokes that meet may merge a scanline sooner) and average
+            a third of a stroke in width."""
+            found, gap = counters(position)
+            return found >= MERGED*gaps and gap >= OPEN*wanted
+
+        position = self.seek(excess, weight, BEYOND, open_at)
         return position, (position if together else weight)
 
-    def seek(self, excess, weight):
+    def seek(self, excess, weight, beyond=0.0, allowed=None):
         """Where on the weight axis `excess` (strokes too thick: positive)
         comes to nothing. Walk from the weight asked for towards heavier or
         lighter until it changes sign, then close in. Far-apart x and y can
         cross an outline over itself, so the ends of the axis are not tried
-        first."""
+        first. `beyond` lets the walk run past the heaviest master, for as
+        long as `allowed` says the outline holds up there."""
         heavier = excess(weight) < 0
-        near, limit = weight, float(self.axis.peaks[-1] if heavier else self.axis.peaks[0])
+        heaviest = float(self.axis.peaks[-1])
+        near, limit = weight, heaviest+beyond if heavier else float(self.axis.peaks[0])
         while True:
             far = min(near+STRIDE, limit) if heavier else max(near-STRIDE, limit)
+            if far > heaviest and allowed is not None and not allowed(far):
+                return max(near, min(heaviest, far))
             try:
                 crossed = (excess(far) < 0) != heavier
             except TypeError:  # the outline has no strokes left to measure there
@@ -1018,7 +1161,7 @@ class Fitter:
         point on the weight axis that makes them so."""
         outline, axis = self.outlines[name], self.axis
         rows = self.symbols[name]
-        left, right, bottom, top = (float(np.interp(axis.weight(weight), rows[:, 0], rows[:, i]))*self.em for i in (1, 2, 3, 4))
+        left, right, bottom, top = (float(np.interp(self.declared, rows[:, 0], rows[:, i]))*self.em for i in (1, 2, 3, 4))
         left, right = max(left, 0.0), min(right, self.cell)  # Roboto Mono's bold ampersand leans out of its cell
         base = self.dot_weight(weight) if name in DOTS else weight
         xa, xb, ya, yb = outline.segments
@@ -1086,7 +1229,7 @@ class Fitter:
         stem = self.axis.at(self.stem, weight)
         letter = height >= TALL*self.x_height and width >= NARROW*stem
         if name in self.fixed or (not letter and name not in self.named):
-            widest = self.widest*float(np.interp(self.axis.weight(weight), self.grows_widest[:, 0], self.grows_widest[:, 1]))
+            widest = self.widest*float(np.interp(self.declared, self.grows_widest[:, 0], self.grows_widest[:, 1]))
             if width <= widest:
                 return weight, weight, 1.0
             target = widest
@@ -1102,8 +1245,13 @@ class Fitter:
         share = 0.5
         if left+right > 0.02*self.em:
             share = 0.5+MODEL['placement']*(float(np.clip(left/(left+right), 0, 1))-0.5)
-        fitted = self.axis.at(outline.edge, position)*scale
-        return (self.cell-np.ptp(fitted))*share-fitted.min()
+        # Every point of the flattened outline: a curve can swell past its
+        # on-curve points, most of all when x is taken from past the heaviest master.
+        fitted = self.axis.at(np.concatenate(outline.segments[:2], axis=1), position)*scale
+        shift = (self.cell-np.ptp(fitted))*share-fitted.min()
+        if np.ptp(fitted) <= self.cell:  # and so keep the ink inside the cell wherever it fits
+            shift = float(np.clip(shift, -fitted.min(), self.cell-fitted.max()))
+        return shift
 
     def fit(self, name, weight, done):
         """The Fit of one glyph at one weight."""
@@ -1115,7 +1263,7 @@ class Fitter:
             base, offset, count = self.follow[name]
             led = self.fit(base, weight, done)
             shift = led.shift-led.scale*self.axis.at(offset, led.position)
-            edge = self.axis.at(outline.edge, led.position)*led.scale+shift
+            edge = self.axis.at(np.concatenate(outline.segments[:2], axis=1), led.position)*led.scale+shift
             if edge.min() >= 0 and edge.max() <= self.cell:
                 result = led._replace(shift=shift, levelled=led.levelled and (led.levelled[0], count))
         if result is None:
@@ -1141,7 +1289,7 @@ class Fitter:
         if offset is not None:
             x -= fitted.scale*self.axis.at(offset, fitted.position)
         paths = polylines(x, self.heights(name, weight, fitted), outline.ends, outline.flags)
-        wanted = float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.em
+        wanted = float(np.interp(self.declared, rows[:, 0], rows[:, 1]))*self.em
         low, high = EDGE-x.min(), self.cell-EDGE-x.max()
         if low > high:
             return fitted
@@ -1235,7 +1383,7 @@ class Fitter:
         of the cap height that Roboto Mono's x-height has."""
         rows = self.x_share
         before = self.axis.at(self.x_top, weight)
-        after = float(np.interp(self.axis.weight(weight), rows[:, 0], rows[:, 1]))*self.axis.at(self.cap_top, weight)
+        after = float(np.interp(self.declared, rows[:, 0], rows[:, 1]))*self.axis.at(self.cap_top, weight)
         return before, max(after-before, 0.0)
 
     def raise_x_height(self, y, ends, clears, weight):
@@ -1442,18 +1590,21 @@ def set_names(font, label, italic, bold):
     font['head'].macStyle = (1 if bold else 0) | (2 if italic else 0)
 
 
-def build(vf, axis, slant, pivot, masters, label, weight, italic):
+def build(vf, axis, slant, pivot, masters, label, weight, italic, source=None):
+    """One font: `weight` is what it is sold as, `source` the weight of Lato
+    its outlines are fitted from (the same unless told otherwise)."""
+    source = weight if source is None else source
     fonts, default, originals, origin, stems, tails, upper = masters
     outlines = originals.copy()
     em = vf['head'].unitsPerEm
     cell = otRound(MODEL['cell']*em)
-    font = instantiateVariableFont(vf, {'wght': weight}, inplace=False, overlap=OverlapMode.KEEP_AND_DONT_SET_FLAGS)
+    font = instantiateVariableFont(vf, {'wght': source}, inplace=False, overlap=OverlapMode.KEEP_AND_DONT_SET_FLAGS)
     classes = font['GDEF'].table.GlyphClassDef.classDefs
     marks = {n for n in font.getGlyphOrder() if classes.get(n) == 3 or not default['hmtx'][n][0]}
     fitter = Fitter(axis, outlines, marks, em, font['OS/2'].sxHeight, vf.getBestCmap(),
                     default_alternates(font)[0], {n for n in font.getGlyphOrder() if default['glyf'][n].isComposite()},
-                    slant, pivot)
-    here = axis.position(weight)
+                    slant, pivot, weight)
+    here = axis.position(source)
     redraw_tails(fitter, fonts, tails, upper, here)
     follow = bases(default, fonts, outlines, origin, stems, marks,
                    [vf.getBestCmap()[ord(ch)] for ch in MODEL['matched_widths']])
@@ -1501,9 +1652,45 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic):
     for tag in ('STAT',):
         if tag in font:
             del font[tag]
+    font['OS/2'].usWeightClass = weight
     set_names(font, label, italic, weight == 700)
     prune_glyphs(font)
     return font, report
+
+
+def calibrate():
+    """Find, for each weight in CALIBRATED, the weight of Lato whose mono
+    carries the ink of Roboto Mono at that weight: the ink of an average
+    letter or figure, measured on the upright as 55_measure_mono_references.py
+    measures Roboto Mono. The italic is fitted from the same weights."""
+    import tempfile
+    measure = importlib.import_module('55_measure_mono_references')
+    vf = TTFont(ROOT/'build/Lato26-Variable/Lato26-Variable.ttf')
+    axis, pivot = Axis(vf), vf['OS/2'].sxHeight/2
+    masters = load_masters(vf, axis, 0.0, pivot)
+    wanted = np.array(MODEL['ink'])
+    heaviest = float(axis.triple[2])
+
+    def ink(name, source):
+        font, _ = build(vf, axis, 0.0, pivot, masters, name, WEIGHTS[name], False, source)
+        with tempfile.TemporaryDirectory() as directory:
+            font.save(Path(directory)/'trial.ttf')
+            return measure.mean_ink(measure.load(Path(directory)/'trial.ttf', None))
+
+    sources = dict(WEIGHTS)
+    for name in CALIBRATED:
+        target = float(np.interp(WEIGHTS[name], wanted[:, 0], wanted[:, 1]))
+        a, b = float(WEIGHTS[name]), min(WEIGHTS[name]+80.0, heaviest)
+        fa, fb = ink(name, a)-target, ink(name, b)-target
+        for _ in range(6):
+            if abs(fb) < 0.002*target or fa == fb:
+                break
+            a, b, fa = b, float(np.clip(b-fb*(b-a)/(fb-fa), WEIGHTS[name], heaviest)), fb
+            fb = ink(name, b)-target
+        sources[name] = round(b)
+        print(f'{name}: fitted from Lato {sources[name]}; ink {(fb+target):.4f}, Roboto Mono {target:.4f}', flush=True)
+    SOURCES_FILE.write_text(json.dumps(sources, indent=1)+'\n')
+    print('Wrote', SOURCES_FILE)
 
 
 def main():
@@ -1514,8 +1701,14 @@ def main():
     ap.add_argument('--model', type=Path, default=ROOT/'sources/data/mono-references.json')
     ap.add_argument('--output', type=Path, default=ROOT/'build/Lato26-Mono')
     ap.add_argument('--no-hint', action='store_true', help='Skip ttfautohint and the CFF export, for quick proofs')
+    ap.add_argument('--calibrate', action='store_true',
+                    help='Find the weight of Lato each of CALIBRATED must be fitted from to carry as much ink as Roboto '
+                         'Mono at the weight it is sold as, write them to SOURCES_FILE, and stop')
     args = ap.parse_args()
     MODEL = json.loads(args.model.read_text())['model']
+    if args.calibrate:
+        return calibrate()
+    sources = dict(WEIGHTS, **(json.loads(SOURCES_FILE.read_text()) if SOURCES_FILE.exists() else {}))
     upstream = importlib.import_module('47_build_upstream_ss05')
     from static_overlaps import remove_overlaps
     upstream.CACHE.mkdir(parents=True, exist_ok=True)
@@ -1533,7 +1726,7 @@ def main():
         masters = load_masters(vf, axis, slant, pivot)
         for name in args.weights:
             label = ('Italic' if name == 'Regular' else name+'Italic') if italic else name
-            font, report = build(vf, axis, slant, pivot, masters, label, WEIGHTS[name], italic)
+            font, report = build(vf, axis, slant, pivot, masters, label, WEIGHTS[name], italic, sources[name])
             overlapping = remove_overlaps(font)
             if not args.no_hint:
                 font = upstream.hint_current(font)

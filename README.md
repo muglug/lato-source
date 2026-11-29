@@ -35,6 +35,7 @@ Thin to Bold, upright and italic, in `build/Lato26-Mono/` and
 `build/Lato26-Mono.zip`. Every spacing glyph is 1200 units wide (0.6 em).
 
 ```sh
+.venv/bin/python tools/56_build_lato_mono.py --calibrate   # only after the model or the fitting changes
 .venv/bin/python tools/56_build_lato_mono.py
 .venv/bin/python tools/58_check_lato_mono.py
 .venv/bin/python tools/57_proof_lato_mono.py   # sheets in output/lato-mono/
@@ -65,9 +66,10 @@ strokes live in the y coordinates and are never touched. A Regular `M` takes
 its x from about weight 710, a Regular `f` from about 320.
 
 - Widened letters keep both strokes exactly. The stem of `f` and `t` is 53,
-  96, 179, 196, 215 and 247 units from Thin to Bold in Lato26 and within a
-  unit of that in the mono; their crossbars keep Lato26's y coordinates. So
-  the proportion of crossbar to stem is Lato's at every weight.
+  96, 184, 232, 251 and 270 units from Thin to Bold in Lato26 at the weights
+  the mono is fitted from (see Weight, below) and within a unit of that in
+  the mono; their crossbars keep Lato26's y coordinates. So the proportion
+  of crossbar to stem is Lato's at every weight.
 - Squeezed letters give up a little stem, at the rate the references did: in
   Regular `H` keeps 94% and `M` 89%.
 - A glyph made only of diagonals (`W`, `V`, `v`, `w`, `x`, `y`) takes both
@@ -78,8 +80,8 @@ its x from about weight 710, a Regular `f` from about 320.
   put back. Accented letters reuse the fit of their base, so `é` contains
   exactly `e`.
 
-**Two letters put right by hand.** Fitting alone left `f` and `s` feeling
-unlike Lato's:
+**Three letters put right by hand.** Fitting alone left `f` and `s` feeling
+unlike Lato's, and `a` had a weakness of its own at text sizes:
 
 - `f`. Widening it by half, as the references do, drew its hook out flat.
   The hook is now the foot of the fitted `t` turned over, the curve Lato
@@ -92,6 +94,13 @@ unlike Lato's:
   room, until spine and arcs stand in the proportion they have in Lato at
   that weight. The arcs do not move. `S` is hardly resized and needs none
   of this.
+- `a`. In Lato26's ss09 `a` the stroke under the bowl is a fifth thinner
+  than under the bowls of `g`, `o` and `d` (111 units at its thinnest in
+  Regular, against 135 for `g`), and hinting thinned it further at text
+  sizes. The bottom of its counter is raised 60% of the way to where the
+  counter of `g` sits, to 127 units, tapering to nothing by the middle of
+  the counter so the rest of the bowl is unchanged. The italic `a` already
+  stands on a floor as thick as `g`'s and is left alone.
 
 **Letters from Lato's own alternates.** The mono makes its choices from the
 forms Lato already has, and re-encodes the characters to them:
@@ -121,6 +130,18 @@ mono has one stylistic set of its own: **ss01** gives the double-storey `g`.
 **Matched to Roboto Mono outright.** Six things take Roboto Mono's own
 measurements, weight by weight, instead of the general curves:
 
+- Weight. From Regular up, Lato is lighter than Roboto Mono at the same
+  weight number: fitted from Lato 700, the Bold carried 93% of Roboto Mono
+  Bold's ink on stems of 0.124 em against 0.136, and Medium and Semibold
+  86-88%. So each of those weights is fitted from a heavier weight of Lato:
+  Regular from 430, Medium from 656, Semibold from 714 and Bold from 780.
+  `tools/56_build_lato_mono.py --calibrate` finds them, so that an average
+  letter or figure carries exactly the ink of Roboto Mono's at the weight
+  the font is sold as, and keeps them in `sources/data/mono-weights.json`.
+  The italics are fitted from the same weights. The fonts still declare
+  400, 500, 600 and 700, and "Lato26" below means Lato26 at the weight
+  fitted from. Thin and Light are Lato's own 200 and 300, which carry 60%
+  and 80% of Roboto Mono's ink at those numbers.
 - How letters change width with weight. A glyph's width is settled in
   Regular, from Lato's own proportions, and from there it widens or narrows
   as the same letter of Roboto Mono does: about 6% wider in Bold on average,
@@ -168,10 +189,9 @@ measurements, weight by weight, instead of the general curves:
 
 `tools/59_compare_roboto_mono.py` lays the result over Roboto Mono for every
 printable ASCII character, unscaled, and reports how much of the ink the two
-do not share. For Regular that is 0.21 on average and for Bold 0.20, against
+do not share. For Regular that is 0.20 on average and for Bold 0.18, against
 0.35 and 0.30 before these steps; what remains is the shape of the letters,
-not their placement. In Bold the strokes are also lighter than Roboto
-Mono's where a letter is squeezed, for the reason under Limits.
+not their placement or their weight.
 
 The italic keeps Lato's 7 degrees, and its `|` stays upright as in Lato
 Italic. Roboto's sans and mono italics both lean
@@ -182,11 +202,14 @@ to 9.5 degrees. Both are recorded in the model.
 Kerning and the `liga`/`dlig` ligatures are removed, mark attachment points
 move with their bases, and the statics are hinted with the Lato26 recipe.
 
-**Limits.** The family stops at Bold because a squeezed letter needs strokes
-from a master heavier than itself. Lato's `W` is a full em wide and loses
-half of it: its strokes keep about 84% of their thickness in Regular, and
-73% in Bold, where they already come from Black. The stems of a Bold `M`
-keep 74%. There is no variable mono font, and no slashed zero. Lato26's own
+**Limits.** A squeezed letter needs strokes from a weight heavier than its
+own, and from Semibold up that is heavier than Black. There x is taken from
+Lato drawn on past its heaviest master, by up to half the distance between
+its last two masters, for as long as the counters stay open; `@`, `%` and
+`&` close too soon and stop at Black. Lato's `W` is a full em wide and loses
+half of it: its strokes keep about 84% of their thickness in Regular and 80%
+in Bold, and the stems of `M` 89% and 79%. That is why the family stops at
+Bold. There is no variable mono font, and no slashed zero. Lato26's own
 ss09 `l`, with its shorter tail, is not available in the mono.
 
 `tools/58_check_lato_mono.py` verifies all of the above on the built fonts:

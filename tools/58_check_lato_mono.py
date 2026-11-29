@@ -15,6 +15,8 @@
   * H, M, N, U and r are as wide as Roboto Mono's at the same weight; ASCII
     punctuation and symbols are as high in the cell as Roboto Mono's; and
     every ASCII character balances, left to right, where Roboto Mono's does
+  * weight: from Regular up, each upright carries the ink of Roboto Mono at
+    the weight it is sold as
   * layout: no kerning, no ligatures; marks still attach over their bases
 
 Writes build/proofs/lato-mono-validation.json and exits non-zero on failure.
@@ -23,6 +25,7 @@ import importlib
 import json
 import math
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -31,6 +34,7 @@ import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,6 +50,8 @@ DIAGONAL = 'WwVvXxY'  # nothing but diagonals: judged by thickness across the st
 STEMMED = 'MNKkHmnhu'  # an upright stem on the left, squeezed or not: judged by that stem
 WIDENED = 'ftr'  # widened by half: the form grows, the strokes must not
 LEVEL = 8  # Font units a glyph's top or bottom may move: overlap removal redraws curves.
+SOURCES = dict(build.WEIGHTS, **(json.loads(build.SOURCES_FILE.read_text()) if build.SOURCES_FILE.exists() else {}))
+SCRATCH = tempfile.TemporaryDirectory()
 VARIABLE = {italic: TTFont(ROOT/f'build/Lato26-Variable/Lato26-Variable{"Italic" if italic else ""}.ttf')
             for italic in (False, True)}
 
@@ -123,6 +129,14 @@ def attachment(path, font, text):
 
 def check(label, failures):
     mono_path, sans_path = MONO/f'Lato26Mono-{label}.ttf', SANS/f'Lato26-{label}.ttf'
+    # From Regular up the mono is fitted from a heavier weight of Lato than
+    # the one it is sold as; it is judged against Lato26 at that weight.
+    italic = label.endswith('Italic')
+    sold = (label[:-len('Italic')] or 'Regular') if italic else label  # the weight name it is sold under
+    if SOURCES[sold] != build.WEIGHTS[sold]:
+        sans_path = Path(SCRATCH.name)/f'Lato26-{label}.ttf'
+        instantiateVariableFont(VARIABLE[italic], {'wght': SOURCES[sold]}, inplace=False,
+                                overlap=OverlapMode.KEEP_AND_DONT_SET_FLAGS).save(sans_path)
     mono, sans = TTFont(mono_path), TTFont(sans_path)
     cell = round(build.MODEL['cell']*mono['head'].unitsPerEm)
     report = {}
@@ -130,6 +144,8 @@ def check(label, failures):
     def expect(condition, message):
         if not condition:
             failures.append(f'{label}: {message}')
+
+    expect(mono['OS/2'].usWeightClass == build.WEIGHTS[sold], f'weight class {mono["OS/2"].usWeightClass}')
 
     # Fixed pitch.
     advances = {name: mono['hmtx'][name][0] for name in mono.getGlyphOrder()}
@@ -306,6 +322,12 @@ def check(label, failures):
         return strokes[1]/(strokes[0]+strokes[2])
     strokes['s'] = {'spine to arcs': [round(spine(sans, 's'), 3), round(spine(mono, 's'), 3)]}
     expect(abs(spine(mono, 's')/spine(sans, 's')-1) < 0.03, f's spine to arcs went from {spine(sans, "s"):.3f} to {spine(mono, "s"):.3f}')
+    # a: the stroke under its bowl thickened part of the way to g's.
+    names = [after[ord(ch)] for ch in 'ag']
+    was, like = (build.bowl_floor(sans['glyf'][name], slant, em)[0] for name in names)
+    now = build.bowl_floor(glyf[names[0]], slant, em)[0]
+    strokes['a bowl floor'] = [round(was), round(now), round(like)]
+    expect(abs(now-(was+build.BOWL*max(like-was, 0))) <= 5, f'floor of the a bowl is {now:.0f} units; Lato26 has {was:.0f} and g {like:.0f}')
     # f: its hook reaches Roboto Mono's height, on Lato's stem.
     rows = build.MODEL['f_height']
     f_top = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*em
@@ -321,6 +343,15 @@ def check(label, failures):
         expect(abs(bar-crossbar) <= max(2, 0.03*crossbar), f'bar of {ch} is {bar:.0f} units, crossbars are {crossbar:.0f}')
     check_tails(mono, sans, expect)
     report['strokes'] = strokes
+
+    # Weight: the ink of an average letter or figure, against Roboto Mono's
+    # at the weight this font is sold as, for the weights that are calibrated.
+    if sold in build.CALIBRATED and not italic:
+        rows = build.MODEL['ink']
+        wanted = np.interp(build.WEIGHTS[sold], [r[0] for r in rows], [r[1] for r in rows])
+        carried = measure.mean_ink(b)
+        report['ink'] = [round(float(wanted), 4), round(carried, 4)]
+        expect(abs(carried/wanted-1) < 0.015, f'carries {carried/wanted:.3f} of Roboto Mono\'s ink')
 
     # Layout.
     gsub = {r.FeatureTag for r in mono['GSUB'].table.FeatureList.FeatureRecord}

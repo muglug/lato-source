@@ -13,7 +13,8 @@ character both families encode and records what the designers changed:
   * the width of Roboto Mono's H, M, N, U and r at each weight, which the
     build matches outright, the depth of its descenders, and its x-height
     as a share of its cap height
-  * how every letter and figure of Roboto Mono widens with weight
+  * how every letter and figure of Roboto Mono widens with weight, and how
+    much ink an average one carries
   * where Roboto Mono places each ASCII punctuation mark and symbol in the
     cell, and where the ink of every ASCII character balances left to right
   * the slant of each italic, sans against mono
@@ -153,6 +154,11 @@ def slant(font):
     rows = np.nonzero(ink.any(axis=1))[0]
     high, low = (int(rows.min()+share*np.ptp(rows)) for share in (0.2, 0.8))
     return math.degrees(math.atan((np.nonzero(ink[high])[0].min()-np.nonzero(ink[low])[0].min())/(low-high)))
+
+
+def mean_ink(font):
+    """Ink of an average letter or figure, as a share of the em square."""
+    return float(np.mean([raster(font, ch).sum() for ch in LETTERS+DIGITS]))/PX**2
 
 
 def category(ch):
@@ -344,6 +350,9 @@ def main():
                   for kind, members in (('upper', string.ascii_uppercase), ('lower', string.ascii_lowercase), ('other', DIGITS))},
         'widest': growth(np.max([inks[ch] for ch in LETTERS], axis=0)),
     }
+    # How heavy Roboto Mono is, weight by weight: the ink of an average letter
+    # or figure, as a share of the em square. [weight, ink].
+    model['ink'] = [[weight, round(mean_ink(load(args.fonts/BOX_FONT, weight)), 5)] for weight in weights]
     # Where Roboto Mono puts each ASCII symbol in the cell, weight by weight:
     # [weight, left, right, bottom, top] of the ink, in em from the origin.
     model['symbol_boxes'] = {}

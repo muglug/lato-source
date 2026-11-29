@@ -2,6 +2,10 @@ Lato26 Mono — Lato26 refitted to a fixed 0.6 em cell
 
 Six weights, Thin to Bold, upright and italic, TTF and OTF.
 
+From Regular up each weight is fitted from a heavier weight of Lato26, so
+that it is as dark as Roboto Mono at the same weight: Regular from 430,
+Medium from 656, Semibold from 714, Bold from 780.
+
 Every spacing glyph is 1200 units wide (2000 per em). Cap height,
 ascenders, stroke weights and the shapes of the letters follow Lato26; the
 x-height is raised and descenders lengthened to Roboto Mono's proportions.
