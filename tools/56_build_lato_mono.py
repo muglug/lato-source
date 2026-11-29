@@ -27,10 +27,9 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     lower corner and a top edge that rises to the stem
   * a and e take the revised forms of Lato26's stylistic set ss09
   * g is Lato's double-storey form, as in Google Sans Code, reshaped for
-    small sizes: the loop is taller, the letter is wider, and the ear is
-    the arm of a heavier r, made small, which starts low on the bowl and
-    goes up. Hinting instructions keep its two storeys apart from 12 to
-    20 px. The italic g is Lato's as it is
+    small sizes: the loop is rounder and the letter wider, and Lato's ear
+    is turned upward. Hinting instructions keep its two storeys apart from
+    12 to 20 px. The italic g is Lato's as it is
   * r gains a bar at its head and a foot, as in Google Sans Code and IBM
     Plex Mono; the bars are those of i
   * 9 is the 6 turned over; Lato draws it with a smaller bowl
@@ -139,8 +138,7 @@ STOREYED = 'g'
 LINK = 0.85  # Share of the gap between its bowl and its loop that is kept; the loop grows taller by the rest.
 DEPTH = 0.88  # Share of the depth of the other descenders that the loop reaches: about as deep as in Lato.
 WIDER = 1.1  # How much wider the letter is fitted, so that the taller loop keeps its roundness.
-EAR = 0.55  # Its ear is the arm of r, drawn this share of its size,
-EAR_WEIGHT = 0.8  # and this share of its weight: the arm of a heavier r, made small.
+EAR_TURN = 15  # Its ear is Lato's, turned up by this many degrees.
 HINTED = (12, 21)  # The sizes, in pixels per em, at which the hinting of its storeys is looked after: from, up to.
 # 9 is the 6 turned over, as in Roboto Mono and Google Sans Code: nine -> six,
 # for the lining, old-style and small figures. The rest are composed on these.
@@ -453,19 +451,15 @@ def thicken_bowls(fonts, default, letter, like, slant):
                 write(glyf[name], contours)
 
 
-def redraw_ears(fonts, default, axis, letter, like):
-    """Give the double-storey g an ear that starts low and goes up, in every master.
+def redraw_ears(fonts, default, letter):
+    """Turn the ear of the double-storey g upward, in every master.
 
-    Lato's ear is a flag lying just under the top of the bowl, and the
-    notch between the two fills in at text sizes. It is replaced with the
-    arm of r, the stroke in Lato that leaves a letter low and rises to the
-    x-height, drawn EAR its size: much shorter. Made small, the arm of the
-    same weight would be half as heavy as the bowl, so it is the arm of a
-    heavier r: the one whose stem, at that size, is EAR_WEIGHT as thick as
-    the stem of this weight. For the heavy masters that is an r drawn on
-    past Black. Its hidden end sits in the middle of the bowl's stroke and
-    its top is level with the top of the bowl. Every glyph drawn with the
-    same ear follows."""
+    Lato's ear is a flag lying level, just under the top of the bowl. It is
+    kept as Lato draws it, in shape and in weight, but turned up by EAR_TURN
+    degrees about the middle of its hidden end (its two leftmost points) and
+    set with its top level with the top of the bowl. So it leaves the bowl a
+    little lower on the shoulder and rises to where it ended before. Every
+    glyph drawn with the same ear follows."""
     def ear_of(contours):
         right = max(points[:, 0].max() for points, _ in contours)
         return next(i for i, (points, _) in enumerate(contours)
@@ -474,28 +468,26 @@ def redraw_ears(fonts, default, axis, letter, like):
     start = read(default['glyf'][letter])
     shared = [(name, matching_contours(default['glyf'][name], start[ear_of(start)][0])) for name in default.getGlyphOrder()
               if default['glyf'][name].numberOfContours > 0]
-    # The arm and the stem of r in every master: the arm is the contour that reaches furthest right.
-    parts = [sorted(read(font['glyf'][like]), key=lambda contour: contour[0][:, 0].max()) for font in fonts]
-    arms = np.array([contours[-1][0] for contours in parts])
-    stems = np.array([np.ptp(contours[0][0][:, 0]) for contours in parts])
-    flags = parts[0][-1][1]
-    for font, stem in zip(fonts, stems):
-        # Where along the axis the stem of r is as heavy as the ear is to be, before it is made small.
-        wanted = stem*EAR_WEIGHT/EAR
-        i = int(np.clip(np.searchsorted(stems, wanted)-1, 0, len(stems)-2))
-        position = axis.peaks[i]+(wanted-stems[i])/(stems[i+1]-stems[i])*(axis.peaks[i+1]-axis.peaks[i])
-        arm = axis.at(arms, position)
+    turn = math.radians(EAR_TURN)
+    turned = np.array([[math.cos(turn), math.sin(turn)], [-math.sin(turn), math.cos(turn)]])
+    for font in fonts:
         glyf = font['glyf']
         contours = read(glyf[letter])
-        old = contours.pop(ear_of(contours))[0]
-        root = (arm[arm[:, 0].argmin()]+arm[arm[:, 1].argmin()])/2  # the middle of the end hidden in the stem of r
-        top = max(points[:, 1].max() for points, _ in contours)
-        height = top-EAR*(arm[:, 1].max()-root[1])
-        points = np.vstack([points for points, _ in contours])
-        lines = polylines(points[:, 0], points[:, 1], list(np.cumsum([len(c) for c, _ in contours])-1),
-                          [flag & 1 for _, contour_flags in contours for flag in contour_flags])
-        stroke = ink_runs(lines, height+0.3, 1)[-1]  # the right side of the bowl, where the ear leaves it
-        new = (arm-root)*EAR+[sum(stroke)/2, height]
+        old, flags = contours.pop(ear_of(contours))
+        root = old[np.argsort(old[:, 0])[:2]].mean(axis=0)
+        ear = (old-root) @ turned
+        height = max(points[:, 1].max() for points, _ in contours)-ear[:, 1].max()  # of the hidden end
+        # The middle of the bowl's stroke at that height, from the bowl as an
+        # oval midway between its outline and its counter: this high, a level
+        # line no longer crosses the right side of the bowl alone.
+        outer = max(contours, key=lambda contour: contour[0][:, 1].max())[0]
+        inside = [points for points, _ in contours if points is not outer and points[:, 1].min() > outer[:, 1].min()
+                  and points[:, 0].min() > outer[:, 0].min() and points[:, 0].max() < outer[:, 0].max()]
+        hole = min(inside, key=lambda points: np.ptp(points[:, 0])*np.ptp(points[:, 1]))
+        middle = (outer.min(axis=0)+outer.max(axis=0)+hole.min(axis=0)+hole.max(axis=0))/4
+        reach = (np.ptp(outer, axis=0)+np.ptp(hole, axis=0))/4
+        across = middle[0]+reach[0]*math.sqrt(max(0.0, 1-((height-middle[1])/reach[1])**2))
+        new = ear+[across, height]
         for name, indices in shared:
             if indices:
                 contours = read(glyf[name])
@@ -756,7 +748,7 @@ def load_masters(vf, axis, slant, pivot):
     chosen, cmap = default_alternates(vf)[0], vf.getBestCmap()
     thicken_bowls(fonts, default, chosen.get(cmap[ord('a')], cmap[ord('a')]), 'g.salt', slant)
     if not slant:  # Lato's italic g has two storeys as well, but is built another way and is left as it is
-        redraw_ears(fonts, default, axis, cmap[ord(STOREYED)], cmap[ord('r')])
+        redraw_ears(fonts, default, cmap[ord(STOREYED)])
 
     tables = [font['glyf'] for font in fonts]
     outlines = {}
@@ -1981,12 +1973,8 @@ def storey_controls(path):
     thick bar. At each size where g shows three level strokes and not four,
     one of the two is moved a pixel away from the other, into whichever
     counter has more rows: the stroke under the bowl up, or the stroke over
-    the loop down.
-
-    The outline makes the two counters nearly equal, but rounding can leave
-    one with two rows more than the other. Then both strokes are moved a
-    pixel into the larger counter. The top of g and its foot stay where the
-    hinter puts those of every letter.
+    the loop down. The top of g and its foot stay where the hinter puts
+    those of every letter.
 
     Every accented g gets the same instructions. A stroke is moved by
     shifting the points along its two level edges; the rest follow."""
@@ -2039,10 +2027,6 @@ def storey_controls(path):
                 moves.setdefault(('under the bowl', 1), []).append(ppem)
             elif rows[3][1] >= 2:
                 moves.setdefault(('over the loop', -1), []).append(ppem)
-        elif dark == [True, False]*3+[True] and abs(rows[5][1]-rows[1][1]) >= 2:  # one counter has outgrown the other
-            shift = 1 if rows[1][1] > rows[5][1] else -1
-            for stroke in strokes:
-                moves.setdefault((stroke, shift), []).append(ppem)
     controls = []
     for name in font.getGlyphOrder():
         if glyf[name].numberOfContours >= len(contours):
@@ -2127,9 +2111,9 @@ def main():
             if not args.no_hint:
                 unhinted = font
                 font = upstream.hint_current(unhinted)
-                # The upright g: keep its storeys apart and in proportion at text sizes
-                # (the italic g is Lato's own). One instruction can call for another,
-                # so the font is hinted again until its g asks for nothing more.
+                # The upright g: keep its storeys apart at text sizes (the italic g is
+                # Lato's own). One instruction can call for another, so the font is
+                # hinted again until its g asks for nothing more.
                 for _ in range(0 if italic else 3):
                     more = [line for line in storey_controls(upstream.CACHE/'static-hinted.ttf') if line not in parted]
                     if not more:

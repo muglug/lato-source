@@ -26,8 +26,8 @@ descent and line gap) are Roboto Mono's, so that the family can replace it
 without lines moving.
 
 Three forms follow Google Sans Code. The g is Lato's double-storey g,
-drawn a little wider, with an ear that starts low and
-goes up, like the arm of r; the italic g is Lato's as it is. The r has a bar at its head and a foot, like the i. The
+drawn a little wider, with its ear turned upward; the italic g is
+Lato's as it is. The r has a bar at its head and a foot, like the i. The
 9 is the 6 turned over.
 
 Lato's stylistic sets are not carried over. The mono has one of its own:

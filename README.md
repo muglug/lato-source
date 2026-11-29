@@ -149,16 +149,13 @@ follows it in these, and turns its `9` over:
   bowl's. The
   letter is then fitted 10% wider (0.51 em in Regular), which widens loop
   and bowl alike, and it is set in the middle of the
-  cell. Its ear is the arm of `r`, the stroke in Lato that leaves a letter
-  low and rises to the x-height, drawn 55% of its size: it starts on the
-  shoulder of the bowl and goes up, where Lato's flag lay just under the
-  top of the bowl and the notch between them filled in at text sizes. Made
-  that small, the arm of the same weight would be half as heavy as the
-  bowl, so the arm is taken from a heavier `r`, heavy enough to come out
-  80% as thick as the letter's own strokes: the Regular ear is cut from a
-  Bold arm, and the Bold one from an `r` drawn on past Black. The
+  cell. Its ear is Lato's own, in shape and in weight, turned up by 15
+  degrees about its hidden end and set with its top level with the top of
+  the bowl, so that it leaves the bowl a little lower on the shoulder and
+  rises to where it ended before; lying level, it met the top of the bowl
+  in a notch that filled in at text sizes. The
   italic `g`, which Lato builds another way, is left exactly as it is; `ǥ`
-  takes the new ear and keeps Lato's loop.
+  takes the turned ear and keeps Lato's loop.
 - `r` keeps the fitted outline described below and gains the bars of `i`: a
   bar at its head with the lead-in of the `t` crossbar, and a square foot.
   To the left they reach 70% as far as those of `i`, since the stem of `r`
@@ -257,17 +254,17 @@ to 9.5 degrees. Both are recorded in the model.
 Kerning and the `liga`/`dlig` ligatures are removed, mark attachment points
 move with their bases, and the statics are hinted with the Lato26 recipe.
 One thing is added to it. The gap between the two storeys of `g` is 0.07 em,
-under a pixel below 15 px, and at some sizes the autohinter sets the stroke
-under the bowl and the stroke over the loop on neighbouring rows of pixels,
-leaving one thick bar between the counters: at present at 14 and 15 px in
-Thin and at 14 and 18 px in Light. The build looks for that in each hinted
+under a pixel below 15 px, and the autohinter can set the stroke under the
+bowl and the stroke over the loop on neighbouring rows of pixels, leaving
+one thick bar between the counters. The build looks for that in each hinted
 upright from 12 to 20 px and, where it finds it, hints the font again with
 an instruction that moves one of the two strokes a pixel away from the
-other, into whichever counter has more rows. It does the same where
-rounding has left one counter two rows taller than the other. The top of
-`g` and its foot stay where the hinter puts those of every letter: at these
-sizes it draws every descender down to one row of pixels, so hinted, `g`
-ends level with `p`, `q` and `y` though its outline stops a little short.
+other, into whichever counter has more rows. As `g` is drawn now no weight
+needs it; the check tool fails if the storeys join at any of those sizes.
+The top of `g` and its foot stay where the hinter puts those of every
+letter: at these sizes it draws every descender down to one row of pixels,
+so hinted, `g` ends level with `p`, `q` and `y` though its outline stops a
+little short.
 
 **Limits.** A squeezed letter needs strokes from a weight heavier than its
 own, and from Semibold up that is heavier than Black. There x is taken from
