@@ -21,10 +21,12 @@ drawn from the single-storey g. The i also has a foot and the zero a dot. Full
 stops, commas and colons are larger. H, M, N, U and the plain r are as wide as Roboto
 Mono's, descenders reach as deep as Roboto Mono's, and ASCII characters are
 placed in the cell as Roboto Mono places them.
-There is no kerning and there are no ligatures.
+There is no kerning and there are no ligatures. The line metrics (ascent,
+descent and line gap) are Roboto Mono's, so that the family can replace it
+without lines moving.
 
-Three forms follow Google Sans Code. The g is Lato's double-storey g with a
-taller, deeper loop, drawn a little wider, and an ear that starts low and
+Three forms follow Google Sans Code. The g is Lato's double-storey g,
+drawn a little wider, with an ear that starts low and
 goes up, like the arm of r; the italic g is Lato's as it is. The r has a bar at its head and a foot, like the i. The
 9 is the 6 turned over.
 

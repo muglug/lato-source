@@ -135,19 +135,20 @@ which tell letters apart at small sizes and fill the cell. Lato26 Mono
 follows it in these, and turns its `9` over:
 
 - `g` is Lato's own double-storey form, not the single-storey one that both
-  Roboto Mono and Google Sans default to in their sans. In Lato its loop is
-  pressed flat under the bowl (a counter 378 units deep in Regular under a
-  bowl of 428) and is the first thing to close up at text sizes. The gap
-  between the storeys is drawn in to 85% of itself, which lifts the stroke
-  over the loop, and the loop reaches 8% deeper than the other descenders,
-  to 0.230 em, as deep as the parentheses already go. The loop is made
-  taller to fill that room in the way a letter is made wider: its heights
-  are taken from a lighter weight of Lato and scaled up, until the strokes
-  over and under it are as heavy as they were. So it keeps the round of
-  Lato's loop, where stretching only its counter squared it off; its
-  counter is 442 units deep in Regular, against 429 for the bowl's. The
+  Roboto Mono and Google Sans default to in their sans. Its loop is the
+  first thing to close up at text sizes, so the gap between the storeys is
+  drawn in to 85% of itself, which lifts the stroke over the loop. The
+  other descenders are drawn down to Roboto Mono's depth, which would
+  deepen the loop by a sixth; it reaches 88% as deep, 0.188 em, about where
+  Lato has it (0.183 em) and half a pixel at 12 px above the deepest of the
+  others. The loop is fitted to that room in the way a letter is fitted to
+  a width: its heights are taken from another weight of Lato and scaled,
+  until the strokes over and under it are as heavy as they were. So it
+  keeps the round of Lato's loop, where stretching only its counter squared
+  it off; its counter is 352 units deep in Regular, against 429 for the
+  bowl's. The
   letter is then fitted 10% wider (0.51 em in Regular), which widens loop
-  and bowl in step with the taller loop, and it is set in the middle of the
+  and bowl alike, and it is set in the middle of the
   cell. Its ear is the arm of `r`, the stroke in Lato that leaves a letter
   low and rises to the x-height, drawn 55% of its size: it starts on the
   shoulder of the bowl and goes up, where Lato's flag lay just under the
@@ -170,8 +171,16 @@ follows it in these, and turns its `9` over:
   another. The old-style and fraction figures are turned the same way; the
   old-style `9` comes out 34 units deeper than Lato's.
 
-**Matched to Roboto Mono outright.** Six things take Roboto Mono's own
+**Matched to Roboto Mono outright.** Several things take Roboto Mono's own
 measurements, weight by weight, instead of the general curves:
+
+- Line metrics. Roboto Mono states an ascent of 1.048 em and a descent of
+  0.271 em with no line gap, the same in `hhea`, OS/2 typo and OS/2 win and
+  at every weight; Lato's are 0.987 and 0.213. Lato26 Mono states Roboto
+  Mono's, so that it can stand in for Roboto Mono without lines moving: a
+  line is as tall (1.319 em, against 1.2) and the baseline sits at the same
+  place in it. Nothing is drawn differently for this. Underline and
+  strikeout keep Lato's positions and weights.
 
 - Weight. From Regular up, Lato is lighter than Roboto Mono at the same
   weight number: fitted from Lato 700, the Bold carried 93% of Roboto Mono
@@ -204,9 +213,8 @@ measurements, weight by weight, instead of the general curves:
   look tight in a mono; Roboto Mono's reach 0.213 em, and Lato26 Mono's are
   drawn down to that. Everything below the baseline is stretched except the
   lowest band, one stroke thick, which only moves, so the foot of `g`, `j`
-  and `y` keeps its weight. It stays inside the font's declared descent, so
-  line spacing is unchanged. Only the loop of `g` goes deeper (see above),
-  and no deeper than the parentheses.
+  and `y` keeps its weight. The loop of the default `g` stops short of
+  that depth (see above); the single-storey `g` of ss01 reaches it.
 - x-height. Roboto Mono's x-height is 0.743 of its cap height at every
   weight; Lato's is 0.707. Lato26 Mono's lowercase is raised to Roboto
   Mono's share of Lato's own cap height (1012 to 1063 units in Regular),
@@ -216,8 +224,8 @@ measurements, weight by weight, instead of the general curves:
   stretched. Dots and accents above the letter move up by half the rise.
 - The height of `f`. Roboto Mono's `f` rises above its ascenders, to
   0.771 em in Regular, and Lato26 Mono's is raised to the same height.
-  With the descenders, the loop of `g`, the x-height and the old-style
-  `9`, these are the only heights that depart from Lato26.
+  With the descenders, the x-height and the old-style `9`, these are the
+  only heights that depart from Lato26.
 - Horizontal balance. Every printable ASCII character is shifted so that
   the centre of mass of its ink falls where Roboto Mono's does, as far as
   the cell allows; accented letters move with their base. Only `&`, `K` and
@@ -249,14 +257,17 @@ to 9.5 degrees. Both are recorded in the model.
 Kerning and the `liga`/`dlig` ligatures are removed, mark attachment points
 move with their bases, and the statics are hinted with the Lato26 recipe.
 One thing is added to it. The gap between the two storeys of `g` is 0.07 em,
-under a pixel below 15 px, and at some sizes the autohinter set the stroke
+under a pixel below 15 px, and at some sizes the autohinter sets the stroke
 under the bowl and the stroke over the loop on neighbouring rows of pixels,
-leaving one thick bar between the counters: at 12 and 13 px in Thin, Light
-and Regular, and at 14 and 15 px in Bold. The build looks for that in each
-hinted upright from 12 to 20 px and, where it finds it, hints the font again
-with an instruction that moves one of the two strokes a pixel away from the
-other: the stroke under the bowl up where the bowl's counter has a row to
-spare, otherwise the stroke over the loop down.
+leaving one thick bar between the counters: at present at 14 and 15 px in
+Thin and at 14 and 18 px in Light. The build looks for that in each hinted
+upright from 12 to 20 px and, where it finds it, hints the font again with
+an instruction that moves one of the two strokes a pixel away from the
+other, into whichever counter has more rows. It does the same where
+rounding has left one counter two rows taller than the other. The top of
+`g` and its foot stay where the hinter puts those of every letter: at these
+sizes it draws every descender down to one row of pixels, so hinted, `g`
+ends level with `p`, `q` and `y` though its outline stops a little short.
 
 **Limits.** A squeezed letter needs strokes from a weight heavier than its
 own, and from Semibold up that is heavier than Black. There x is taken from

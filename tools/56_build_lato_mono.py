@@ -27,9 +27,10 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     lower corner and a top edge that rises to the stem
   * a and e take the revised forms of Lato26's stylistic set ss09
   * g is Lato's double-storey form, as in Google Sans Code, reshaped for
-    small sizes: the loop is taller and reaches a little deeper, the letter
-    is wider, and the ear is the arm of a heavier r, made small, which
-    starts low on the bowl and goes up. The italic g is Lato's as it is
+    small sizes: the loop is taller, the letter is wider, and the ear is
+    the arm of a heavier r, made small, which starts low on the bowl and
+    goes up. Hinting instructions keep its two storeys apart from 12 to
+    20 px. The italic g is Lato's as it is
   * r gains a bar at its head and a foot, as in Google Sans Code and IBM
     Plex Mono; the bars are those of i
   * 9 is the 6 turned over; Lato draws it with a smaller bowl
@@ -58,6 +59,8 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
   * ASCII punctuation and symbols are centred where Roboto Mono has them, and
     take its size wherever size is form and not the thickness of a stroke
   * kerning and ligatures are removed
+  * the line metrics (ascent, descent and line gap) are Roboto Mono's, so
+    that the mono can replace it without lines moving
 
 Outlines are computed from the masters of the variable font, so the same code
 makes every weight, upright and italic.
@@ -134,11 +137,11 @@ OPTIONS = {'ss04': ('ss01', 'Single-storey g and plain r')}
 # The default g is Lato's double-storey one, reshaped (see Fitter.open_loop).
 STOREYED = 'g'
 LINK = 0.85  # Share of the gap between its bowl and its loop that is kept; the loop grows taller by the rest.
-DROP = 0.08  # How much deeper than the other descenders the loop reaches, as a share of their depth.
+DEPTH = 0.88  # Share of the depth of the other descenders that the loop reaches: about as deep as in Lato.
 WIDER = 1.1  # How much wider the letter is fitted, so that the taller loop keeps its roundness.
 EAR = 0.55  # Its ear is the arm of r, drawn this share of its size,
 EAR_WEIGHT = 0.8  # and this share of its weight: the arm of a heavier r, made small.
-HINTED = (12, 21)  # The sizes, in pixels per em, at which the hinting keeps its storeys apart: from, up to.
+HINTED = (12, 21)  # The sizes, in pixels per em, at which the hinting of its storeys is looked after: from, up to.
 # 9 is the 6 turned over, as in Roboto Mono and Google Sans Code: nine -> six,
 # for the lining, old-style and small figures. The rest are composed on these.
 NINES = {'nine': 'six', 'nine.onum_tnum': 'six.onum_tnum', 'nine.dnom': 'six.dnom'}
@@ -1538,9 +1541,10 @@ class Fitter:
         In Lato the loop is pressed flat between the bowl and the descender
         line: its counter is shallower than the bowl's, and it is the first
         thing to close up at text sizes. The gap between bowl and loop is
-        drawn in to LINK of itself, which lifts the stroke over the loop,
-        and the loop reaches DROP deeper than the other descenders: as deep
-        as the parentheses. The loop is made taller to fill that room as a
+        drawn in to LINK of itself, which lifts the stroke over the loop.
+        The other descenders are drawn down to Roboto Mono's depth, which
+        would deepen the loop by a sixth; it reaches DEPTH as deep, about
+        where Lato has it. The loop is made to fill that room as a
         letter is made wider: its heights are taken from a lighter weight
         of Lato and scaled up, until the strokes over and under it are as
         heavy as they were. So it keeps the round of Lato's loop; stretching
@@ -1559,7 +1563,7 @@ class Fitter:
             now = levels(y)
             if now:
                 floor, under, over, bowl = now
-                top, bottom = over+(1-LINK)*(bowl-over), y.min()*(1+DROP)  # where the loop is to reach
+                top, bottom = over+(1-LINK)*(bowl-over), y.min()*DEPTH  # where the loop is to reach
                 strokes = floor-y.min()+over-under
 
                 def drawn(position):
@@ -1571,7 +1575,8 @@ class Fitter:
                     scale = (top-bottom)/(found[2]-light.min())
                     return light.min(), scale, scale*(found[0]-light.min()+found[2]-found[1])-strokes
 
-                low, high = float(self.axis.peaks.min()), weight
+                # (Lighter if the loop is to be taller than Lato's, heavier if shorter.)
+                low, high = float(self.axis.peaks.min()), float(self.axis.peaks.max())
                 for _ in range(14):
                     middle = (low+high)/2
                     trial = drawn(middle)
@@ -1930,6 +1935,13 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic, source=None):
     for tag in ('STAT',):
         if tag in font:
             del font[tag]
+    # Line metrics are Roboto Mono's, so that the mono can stand in for it
+    # without lines moving: it is taller above and deeper below than Lato's.
+    line = {key: otRound(value*em) for key, value in MODEL['line'].items()}
+    font['hhea'].ascent = font['OS/2'].sTypoAscender = font['OS/2'].usWinAscent = line['ascent']
+    font['hhea'].descent = font['OS/2'].sTypoDescender = -line['descent']
+    font['OS/2'].usWinDescent = line['descent']
+    font['hhea'].lineGap = font['OS/2'].sTypoLineGap = line['gap']
     font['OS/2'].usWeightClass = weight
     set_names(font, label, italic, weight == 700)
     prune_glyphs(font)
@@ -1959,17 +1971,25 @@ def storey_rows(path, ppem):
 
 
 def storey_controls(path):
-    """ttfautohint control instructions that keep the two storeys of g apart.
+    """ttfautohint control instructions for the two storeys of g, from the
+    font at `path` as it is hinted so far.
 
     Between the bowl of g and its loop there is a gap of 0.07 em: under a
     pixel below 15 px. The autohinter rounds the stroke under the bowl and
     the stroke over the loop each to whole pixels, and at some sizes sets
     them on neighbouring rows, so that the two counters are parted by one
-    thick bar. `path` is the font hinted without instructions. At each size
-    where its g shows three level strokes and not four, one of the two is
-    moved a pixel away from the other: the stroke under the bowl up, if the
-    bowl's counter has a row to spare, or else the stroke over the loop
-    down. Every accented g gets the same instructions."""
+    thick bar. At each size where g shows three level strokes and not four,
+    one of the two is moved a pixel away from the other, into whichever
+    counter has more rows: the stroke under the bowl up, or the stroke over
+    the loop down.
+
+    The outline makes the two counters nearly equal, but rounding can leave
+    one with two rows more than the other. Then both strokes are moved a
+    pixel into the larger counter. The top of g and its foot stay where the
+    hinter puts those of every letter.
+
+    Every accented g gets the same instructions. A stroke is moved by
+    shifting the points along its two level edges; the rest follow."""
     font = TTFont(path)
     glyf, em = font['glyf'], font['head'].unitsPerEm
     letter = font.getBestCmap()[ord(STOREYED)]
@@ -1984,44 +2004,50 @@ def storey_controls(path):
     reach = 0.003*em  # a level edge: the points this near its height
     box = {i: (*contours[i][0][:, 0][[contours[i][0][:, 0].argmin(), contours[i][0][:, 0].argmax()]],
                contours[i][0][:, 1].min(), contours[i][0][:, 1].max()) for i in (low, high)}
+    # stroke -> (the counter it bounds, whether it lies under that counter, the height of its other edge)
+    strokes = {'under the bowl': (high, True, bowl), 'over the loop': (low, False, over)}
 
-    def edges(glyph, shift):
-        """Point numbers of the two edges of one level stroke of g, in a glyph
-        that holds g moved sideways: the stroke under the bowl (to be shifted
-        up) or the stroke over the loop (down). None if g is not in the glyph."""
+    def edges(glyph, stroke):
+        """Point numbers of the two edges of one level stroke of g, in a
+        glyph that holds g moved sideways. None if g is not in the glyph."""
         parts = read(glyph)
         hole = {i: matching_contours(glyph, contours[i][0]) for i in (low, high)}
         if any(len(found) != 1 for found in hole.values()):
             return None
         hole = {i: found[0] for i, found in hole.items()}
         moved = parts[hole[high]][0][0, 0]-contours[high][0][0, 0]
-        level, counter = (bowl, high) if shift > 0 else (over, low)
+        counter, below, level = strokes[stroke]
         x0, x1, y0, y1 = box[counter]
         found, start = [], 0
         for index, (part, _) in enumerate(parts):
             for number, (x, y) in enumerate(part, start):
                 if index == hole[counter]:  # the counter's own edge of the stroke
-                    edge = y <= y0+reach if shift > 0 else y >= y1-reach
-                else:  # the edge of the stroke that faces the other storey
+                    edge = y <= y0+reach if below else y >= y1-reach
+                else:  # its other edge, on the outline
                     edge = index not in hole.values() and abs(y-level) <= reach and x0 <= x-moved <= x1
                 if edge:
                     found.append(number)
             start += len(part)
         return found
 
-    moves = {}  # shift in pixels -> sizes
+    moves = {}  # (stroke, shift in pixels) -> sizes
     for ppem in range(*HINTED):
         rows = storey_rows(path, ppem)
-        if [dark for dark, _ in rows] == [True, False, True, False, True] and rows[2][1] >= 2:
-            if rows[1][1] >= 2:
-                moves.setdefault(1, []).append(ppem)
+        dark = [is_dark for is_dark, _ in rows]
+        if dark == [True, False, True, False, True] and rows[2][1] >= 2:  # the storeys have run together
+            if rows[1][1] >= max(2, rows[3][1]):
+                moves.setdefault(('under the bowl', 1), []).append(ppem)
             elif rows[3][1] >= 2:
-                moves.setdefault(-1, []).append(ppem)
+                moves.setdefault(('over the loop', -1), []).append(ppem)
+        elif dark == [True, False]*3+[True] and abs(rows[5][1]-rows[1][1]) >= 2:  # one counter has outgrown the other
+            shift = 1 if rows[1][1] > rows[5][1] else -1
+            for stroke in strokes:
+                moves.setdefault((stroke, shift), []).append(ppem)
     controls = []
     for name in font.getGlyphOrder():
         if glyf[name].numberOfContours >= len(contours):
-            for shift, sizes in moves.items():
-                numbers = edges(glyf[name], shift)
+            for (stroke, shift), sizes in moves.items():
+                numbers = edges(glyf[name], stroke)
                 if numbers:
                     controls.append(f'{name} touch {", ".join(map(str, numbers))} y {shift} @ {", ".join(map(str, sizes))}')
     return controls
@@ -2101,9 +2127,14 @@ def main():
             if not args.no_hint:
                 unhinted = font
                 font = upstream.hint_current(unhinted)
-                # The upright g: keep its storeys apart at text sizes (the italic g is Lato's own).
-                parted = [] if italic else storey_controls(upstream.CACHE/'static-hinted.ttf')
-                if parted:
+                # The upright g: keep its storeys apart and in proportion at text sizes
+                # (the italic g is Lato's own). One instruction can call for another,
+                # so the font is hinted again until its g asks for nothing more.
+                for _ in range(0 if italic else 3):
+                    more = [line for line in storey_controls(upstream.CACHE/'static-hinted.ttf') if line not in parted]
+                    if not more:
+                        break
+                    parted += more
                     font = upstream.hint_current(unhinted, parted)
             path = args.output/'TTF'/f'{FAMILY.replace(" ", "")}-{label}.ttf'
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -2114,7 +2145,7 @@ def main():
                 upstream.export_otf(font, otf)
             reports[label] = report
             print('Built', label+('; overlaps kept in '+' '.join(overlapping) if overlapping else '')
-                  + ('; g hinted apart: '+parted[0].split(' y ')[1] if parted else ''), flush=True)
+                  + ('; g hinted: '+'; '.join(dict.fromkeys(line.split(' y ')[1] for line in parted)) if parted else ''), flush=True)
     # For each glyph: the weight its x coordinates were taken from, the
     # horizontal scale applied, and the ink width it arrived at.
     if args.output != ap.get_default('output'):

@@ -9,11 +9,12 @@
     and Lato's plain r
   * heights unchanged: each glyph reaches as high and as low as in Lato26
     (the enlarged dots and the ASCII symbols apart), except that descenders
-    reach Roboto Mono's depth, the loop of the upright g a little deeper, and
-    the x-height is Roboto Mono's share of the cap height
-  * g, r and 9: the loop of the upright g is no shallower than its bowl by
-    much, and hinted its two storeys stay apart from 12 to 20 px; r carries
+    reach Roboto Mono's depth and the x-height is Roboto Mono's share of the
+    cap height
+  * g, r and 9: the loop of the upright g reaches its share of the descender
+    depth, and hinted its two storeys stay apart from 12 to 20 px; r carries
     the bars of i; 9 is the 6 turned over
+  * the line metrics are Roboto Mono's
   * stroke weights kept: stems and bars measured on rendered letters, mono
     against Lato26. Squeezed letters may thin as far as the references did
   * H, M, N, U and the plain r are as wide as Roboto Mono's at the same
@@ -234,9 +235,6 @@ def check(label, failures):
     expect(abs(glyf[after[ord("l")]].yMax-sans['glyf']['l'].yMax) <= LEVEL and abs(glyf['h'].yMax-sans['glyf']['h'].yMax) <= LEVEL,
            'ascenders moved')
     report['x-height'] = [sans['glyf']['x'].yMax, glyf['x'].yMax]
-    # The loop of the upright g, and of the letters composed on it, reaches deeper.
-    looped = set() if slant else {'g'} | {name for name in sans.getGlyphOrder() if source[name].isComposite()
-                                          and source[name].components[0].glyphName == 'g'}
     # 9 is the 6 turned over: as tall as the 6, standing as high as Lato26's 9.
     turned = {}
     for nine, six in build.NINES.items():
@@ -253,11 +251,6 @@ def check(label, failures):
             if abs(b.yMax-a.yMax) > LEVEL or abs((b.yMax-b.yMin)-(six.yMax-six.yMin)) > LEVEL:
                 taller.append(name)
             continue
-        if name in looped:
-            if not -LEVEL <= b.yMax-a.yMax <= rise+LEVEL or not (
-                    a.yMin*stretch*(1+build.DROP)-LEVEL <= b.yMin <= a.yMin*stretch):
-                taller.append(name)
-            continue
         # A descender may be drawn down, to Roboto Mono's depth and no further.
         deeper = a.yMin < -0.1*em and a.yMin*stretch-LEVEL <= b.yMin <= a.yMin
         # Lowercase letters, and the accents on them, may rise with the x-height.
@@ -266,7 +259,7 @@ def check(label, failures):
         if (abs(a.yMin-b.yMin) > LEVEL and not deeper) or (abs(a.yMax-b.yMax) > LEVEL and not risen):
             taller.append(name)
     expect(not taller, f'heights changed: {taller[:8]}')
-    depths = [-glyf[after[ord(ch)]].yMin for ch in build.DESCENDING if after[ord(ch)] not in looped]
+    depths = [-glyf[after[ord(ch)]].yMin for ch in build.DESCENDING]
     expect(abs(max(depths)-wanted_depth) <= 3, f'deepest descender is {max(depths)} units, Roboto Mono\'s is {wanted_depth:.0f}')
     expect(min(glyf[name].yMin for name in mono.getGlyphOrder() if glyf[name].numberOfContours) >= -mono['OS/2'].usWinDescent-LEVEL
            or min(sans['glyf'][lato(name)].yMin for name in mono.getGlyphOrder() if sans['glyf'][lato(name)].numberOfContours) < -sans['OS/2'].usWinDescent-LEVEL,
@@ -382,12 +375,14 @@ def check(label, failures):
     slab, bare = ink(mono, 'r'), ink(mono, 'r'+build.PLAIN)
     expect(slab[2]-slab[0] > bare[2]-bare[0]+0.08*em and abs((slab[3]-slab[1])-(bare[3]-bare[1])) <= LEVEL,
            f'r is {slab[2]-slab[0]:.0f} units wide, the plain r {bare[2]-bare[0]:.0f}')
-    # g: the counter of its loop is not left much shallower than that of its bowl.
+    # g: two counters, and a loop that reaches its share of the depth of the other descenders.
     if not slant:
         contours = sorted(build.read(glyf['g']), key=lambda contour: np.ptp(contour[0][:, 0])*np.ptp(contour[0][:, 1]))
         (loop, bowl) = sorted((contour[0][:, 1] for contour in contours[:2]), key=np.min)
         strokes['g counters'] = [round(float(np.ptp(loop))), round(float(np.ptp(bowl)))]
-        expect(len(contours) == 3 and np.ptp(loop) >= 0.9*np.ptp(bowl), f'loop of g is {np.ptp(loop):.0f} units deep inside, its bowl {np.ptp(bowl):.0f}')
+        reach = build.DEPTH*stretch*-sans['glyf']['g'].yMin
+        strokes['g depth'] = [round(float(reach)), -glyf['g'].yMin]
+        expect(len(contours) == 3 and abs(-glyf['g'].yMin-reach) <= LEVEL, f'g reaches {-glyf["g"].yMin} units down, not {reach:.0f}')
         # Hinted, the stroke under the bowl and the stroke over the loop keep a row of pixels between them.
         joined = [ppem for ppem in range(*build.HINTED)
                   if [dark for dark, _ in build.storey_rows(mono_path, ppem)] != [True, False]*3+[True]]
@@ -438,6 +433,13 @@ def check(label, failures):
             expect(abs(x-y) < 0.08, f'mark on {base} moved from {x:.2f} to {y:.2f}')
     report['marks'] = marks
     expect(mono['name'].getDebugName(1) == build.FAMILY, 'family name')
+    # Line metrics: Roboto Mono's, in all three places a font states them.
+    line = {key: round(value*em) for key, value in build.MODEL['line'].items()}
+    stated = {'hhea': (mono['hhea'].ascent, -mono['hhea'].descent, mono['hhea'].lineGap),
+              'typo': (mono['OS/2'].sTypoAscender, -mono['OS/2'].sTypoDescender, mono['OS/2'].sTypoLineGap),
+              'win': (mono['OS/2'].usWinAscent, mono['OS/2'].usWinDescent, 0)}
+    report['line'] = stated['hhea']
+    expect(all(values == (line['ascent'], line['descent'], line['gap']) for values in stated.values()), f'line metrics are {stated}')
     return report
 
 

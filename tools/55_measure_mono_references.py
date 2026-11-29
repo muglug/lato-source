@@ -18,6 +18,7 @@ character both families encode and records what the designers changed:
   * where Roboto Mono places each ASCII punctuation mark and symbol in the
     cell, and where the ink of every ASCII character balances left to right
   * the slant of each italic, sans against mono
+  * Roboto Mono's line metrics: ascent, descent and line gap
 
 The result is written to sources/data/mono-references.json. 56_build_lato_mono.py
 reads the fitted model from that file, so the reference fonts themselves are
@@ -31,6 +32,7 @@ import string
 from pathlib import Path
 
 import numpy as np
+from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -371,6 +373,15 @@ def main():
             columns = np.nonzero(raster(font, chr(code)))[1]
             model['centre_of_mass'].setdefault(chr(code), []).append(
                 [weight, round(float((columns.mean()+0.5-ORIGIN[0])/PX), 4)])
+    # Roboto Mono's line metrics, in em: the same in hhea, OS/2 typo and OS/2
+    # win, and at every weight. The build gives the mono the same.
+    reference = TTFont(args.fonts/BOX_FONT)
+    model['line'] = {'ascent': round(reference['hhea'].ascent/reference['head'].unitsPerEm, 4),
+                     'descent': round(-reference['hhea'].descent/reference['head'].unitsPerEm, 4),
+                     'gap': round(reference['hhea'].lineGap/reference['head'].unitsPerEm, 4)}
+    assert (reference['OS/2'].sTypoAscender, reference['OS/2'].sTypoDescender, reference['OS/2'].sTypoLineGap) \
+        == (reference['hhea'].ascent, reference['hhea'].descent, reference['hhea'].lineGap)
+    assert (reference['OS/2'].usWinAscent, -reference['OS/2'].usWinDescent) == (reference['hhea'].ascent, reference['hhea'].descent)
     # Whether the mono italic leans less than the sans: [sans, mono] in degrees.
     # Recorded for the record; the build keeps Lato's own angle (see README).
     model['italic_slant'] = {family: [round(slant(load(args.fonts/sans, None)), 2), round(slant(load(args.fonts/mono, weight)), 2)]
