@@ -322,14 +322,19 @@ def export_otf(font, path):
     result.save(path)
 
 
-def hint_current(font):
-    """Hint the current topology with the native ttfautohint-py engine."""
+def hint_current(font, controls=()):
+    """Hint the current topology with the native ttfautohint-py engine.
+    `controls` are lines of ttfautohint control instructions, if any."""
     import sys
     from truetype_hinting import assert_same_outlines
     unhinted, hinted = CACHE/'static-unhinted.ttf', CACHE/'static-hinted.ttf'
     font.save(unhinted)
     font = TTFont(unhinted)  # Compare the rounded serialized outlines.
-    subprocess.run([sys.executable, '-m', 'ttfautohint', *HINT_OPTIONS,
+    options = list(HINT_OPTIONS)
+    if controls:
+        (CACHE/'static-controls.txt').write_text('\n'.join(controls)+'\n')
+        options += ['--control-file', str(CACHE/'static-controls.txt')]
+    subprocess.run([sys.executable, '-m', 'ttfautohint', *options,
         str(unhinted), str(hinted)], check=True)
     result = TTFont(hinted)
     assert_same_outlines(font, result)

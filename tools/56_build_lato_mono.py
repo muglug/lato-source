@@ -138,6 +138,7 @@ DROP = 0.08  # How much deeper than the other descenders the loop reaches, as a 
 WIDER = 1.1  # How much wider the letter is fitted, so that the taller loop keeps its roundness.
 EAR = 0.55  # Its ear is the arm of r, drawn this share of its size,
 EAR_WEIGHT = 0.8  # and this share of its weight: the arm of a heavier r, made small.
+HINTED = (12, 21)  # The sizes, in pixels per em, at which the hinting keeps its storeys apart: from, up to.
 # 9 is the 6 turned over, as in Roboto Mono and Google Sans Code: nine -> six,
 # for the lining, old-style and small figures. The rest are composed on these.
 NINES = {'nine': 'six', 'nine.onum_tnum': 'six.onum_tnum', 'nine.dnom': 'six.dnom'}
@@ -1935,6 +1936,97 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic, source=None):
     return font, report
 
 
+# --------------------------------------------------------------------------
+# Hinting the storeys of g apart
+
+
+def storey_rows(path, ppem):
+    """The hinted g at one size as rows of pixels, top to bottom: the runs of
+    dark rows (its level strokes) and of light rows (its counters, and the
+    gap between its storeys), as [(is dark, rows), ...], read through the
+    middle of the letter."""
+    from PIL import Image, ImageDraw, ImageFont
+    image = Image.new('L', (ppem*2, ppem*3), 0)
+    ImageDraw.Draw(image).text((ppem//2, ppem*2), STOREYED, font=ImageFont.truetype(str(path), ppem), fill=255, anchor='ls')
+    ink = np.asarray(image)/255
+    columns = np.nonzero(ink.sum(axis=0) > 0)[0]
+    left, right = columns.min(), columns.max()
+    rows = ink[:, left+round((right-left)*0.4):left+round((right-left)*0.6)+1].mean(axis=1)
+    inked = np.nonzero(rows > 0.08)[0]
+    dark = rows[inked.min():inked.max()+1] >= 0.5*rows.max()
+    edges = np.flatnonzero(np.diff(dark))+1
+    return [(bool(dark[a]), b-a) for a, b in zip([0, *edges], [*edges, len(dark)])]
+
+
+def storey_controls(path):
+    """ttfautohint control instructions that keep the two storeys of g apart.
+
+    Between the bowl of g and its loop there is a gap of 0.07 em: under a
+    pixel below 15 px. The autohinter rounds the stroke under the bowl and
+    the stroke over the loop each to whole pixels, and at some sizes sets
+    them on neighbouring rows, so that the two counters are parted by one
+    thick bar. `path` is the font hinted without instructions. At each size
+    where its g shows three level strokes and not four, one of the two is
+    moved a pixel away from the other: the stroke under the bowl up, if the
+    bowl's counter has a row to spare, or else the stroke over the loop
+    down. Every accented g gets the same instructions."""
+    font = TTFont(path)
+    glyf, em = font['glyf'], font['head'].unitsPerEm
+    letter = font.getBestCmap()[ord(STOREYED)]
+    lines, contours = glyph_lines(glyf[letter], 0.0)
+    levels = storeys(lines)
+    if levels is None:
+        return []
+    _, under, over, bowl = levels
+    # The counters are the two smallest contours: the loop's below the bowl's.
+    inner = sorted(range(len(contours)), key=lambda i: np.ptp(contours[i][0][:, 0])*np.ptp(contours[i][0][:, 1]))[:2]
+    low, high = sorted(inner, key=lambda i: contours[i][0][:, 1].min())
+    reach = 0.003*em  # a level edge: the points this near its height
+    box = {i: (*contours[i][0][:, 0][[contours[i][0][:, 0].argmin(), contours[i][0][:, 0].argmax()]],
+               contours[i][0][:, 1].min(), contours[i][0][:, 1].max()) for i in (low, high)}
+
+    def edges(glyph, shift):
+        """Point numbers of the two edges of one level stroke of g, in a glyph
+        that holds g moved sideways: the stroke under the bowl (to be shifted
+        up) or the stroke over the loop (down). None if g is not in the glyph."""
+        parts = read(glyph)
+        hole = {i: matching_contours(glyph, contours[i][0]) for i in (low, high)}
+        if any(len(found) != 1 for found in hole.values()):
+            return None
+        hole = {i: found[0] for i, found in hole.items()}
+        moved = parts[hole[high]][0][0, 0]-contours[high][0][0, 0]
+        level, counter = (bowl, high) if shift > 0 else (over, low)
+        x0, x1, y0, y1 = box[counter]
+        found, start = [], 0
+        for index, (part, _) in enumerate(parts):
+            for number, (x, y) in enumerate(part, start):
+                if index == hole[counter]:  # the counter's own edge of the stroke
+                    edge = y <= y0+reach if shift > 0 else y >= y1-reach
+                else:  # the edge of the stroke that faces the other storey
+                    edge = index not in hole.values() and abs(y-level) <= reach and x0 <= x-moved <= x1
+                if edge:
+                    found.append(number)
+            start += len(part)
+        return found
+
+    moves = {}  # shift in pixels -> sizes
+    for ppem in range(*HINTED):
+        rows = storey_rows(path, ppem)
+        if [dark for dark, _ in rows] == [True, False, True, False, True] and rows[2][1] >= 2:
+            if rows[1][1] >= 2:
+                moves.setdefault(1, []).append(ppem)
+            elif rows[3][1] >= 2:
+                moves.setdefault(-1, []).append(ppem)
+    controls = []
+    for name in font.getGlyphOrder():
+        if glyf[name].numberOfContours >= len(contours):
+            for shift, sizes in moves.items():
+                numbers = edges(glyf[name], shift)
+                if numbers:
+                    controls.append(f'{name} touch {", ".join(map(str, numbers))} y {shift} @ {", ".join(map(str, sizes))}')
+    return controls
+
+
 def calibrate():
     """Find, for each weight in CALIBRATED, the weight of Lato whose mono
     carries the ink of Roboto Mono at that weight: the ink of an average
@@ -2005,8 +2097,14 @@ def main():
             label = ('Italic' if name == 'Regular' else name+'Italic') if italic else name
             font, report = build(vf, axis, slant, pivot, masters, label, WEIGHTS[name], italic, sources[name])
             overlapping = remove_overlaps(font)
+            parted = []
             if not args.no_hint:
-                font = upstream.hint_current(font)
+                unhinted = font
+                font = upstream.hint_current(unhinted)
+                # The upright g: keep its storeys apart at text sizes (the italic g is Lato's own).
+                parted = [] if italic else storey_controls(upstream.CACHE/'static-hinted.ttf')
+                if parted:
+                    font = upstream.hint_current(unhinted, parted)
             path = args.output/'TTF'/f'{FAMILY.replace(" ", "")}-{label}.ttf'
             path.parent.mkdir(parents=True, exist_ok=True)
             font.save(path)
@@ -2015,7 +2113,8 @@ def main():
                 otf.parent.mkdir(parents=True, exist_ok=True)
                 upstream.export_otf(font, otf)
             reports[label] = report
-            print('Built', label+('; overlaps kept in '+' '.join(overlapping) if overlapping else ''), flush=True)
+            print('Built', label+('; overlaps kept in '+' '.join(overlapping) if overlapping else '')
+                  + ('; g hinted apart: '+parted[0].split(' y ')[1] if parted else ''), flush=True)
     # For each glyph: the weight its x coordinates were taken from, the
     # horizontal scale applied, and the ink width it arrived at.
     if args.output != ap.get_default('output'):

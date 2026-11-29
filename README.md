@@ -248,6 +248,15 @@ to 9.5 degrees. Both are recorded in the model.
 
 Kerning and the `liga`/`dlig` ligatures are removed, mark attachment points
 move with their bases, and the statics are hinted with the Lato26 recipe.
+One thing is added to it. The gap between the two storeys of `g` is 0.07 em,
+under a pixel below 15 px, and at some sizes the autohinter set the stroke
+under the bowl and the stroke over the loop on neighbouring rows of pixels,
+leaving one thick bar between the counters: at 12 and 13 px in Thin, Light
+and Regular, and at 14 and 15 px in Bold. The build looks for that in each
+hinted upright from 12 to 20 px and, where it finds it, hints the font again
+with an instruction that moves one of the two strokes a pixel away from the
+other: the stroke under the bowl up where the bowl's counter has a row to
+spare, otherwise the stroke over the loop down.
 
 **Limits.** A squeezed letter needs strokes from a weight heavier than its
 own, and from Semibold up that is heavier than Black. There x is taken from

@@ -12,7 +12,8 @@
     reach Roboto Mono's depth, the loop of the upright g a little deeper, and
     the x-height is Roboto Mono's share of the cap height
   * g, r and 9: the loop of the upright g is no shallower than its bowl by
-    much; r carries the bars of i; 9 is the 6 turned over
+    much, and hinted its two storeys stay apart from 12 to 20 px; r carries
+    the bars of i; 9 is the 6 turned over
   * stroke weights kept: stems and bars measured on rendered letters, mono
     against Lato26. Squeezed letters may thin as far as the references did
   * H, M, N, U and the plain r are as wide as Roboto Mono's at the same
@@ -387,6 +388,11 @@ def check(label, failures):
         (loop, bowl) = sorted((contour[0][:, 1] for contour in contours[:2]), key=np.min)
         strokes['g counters'] = [round(float(np.ptp(loop))), round(float(np.ptp(bowl)))]
         expect(len(contours) == 3 and np.ptp(loop) >= 0.9*np.ptp(bowl), f'loop of g is {np.ptp(loop):.0f} units deep inside, its bowl {np.ptp(bowl):.0f}')
+        # Hinted, the stroke under the bowl and the stroke over the loop keep a row of pixels between them.
+        joined = [ppem for ppem in range(*build.HINTED)
+                  if [dark for dark, _ in build.storey_rows(mono_path, ppem)] != [True, False]*3+[True]]
+        strokes['g storeys joined at'] = joined
+        expect(not joined, f'the storeys of g run together at {joined} px')
     # 9: the 6 turned over. Half a turn about the middle of the two takes
     # the outline of one onto the other; the furthest they stand apart, in units.
     def traced(ch):
