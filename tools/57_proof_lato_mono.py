@@ -2,7 +2,8 @@
 """Render proof sheets for Lato26 Mono into output/lato-mono/.
 
   alphabet-<style>.png  Lato26 above Lato26 Mono, the mono rows on a cell grid;
-                        the last row shows the mono's one option, ss01
+                        the last row shows the mono's one option, ss01: the
+                        single-storey g and Lato's plain r
   weights.png           every weight of the mono, upright (and italic if built)
   code.png              a code sample at text sizes
   stems-<style>.png     letters that were squeezed or widened, enlarged, beside
@@ -10,8 +11,9 @@
   pairs-regular.png     every printable ASCII character, Lato26 Regular beside
                         Lato26 Mono Regular. Lato26 is shown in the alternate
                         the mono form was made from (the barred I, tailed l,
-                        single-storey g, ss09 a and e), so that each pair
-                        differs only by the fitting
+                        ss09 a and e), so that each pair differs only by the
+                        fitting and by what the mono redraws (g, r and 9
+                        among them)
   pairs-closeup.png     the same, much enlarged, for the letters given with
                         --closeup (by default those built on a spine or a
                         level diagonal, where widening shows first)
@@ -48,8 +50,8 @@ for name in ("Illi1", "O0o", "mwMW"):
     print(f"{name:<8}|{fit(name, 400)!r:>12}|")
 if a != b and c >= d: total += [1, 2, 3][i] * 0.5
 '''
-OPTION = 'logging ağĝ'
-SQUEEZED = 'MWmw@%HOnoe ftr Iilj lt Jg'
+OPTION = 'ranger ğŕ'
+SQUEEZED = 'MWmw@%HOnoe ftr Iilj lt Jg 69'
 
 
 def face(directory, family, label, size):
@@ -77,7 +79,7 @@ def alphabet(regular, path):
         draw.text((pad, y), 'Lato26 Mono '+regular, font=label_font(15), fill=GREY)
         draw.text((pad, y+line), row, font=mono, fill=INK, anchor='ls')
         y += line+24
-    draw.text((pad, y), 'Lato26 Mono '+regular+', default then ss01 (double-storey g)', font=label_font(15), fill=GREY)
+    draw.text((pad, y), 'Lato26 Mono '+regular+', default then ss01 (single-storey g, plain r)', font=label_font(15), fill=GREY)
     draw.text((pad, y+line), OPTION, font=mono, fill=INK, anchor='ls')
     draw.text((pad+cell*(len(OPTION)+2), y+line), OPTION, font=mono, fill=INK, anchor='ls', features=['ss01'])
     image.save(path)
@@ -131,8 +133,8 @@ def stems(labels, path):
 
 # The stylistic sets that turn Lato26's defaults into the forms the mono uses.
 # ss09 would also swap the tailed l for its own shorter one, so l goes without.
-NEAREST = ['ss04', 'ss05', 'ss09']
-NEAREST_FOR = {'l': ['ss04', 'ss05']}
+NEAREST = ['ss05', 'ss09']
+NEAREST_FOR = {'l': ['ss05']}
 
 
 def pairs(text, size, columns, path):
@@ -184,7 +186,7 @@ def refresh_comparison(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--closeup', default='aogdsftlijJISecz', help='letters for the enlarged pairs sheet')
+    ap.add_argument('--closeup', default='aogrsftlijJI69ez', help='letters for the enlarged pairs sheet')
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     built = [p.stem.split('-', 1)[1] for p in sorted(MONO.glob('Lato26Mono-*.ttf'))]

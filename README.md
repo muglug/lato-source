@@ -114,18 +114,61 @@ forms Lato already has, and re-encodes the characters to them:
   `i` also gets a foot, as in both references, and the hook of `j` is drawn
   out. Greek `Ι`, Cyrillic `І` and `Ї`, and `ŀ` take the same forms; a few
   phonetic letters built on a bare `l` stem, such as `ɬ`, keep it.
-- ss04's single-storey `g`. Its upturned hook also supplies the longer tail of
+- The upturned hook of ss04's single-storey `g` supplies the longer tail of
   capital `J`, aligned to the baseline. The top bar extends only to the left and takes its thickness from capital `I`.
+  The single-storey `g` itself is kept, in the mono's stylistic set.
 - ss09's revised `a` and `e`, with everything built on them (`æ`, `œ`, `ə`,
   the accented and Cyrillic forms). The italic `a` has no ss09 form.
 - The zero's dot is Lato's full stop, drawn tall; Lato has no zero alternate.
 
 Lato's stylistic sets (ss01-ss09, `salt`, `aalt`) are not carried over, and
 the glyphs only they reached are removed along with the plain forms the
-defaults replaced and the ligatures: about 2,670 glyphs remain of 3,172, with
+defaults replaced and the ligatures: about 2,680 glyphs remain of 3,172, with
 every character still encoded. Features that started from a plain form
 (superiors, ordinals, capital forms of marks) start from the new default. The
-mono has one stylistic set of its own: **ss01** gives the double-storey `g`.
+mono has one stylistic set of its own: **ss01** gives Lato's single-storey
+`g` and its plain `r`.
+
+**Three forms after Google Sans Code.** Google Sans has a single-storey `g`
+and a bare `r`; Google Sans Code gives both the forms of a typewriter face,
+which tell letters apart at small sizes and fill the cell. Lato26 Mono
+follows it in these, and turns its `9` over:
+
+- `g` is Lato's own double-storey form, not the single-storey one that both
+  Roboto Mono and Google Sans default to in their sans. In Lato its loop is
+  pressed flat under the bowl (a counter 378 units deep in Regular under a
+  bowl of 428) and is the first thing to close up at text sizes. The gap
+  between the storeys is drawn in to 85% of itself, which lifts the stroke
+  over the loop, and the loop reaches 8% deeper than the other descenders,
+  to 0.230 em, as deep as the parentheses already go. The loop is made
+  taller to fill that room in the way a letter is made wider: its heights
+  are taken from a lighter weight of Lato and scaled up, until the strokes
+  over and under it are as heavy as they were. So it keeps the round of
+  Lato's loop, where stretching only its counter squared it off; its
+  counter is 442 units deep in Regular, against 429 for the bowl's. The
+  letter is then fitted 10% wider (0.51 em in Regular), which widens loop
+  and bowl in step with the taller loop, and it is set in the middle of the
+  cell. Its ear is the arm of `r`, the stroke in Lato that leaves a letter
+  low and rises to the x-height, drawn 55% of its size: it starts on the
+  shoulder of the bowl and goes up, where Lato's flag lay just under the
+  top of the bowl and the notch between them filled in at text sizes. Made
+  that small, the arm of the same weight would be half as heavy as the
+  bowl, so the arm is taken from a heavier `r`, heavy enough to come out
+  80% as thick as the letter's own strokes: the Regular ear is cut from a
+  Bold arm, and the Bold one from an `r` drawn on past Black. The
+  italic `g`, which Lato builds another way, is left exactly as it is; `ǥ`
+  takes the new ear and keeps Lato's loop.
+- `r` keeps the fitted outline described below and gains the bars of `i`: a
+  bar at its head with the lead-in of the `t` crossbar, and a square foot.
+  To the left they reach 70% as far as those of `i`, since the stem of `r`
+  stands left of the middle; to the right the foot reaches as far. It is
+  0.49 em wide in Regular, against 0.36 for the plain `r`, and the accented
+  forms follow. Lato's plain `r` stays in ss01.
+- `9` is the `6` turned over, as it is in Roboto Mono and Google Sans Code.
+  Lato draws its `9` with a smaller bowl than its `6`: turned over, the two
+  disagreed over 12-21% of their ink, and now stand within 0.003 em of one
+  another. The old-style and fraction figures are turned the same way; the
+  old-style `9` comes out 34 units deeper than Lato's.
 
 **Matched to Roboto Mono outright.** Six things take Roboto Mono's own
 measurements, weight by weight, instead of the general curves:
@@ -155,13 +198,15 @@ measurements, weight by weight, instead of the general curves:
   `Н`, `М`, which are the same outlines, follow.
 - `r`. Both references widen it, IBM Plex Mono far more than Roboto Mono;
   taking Roboto Mono's width (0.36 em in Regular, against 0.42 for the
-  median of the two) leaves it nearer Lato's own.
+  median of the two) leaves it nearer Lato's own. This is the plain `r` of
+  ss01, and the body of the default `r` before its bars are added.
 - Descender depth. Lato's descenders reach 0.18 em below the baseline and
   look tight in a mono; Roboto Mono's reach 0.213 em, and Lato26 Mono's are
   drawn down to that. Everything below the baseline is stretched except the
   lowest band, one stroke thick, which only moves, so the foot of `g`, `j`
   and `y` keeps its weight. It stays inside the font's declared descent, so
-  line spacing is unchanged.
+  line spacing is unchanged. Only the loop of `g` goes deeper (see above),
+  and no deeper than the parentheses.
 - x-height. Roboto Mono's x-height is 0.743 of its cap height at every
   weight; Lato's is 0.707. Lato26 Mono's lowercase is raised to Roboto
   Mono's share of Lato's own cap height (1012 to 1063 units in Regular),
@@ -171,12 +216,14 @@ measurements, weight by weight, instead of the general curves:
   stretched. Dots and accents above the letter move up by half the rise.
 - The height of `f`. Roboto Mono's `f` rises above its ascenders, to
   0.771 em in Regular, and Lato26 Mono's is raised to the same height.
-  With the descenders and the x-height, these are the only heights that
-  depart from Lato26.
+  With the descenders, the loop of `g`, the x-height and the old-style
+  `9`, these are the only heights that depart from Lato26.
 - Horizontal balance. Every printable ASCII character is shifted so that
   the centre of mass of its ink falls where Roboto Mono's does, as far as
   the cell allows; accented letters move with their base. Only `&`, `K` and
-  `R` in the heavier weights are stopped by the edge of the cell.
+  `R` in the heavier weights are stopped by the edge of the cell. The
+  upright `g` and the `r` are the exceptions: Roboto Mono's have one storey
+  and no bars, so it is the forms in ss01 that balance where they do.
 - The 32 ASCII punctuation marks and symbols. Each sits as high as Roboto
   Mono's, balanced left to right as above, and takes Roboto Mono's size
   wherever size is form: the span of a bracket, the reach of an asterisk, the length of a
@@ -189,9 +236,9 @@ measurements, weight by weight, instead of the general curves:
 
 `tools/59_compare_roboto_mono.py` lays the result over Roboto Mono for every
 printable ASCII character, unscaled, and reports how much of the ink the two
-do not share. For Regular that is 0.20 on average and for Bold 0.18, against
+do not share. For Regular that is 0.21 on average and for Bold 0.18, against
 0.35 and 0.30 before these steps; what remains is the shape of the letters,
-not their placement or their weight.
+not their placement or their weight. `g` and `r` now differ most, by design.
 
 The italic keeps Lato's 7 degrees, and its `|` stays upright as in Lato
 Italic. Roboto's sans and mono italics both lean
@@ -215,14 +262,15 @@ ss09 `l`, with its shorter tail, is not available in the mono.
 `tools/58_check_lato_mono.py` verifies all of the above on the built fonts:
 fixed pitch, ink inside the cell, unchanged heights, the stems and crossbars
 quoted here, the widths and symbol positions taken from Roboto Mono, the
-default forms and ss01, shaping without kerning or ligatures, and mark
-placement.
+default forms and ss01, the loop of `g`, the bars of `r`, the `9` against
+the `6`, shaping without kerning or ligatures, and mark placement.
 
 To measure the references again, put `roboto-v20-latin-regular.ttf`,
 `roboto-v20-latin-700.ttf`, `roboto-v20-latin-italic.ttf`,
 `RobotoMono-wght.ttf`, `RobotoMono-Italic-wght.ttf` and the Light, Regular,
 Bold and Italic OTFs of IBM Plex Sans and IBM Plex Mono in
-`.cache/mono-references/`.
+`.cache/mono-references/`. Google Sans and Google Sans Code were compared by
+eye and by the same measurements, but nothing in the model is taken from them.
 
 ## Build and check
 

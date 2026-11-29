@@ -26,9 +26,15 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     Those upper bars begin as the crossbar of the fitted t does: a rounded
     lower corner and a top edge that rises to the stem
   * a and e take the revised forms of Lato26's stylistic set ss09
-  * g takes Lato's single-storey form from ss04
+  * g is Lato's double-storey form, as in Google Sans Code, reshaped for
+    small sizes: the loop is taller and reaches a little deeper, the letter
+    is wider, and the ear is the arm of a heavier r, made small, which
+    starts low on the bowl and goes up. The italic g is Lato's as it is
+  * r gains a bar at its head and a foot, as in Google Sans Code and IBM
+    Plex Mono; the bars are those of i
+  * 9 is the 6 turned over; Lato draws it with a smaller bowl
   * Lato's stylistic sets, and the alternates only they reached, are dropped.
-    The mono has one set of its own: ss01, the double-storey g
+    The mono has one set of its own: ss01, Lato's single-storey g and plain r
   * H, M, N and U, the capitals that reach the edges of the box, are set to
     exactly the width Roboto Mono gives them at each weight; so is r, which
     both references widen and IBM Plex Mono much more than Roboto Mono
@@ -118,13 +124,26 @@ DOTTED_ZEROS = ['zero', 'zero.lnum_pnum', 'zero.onum_pnum', 'zero.onum_tnum']
 REPLACED = {'I': 'I.ss05', 'l': 'l.ss05'}
 # Lato's stylistic sets whose forms are the mono defaults, each with the glyph
 # name prefixes it leaves alone:
-#   ss04  Lato's single-storey g
 #   ss05  Lato's barred I and tailed l
 #   ss09  Lato26's revised a and e, with everything built on them; not its
 #         shorter-tailed l or its fl ligatures: the mono l is the ss05 one
-DEFAULT_SETS = {'ss04': (), 'ss05': (), 'ss09': ('l', 'f_')}
-# The one option the mono offers: Lato's ss04 turned round, as (new tag, name).
-OPTIONS = {'ss04': ('ss01', 'Double-storey g')}
+DEFAULT_SETS = {'ss05': (), 'ss09': ('l', 'f_')}
+# The one set the mono offers, as (new tag, name): Lato's ss04, its
+# single-storey g. The build adds Lato's plain r to it (see add_slab).
+OPTIONS = {'ss04': ('ss01', 'Single-storey g and plain r')}
+# The default g is Lato's double-storey one, reshaped (see Fitter.open_loop).
+STOREYED = 'g'
+LINK = 0.85  # Share of the gap between its bowl and its loop that is kept; the loop grows taller by the rest.
+DROP = 0.08  # How much deeper than the other descenders the loop reaches, as a share of their depth.
+WIDER = 1.1  # How much wider the letter is fitted, so that the taller loop keeps its roundness.
+EAR = 0.55  # Its ear is the arm of r, drawn this share of its size,
+EAR_WEIGHT = 0.8  # and this share of its weight: the arm of a heavier r, made small.
+# 9 is the 6 turned over, as in Roboto Mono and Google Sans Code: nine -> six,
+# for the lining, old-style and small figures. The rest are composed on these.
+NINES = {'nine': 'six', 'nine.onum_tnum': 'six.onum_tnum', 'nine.dnom': 'six.dnom'}
+SLAB_LEFT = 0.7  # The bars of r reach this far left of its stem, as a share of those of i.
+SLAB_SPACE = 0.6  # Share of the space beside r that is put on its left.
+PLAIN = '.ss01'  # Suffix of the glyphs that keep Lato's plain r.
 BOWL = 0.6  # How far the floor of a's bowl is thickened towards that of g's.
 MAX_ZONE_STRETCH = 1.6  # Longest a tail or hook is drawn out to match the references.
 DOTS = ['period', 'comma', 'colon', 'semicolon', 'periodcentered']  # enlarged; the references leave quotes alone
@@ -334,6 +353,15 @@ def edit_master(font, plan, model, slant):
                 added.append(bar(left-flag, right, top-lower_bar, top, slant))
             contours[index][0] = slanted(points, slant)
         write(glyf[name], contours+added)
+    for nine, six in NINES.items():
+        # Lato's 9 has a smaller bowl than its 6. Half a turn about the
+        # middle of the 6 keeps the slant of an italic and the direction of
+        # the contours. The 9 then stands as high as Lato's did, over the same spot.
+        contours = read(glyf[six])
+        old = np.vstack([points for points, _ in read(glyf[nine])])
+        new = -np.vstack([points for points, _ in contours])
+        move = [(old[:, 0].max()+old[:, 0].min()-new[:, 0].max()-new[:, 0].min())/2, old[:, 1].max()-new[:, 1].max()]
+        write(glyf[nine], [[move-points, flags] for points, flags in contours])
     return upper
 
 
@@ -418,6 +446,57 @@ def thicken_bowls(fonts, default, letter, like, slant):
                 contours = read(glyf[name])
                 for i in indices:
                     contours[i][0] = contours[i][0]+np.column_stack((lift*slant, lift))
+                write(glyf[name], contours)
+
+
+def redraw_ears(fonts, default, axis, letter, like):
+    """Give the double-storey g an ear that starts low and goes up, in every master.
+
+    Lato's ear is a flag lying just under the top of the bowl, and the
+    notch between the two fills in at text sizes. It is replaced with the
+    arm of r, the stroke in Lato that leaves a letter low and rises to the
+    x-height, drawn EAR its size: much shorter. Made small, the arm of the
+    same weight would be half as heavy as the bowl, so it is the arm of a
+    heavier r: the one whose stem, at that size, is EAR_WEIGHT as thick as
+    the stem of this weight. For the heavy masters that is an r drawn on
+    past Black. Its hidden end sits in the middle of the bowl's stroke and
+    its top is level with the top of the bowl. Every glyph drawn with the
+    same ear follows."""
+    def ear_of(contours):
+        right = max(points[:, 0].max() for points, _ in contours)
+        return next(i for i, (points, _) in enumerate(contours)
+                    if points[:, 0].max() == right and points[:, 1].min() > 0.5*default['OS/2'].sxHeight)
+
+    start = read(default['glyf'][letter])
+    shared = [(name, matching_contours(default['glyf'][name], start[ear_of(start)][0])) for name in default.getGlyphOrder()
+              if default['glyf'][name].numberOfContours > 0]
+    # The arm and the stem of r in every master: the arm is the contour that reaches furthest right.
+    parts = [sorted(read(font['glyf'][like]), key=lambda contour: contour[0][:, 0].max()) for font in fonts]
+    arms = np.array([contours[-1][0] for contours in parts])
+    stems = np.array([np.ptp(contours[0][0][:, 0]) for contours in parts])
+    flags = parts[0][-1][1]
+    for font, stem in zip(fonts, stems):
+        # Where along the axis the stem of r is as heavy as the ear is to be, before it is made small.
+        wanted = stem*EAR_WEIGHT/EAR
+        i = int(np.clip(np.searchsorted(stems, wanted)-1, 0, len(stems)-2))
+        position = axis.peaks[i]+(wanted-stems[i])/(stems[i+1]-stems[i])*(axis.peaks[i+1]-axis.peaks[i])
+        arm = axis.at(arms, position)
+        glyf = font['glyf']
+        contours = read(glyf[letter])
+        old = contours.pop(ear_of(contours))[0]
+        root = (arm[arm[:, 0].argmin()]+arm[arm[:, 1].argmin()])/2  # the middle of the end hidden in the stem of r
+        top = max(points[:, 1].max() for points, _ in contours)
+        height = top-EAR*(arm[:, 1].max()-root[1])
+        points = np.vstack([points for points, _ in contours])
+        lines = polylines(points[:, 0], points[:, 1], list(np.cumsum([len(c) for c, _ in contours])-1),
+                          [flag & 1 for _, contour_flags in contours for flag in contour_flags])
+        stroke = ink_runs(lines, height+0.3, 1)[-1]  # the right side of the bowl, where the ear leaves it
+        new = (arm-root)*EAR+[sum(stroke)/2, height]
+        for name, indices in shared:
+            if indices:
+                contours = read(glyf[name])
+                for i in indices:
+                    contours[i] = [new+contours[i][0][0]-old[0], list(flags)]
                 write(glyf[name], contours)
 
 
@@ -520,6 +599,24 @@ def stem_and_bar(font, name):
     for share in (0.3, 0.4, 0.5, 0.6, 0.7):
         bars += [b-a for a, b in ink_runs(lines, left+share*(stem[0]-left)+0.3, 0) if a > 0.6*x_height]
     return stem[1]-stem[0], float(np.median(bars)) if bars else None
+
+
+def storeys(lines):
+    """The levels of a double-storey g, read up through the middle of its
+    lower counter: the top of the stroke under the loop, the underside and
+    the top of the stroke over it, and the underside of the bowl. None for a
+    letter that is not built that way."""
+    left = min(line[:, 0].min() for line in lines)
+    right = max(line[:, 0].max() for line in lines)
+    found = []
+    for x in np.linspace(left+0.35*(right-left), left+0.65*(right-left), 9)+0.3:
+        runs = ink_runs(lines, x, 0)
+        if len(runs) == 4:
+            found.append(runs)
+    if len(found) < 3:
+        return None
+    found = np.array(found)
+    return found[:, 0, 1].min(), found[:, 1, 0].min(), found[:, 1, 1].max(), found[:, 2, 0].min()
 
 
 def centre_of_mass(paths):
@@ -653,7 +750,9 @@ def load_masters(vf, axis, slant, pivot):
         upper = edit_master(font, plan, MODEL, slant)
     # The a the mono uses, and the g its bowl is judged against.
     chosen, cmap = default_alternates(vf)[0], vf.getBestCmap()
-    thicken_bowls(fonts, default, *(chosen.get(cmap[ord(ch)], cmap[ord(ch)]) for ch in 'ag'), slant)
+    thicken_bowls(fonts, default, chosen.get(cmap[ord('a')], cmap[ord('a')]), 'g.salt', slant)
+    if not slant:  # Lato's italic g has two storeys as well, but is built another way and is left as it is
+        redraw_ears(fonts, default, axis, cmap[ord(STOREYED)], cmap[ord('r')])
 
     tables = [font['glyf'] for font in fonts]
     outlines = {}
@@ -805,6 +904,99 @@ def hooked_f(fitter, weight):
     return contours, stem[:, 1].max()
 
 
+def slab_r(fitter, weight, lead):
+    """r with a bar at its head and a foot, as Google Sans Code draws it:
+    the r of a typewriter face, which fills its cell as Lato's bare r cannot.
+
+    The fitted r is kept whole. Its stem gains the bars of i: the upper one
+    with the same lead-in, the foot square, both as heavy as those of i.
+    To the left they reach SLAB_LEFT as far as i's, since the stem of r
+    stands left of the middle; to the right the foot reaches as far as i's.
+    Returns the contours, upright and unplaced, as finished() gives r."""
+    def parts(name):
+        outline, points = fitter.outlines[name], finished(fitter, name, weight)
+        starts = [0]+[end+1 for end in outline.ends[:-1]]
+        return [[points[a:end+1], outline.flags[a:end+1]] for a, end in zip(starts, outline.ends)]
+
+    r, (i_stem, i_flag, i_foot) = parts('r'), (points for points, _ in parts('idotless'))
+    stem = min((points for points, _ in r), key=lambda points: points[:, 0].min())
+    top = stem[:, 1].max()
+    head = stem[stem[:, 1] > top-2, 0]
+    left, right = head.min(), stem[:, 0].max()
+    i_left, i_right = i_stem[:, 0].min(), i_stem[:, 0].max()
+    reach = SLAB_LEFT*(i_left-i_flag[:, 0].min())
+    flag = led_bar(lead, left-reach, left, head.max(), top-np.ptp(i_flag[:, 1]), top, 0.0)
+    foot = bar(left-SLAB_LEFT*(i_left-i_foot[:, 0].min()), right+i_foot[:, 0].max()-i_right,
+               stem[:, 1].min(), stem[:, 1].min()+np.ptp(i_foot[:, 1]), 0.0)
+    return r+[flag, foot]
+
+
+def add_slab(font, fitter, done, follow):
+    """Give a built font the slab r, and a slab form of every accented r that
+    follows the plain one. They take the place of the plain ones, which are
+    kept as new glyphs for the stylistic set. Returns {glyph: its plain form}."""
+    glyf, hmtx = font['glyf'], font['hmtx']
+    pivot, slant = fitter.pivot, fitter.slant
+    points = np.vstack([points for points, _ in fitter.slab])
+    space = fitter.cell-np.ptp(points[:, 0])
+    shift = float(np.clip(space*SLAB_SPACE, EDGE, max(EDGE, space-EDGE)))-points[:, 0].min()
+    moved = shift-done['r'].shift
+    mapping = {}
+    for name in list(font.getGlyphOrder()):
+        fitted = done.get(name)
+        base = name == 'r' or (name in follow and follow[name][0] == 'r' and follow[name][2] is not None
+                               and fitted is not None and fitted.levelled == ('r', follow[name][2]))
+        if not base:
+            continue
+        # The base of an accented r stands where the plain r does, give or take the offset it follows at.
+        offset = fitted.shift-done['r'].shift
+        contours = [[np.column_stack((part[:, 0]+shift+offset+(part[:, 1]-pivot)*slant, part[:, 1])), list(flags)]
+                    for part, flags in fitter.slab]
+        if name != 'r':
+            count = follow[name][2]
+            old = read(glyf[name])
+            total = 0
+            for part, flags in old:
+                if total >= count:
+                    contours.append([part+[moved, 0], [flag & 1 for flag in flags]])
+                total += len(part)
+        glyph = Glyph()
+        glyph.program = ttProgram.Program()
+        glyph.program.fromBytecode(b'')
+        write(glyph, [[np.round(part), flags] for part, flags in contours])
+        glyph.recalcBounds(glyf)
+        new = name+PLAIN
+        glyf[new], hmtx[new] = glyf[name], hmtx[name]
+        glyf[name], hmtx[name] = glyph, (hmtx[name][0], glyph.xMin)
+        mapping[name] = new
+    font.setGlyphOrder(list(glyf.glyphOrder))
+    classes = font['GDEF'].table.GlyphClassDef.classDefs
+    for name, new in mapping.items():
+        if name in classes:
+            classes[new] = classes[name]
+    for lookup in font['GPOS'].table.LookupList.Lookup:  # the plain forms keep the anchors; the slab's move with its stem
+        for sub in lookup.SubTable:
+            sub = getattr(sub, 'ExtSubTable', sub)
+            if isinstance(sub, otTables.MarkBasePos):
+                for name, record in list(zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord)):
+                    if name in mapping:
+                        sub.BaseCoverage.glyphs.append(mapping[name])
+                        sub.BaseArray.BaseRecord.append(deepcopy(record))
+                        for anchor in record.BaseAnchor:
+                            if anchor is not None:
+                                anchor.XCoordinate = otRound(anchor.XCoordinate+moved)
+    return mapping
+
+
+def offer(font, mapping):
+    """Put more substitutions in the mono's stylistic set."""
+    table = font['GSUB'].table
+    tags = {tag for tag, _ in OPTIONS.values()}
+    for index in {i for r in table.FeatureList.FeatureRecord if r.FeatureTag in tags for i in r.Feature.LookupListIndex[:1]}:
+        sub = table.LookupList.Lookup[index].SubTable[0]
+        getattr(sub, 'ExtSubTable', sub).mapping.update(mapping)
+
+
 def redraw_tails(fitter, fonts, tails, upper, weight):
     """Use the finished t at this weight, before placing l and its accents:
     its foot for the tail of l and, turned over, for the hook of f; and the
@@ -817,6 +1009,7 @@ def redraw_tails(fitter, fonts, tails, upper, weight):
     foot[:, 0] -= (foot[0, 0]+foot[-1, 0])/2
     hook, old_top = hooked_f(fitter, weight)
     lead = lead_in(fitter, weight)
+    fitter.slab = slab_r(fitter, weight, lead)
     fitter.fixed.add('f')  # drawn at its final width and heights: placed, not fitted again
     fitter.finished.add('f')
     tables = []
@@ -934,7 +1127,8 @@ class Fit(NamedTuple):
 
 
 class Fitter:
-    def __init__(self, axis, outlines, marks, em, x_height, cmap, defaults, composites, slant, pivot, declared):
+    def __init__(self, axis, outlines, marks, em, x_height, cmap, defaults, composites, slant, pivot, declared,
+                 optional=None):
         self.axis, self.outlines, self.marks = axis, outlines, marks
         self.slant, self.pivot = slant, pivot
         # The weight the font is sold as. Everything taken from Roboto Mono is
@@ -966,6 +1160,13 @@ class Fitter:
         self.masses = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows)
                        for ch, rows in MODEL['centre_of_mass'].items()}
         # ASCII punctuation and symbols sit where Roboto Mono puts them.
+        # A form offered in place of a default one is balanced as the default is.
+        for name, alternate in (optional or {}).items():
+            if name in self.masses:
+                self.masses.setdefault(alternate, self.masses[name])
+        # Lato's italic g has two storeys as well, but is built another way and is left as it is.
+        self.storeyed = set() if slant else {cmap[ord(ch)] for ch in STOREYED}
+        self.loops = {}
         self.symbols = {cmap[ord(ch)]: np.array(rows) for ch, rows in MODEL['symbol_boxes'].items()}
         self.fixed = {'I.ss05', 'I', 'J', 'Je-cy'} | {name for _, _, names in STEM_LETTERS for name in names}
         # The x-height is raised to the share of the cap height it has in
@@ -995,6 +1196,11 @@ class Fitter:
         self.grows = {}
         for ch, rows in grown['glyphs'].items():
             self.grows[cmap[ord(ch)]] = self.grows[defaults.get(cmap[ord(ch)], cmap[ord(ch)])] = np.array(rows)
+        for name, alternate in (optional or {}).items():
+            if name in self.grows:
+                self.grows.setdefault(alternate, self.grows[name])
+        # 9 is the 6 turned over, and widens with weight as the 6 does.
+        self.grows.update({nine: self.grows[six] for nine, six in NINES.items() if six in self.grows})
         self.grows_kind = {kind: np.array(rows) for kind, rows in grown['kinds'].items()}
         self.grows_widest = np.array(grown['widest'])
         # How much of the squeeze the stems give way to, from M, W, m and w.
@@ -1044,6 +1250,8 @@ class Fitter:
             target = width*curve[0, 1]/curve[0, 0]*self.em/unit
         else:
             target = min(self.widest, float(np.interp(width/unit, curve[:, 0], curve[:, 1]))*self.em)
+        if name in self.storeyed:
+            target = min(self.widest, target*WIDER)
         # Figures and symbols are squeezed where they must be, never widened:
         # the references leave them alone, and small forms such as superiors
         # would otherwise be read as narrow letters.
@@ -1275,7 +1483,8 @@ class Fitter:
             # A glyph that an ASCII character follows (the dotless i that i
             # is built on) is balanced as that character, so the two agree.
             judged, offset = self.led.get(name, (name, None))
-            if judged in self.masses:
+            # (Not the reshaped g: Roboto Mono's has one storey, and balances elsewhere.)
+            if judged in self.masses and judged not in self.storeyed:
                 result = self.balance(judged, weight, result, offset)
         done[name] = result
         return result
@@ -1318,7 +1527,62 @@ class Fitter:
             y = self.raise_x_height(y, outline.ends, self.clear_above(name), weight)
         if levelled in self.spined:
             y[:count] = self.thin_spine(levelled, weight, fitted, y[:count])
+        if levelled in self.storeyed:
+            y[:count] = self.open_loop(levelled, weight, fitted, y[:count])
         return y
+
+    def open_loop(self, name, weight, fitted, y):
+        """Give the lower counter of a double-storey g more room.
+
+        In Lato the loop is pressed flat between the bowl and the descender
+        line: its counter is shallower than the bowl's, and it is the first
+        thing to close up at text sizes. The gap between bowl and loop is
+        drawn in to LINK of itself, which lifts the stroke over the loop,
+        and the loop reaches DROP deeper than the other descenders: as deep
+        as the parentheses. The loop is made taller to fill that room as a
+        letter is made wider: its heights are taken from a lighter weight
+        of Lato and scaled up, until the strokes over and under it are as
+        heavy as they were. So it keeps the round of Lato's loop; stretching
+        only its counter would square it off. The bowl and the ear do not
+        change, and the link between the storeys is eased from one to the
+        other. The letter is also fitted WIDER (see target), which widens
+        loop and bowl in step with the taller loop."""
+        if name not in self.loops:
+            outline = self.outlines[name]
+            x = self.axis.at(outline.x, fitted.position)*fitted.scale
+
+            def levels(heights):
+                return storeys(polylines(x, heights, outline.ends, outline.flags))
+
+            self.loops[name] = None
+            now = levels(y)
+            if now:
+                floor, under, over, bowl = now
+                top, bottom = over+(1-LINK)*(bowl-over), y.min()*(1+DROP)  # where the loop is to reach
+                strokes = floor-y.min()+over-under
+
+                def drawn(position):
+                    """The loop as Lato draws it at `position`, scaled to reach from `bottom` to `top`."""
+                    light = self.axis.at(outline.y, position)
+                    found = levels(light)
+                    if not found:
+                        return None
+                    scale = (top-bottom)/(found[2]-light.min())
+                    return light.min(), scale, scale*(found[0]-light.min()+found[2]-found[1])-strokes
+
+                low, high = float(self.axis.peaks.min()), weight
+                for _ in range(14):
+                    middle = (low+high)/2
+                    trial = drawn(middle)
+                    low, high = (middle, high) if trial is None or trial[2] < 0 else (low, middle)
+                if drawn(high):
+                    self.loops[name] = (over, bowl, bottom, high)+drawn(high)[:2]
+        if self.loops[name] is None:
+            return y
+        over, bowl, bottom, position, foot, scale = self.loops[name]
+        loop = bottom+(self.axis.at(self.outlines[name].y, position)[:len(y)]-foot)*scale
+        share = np.clip((y-over)/(bowl-over), 0, 1)  # 0 in the loop, 1 from the bowl up
+        return loop*(1-share)+y*share
 
     def thin_spine(self, name, weight, fitted, y):
         """Bring the spine of s back into proportion with its arcs.
@@ -1483,6 +1747,18 @@ def default_alternates(font):
     return mapping, lookups
 
 
+def optional_alternates(font):
+    """Glyph -> the alternate the mono offers for it in its stylistic set."""
+    table = font['GSUB'].table
+    mapping = {}
+    for record in table.FeatureList.FeatureRecord:
+        if record.FeatureTag in OPTIONS:
+            for index in record.Feature.LookupListIndex:
+                for sub in table.LookupList.Lookup[index].SubTable:
+                    mapping.update(getattr(sub, 'ExtSubTable', sub).mapping)
+    return mapping
+
+
 def admit(item, mapping, order):
     """Wherever a context names a plain form, let it name the alternate too."""
     if isinstance(item, otTables.Coverage):
@@ -1507,7 +1783,7 @@ def restyle(font):
     that started from a plain form starts from its alternate as well (so the
     superior of the new e is still found, and a mark after the barred I still
     takes its capital form), and one that led to a plain form leads to the
-    alternate. Each set in OPTIONS is turned round and kept under a new tag."""
+    alternate. Each set in OPTIONS is kept, under a new tag and name."""
     table = font['GSUB'].table
     mapping, own = default_alternates(font)
     order = font.getReverseGlyphMap()
@@ -1520,9 +1796,8 @@ def restyle(font):
         for sub in lookup.SubTable:
             sub = getattr(sub, 'ExtSubTable', sub)
             if index in own:
-                if own[index] in OPTIONS:
-                    sub.mapping = {alternate: name for name, alternate in sub.mapping.items()}
-            elif sub.LookupType == 1:
+                continue  # dropped below, with its feature
+            if sub.LookupType == 1:
                 moved = {name: mapping.get(result, result) for name, result in sub.mapping.items()}
                 for name, result in list(moved.items()):
                     if name in mapping:
@@ -1603,7 +1878,7 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic, source=None):
     marks = {n for n in font.getGlyphOrder() if classes.get(n) == 3 or not default['hmtx'][n][0]}
     fitter = Fitter(axis, outlines, marks, em, font['OS/2'].sxHeight, vf.getBestCmap(),
                     default_alternates(font)[0], {n for n in font.getGlyphOrder() if default['glyf'][n].isComposite()},
-                    slant, pivot, weight)
+                    slant, pivot, weight, optional_alternates(font))
     here = axis.position(source)
     redraw_tails(fitter, fonts, tails, upper, here)
     follow = bases(default, fonts, outlines, origin, stems, marks,
@@ -1639,7 +1914,9 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic, source=None):
     move_anchors(font, anchors, {name: (x_height, rise/2) for name, fitted in done.items()
                                  if fitted.levelled and fitted.levelled[0] in fitter.raised})
     font['OS/2'].sxHeight = otRound(x_height+rise)
+    plain = add_slab(font, fitter, done, follow)
     restyle(font)
+    offer(font, plain)
     font['GPOS'].subset_feature_tags({r.FeatureTag for r in font['GPOS'].table.FeatureList.FeatureRecord}-DROPPED_FEATURES)
     font['GPOS'].prune_lookups()
     carets = font['GDEF'].table.LigCaretList
@@ -1741,6 +2018,8 @@ def main():
             print('Built', label+('; overlaps kept in '+' '.join(overlapping) if overlapping else ''), flush=True)
     # For each glyph: the weight its x coordinates were taken from, the
     # horizontal scale applied, and the ink width it arrived at.
+    if args.output != ap.get_default('output'):
+        return  # a trial build: the record and the package are of the family as it ships
     record.write_text(json.dumps(reports, indent=1)+'\n')
     if not args.no_hint:
         upstream.package(('Mono',))

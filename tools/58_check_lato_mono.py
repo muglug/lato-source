@@ -3,18 +3,22 @@
 
   * fixed pitch: every advance is the cell or zero, and the zero-width glyphs
     are the ones Lato26 has; all ink lies inside the cell
-  * no character lost; the single-storey g, barred I, tailed l and the ss09
-    a and e are the defaults, and the forms they replace are gone
-  * features: Lato's stylistic sets are gone, ss01 gives the double-storey g
+  * no character lost; the barred I, tailed l and the ss09 a and e are the
+    defaults, and the forms they replace are gone
+  * features: Lato's stylistic sets are gone, ss01 gives the single-storey g
+    and Lato's plain r
   * heights unchanged: each glyph reaches as high and as low as in Lato26
     (the enlarged dots and the ASCII symbols apart), except that descenders
-    reach Roboto Mono's depth and the x-height is Roboto Mono's share of the
-    cap height
+    reach Roboto Mono's depth, the loop of the upright g a little deeper, and
+    the x-height is Roboto Mono's share of the cap height
+  * g, r and 9: the loop of the upright g is no shallower than its bowl by
+    much; r carries the bars of i; 9 is the 6 turned over
   * stroke weights kept: stems and bars measured on rendered letters, mono
     against Lato26. Squeezed letters may thin as far as the references did
-  * H, M, N, U and r are as wide as Roboto Mono's at the same weight; ASCII
-    punctuation and symbols are as high in the cell as Roboto Mono's; and
-    every ASCII character balances, left to right, where Roboto Mono's does
+  * H, M, N, U and the plain r are as wide as Roboto Mono's at the same
+    weight; ASCII punctuation and symbols are as high in the cell as Roboto
+    Mono's; and every ASCII character balances, left to right, where Roboto
+    Mono's does (the single-storey g and the plain r standing for their own)
   * weight: from Regular up, each upright carries the ink of Roboto Mono at
     the weight it is sold as
   * layout: no kerning, no ligatures; marks still attach over their bases
@@ -36,6 +40,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import OverlapMode, instantiateVariableFont
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -148,10 +153,16 @@ def check(label, failures):
     expect(mono['OS/2'].usWeightClass == build.WEIGHTS[sold], f'weight class {mono["OS/2"].usWeightClass}')
 
     # Fixed pitch.
+    # Lato's plain r, and each accented r, kept beside the slab ones for ss01.
+    added = [name for name in mono.getGlyphOrder() if name.endswith(build.PLAIN) and name not in sans.getGlyphOrder()]
+
+    def lato(name):  # the Lato26 glyph a glyph of the mono is judged against
+        return name[:-len(build.PLAIN)] if name in added else name
+
     advances = {name: mono['hmtx'][name][0] for name in mono.getGlyphOrder()}
     zero = {name for name, advance in advances.items() if not advance}
     expect(set(advances.values()) == {0, cell}, f'advances {sorted(set(advances.values()))}')
-    expect(zero == {name for name in mono.getGlyphOrder() if not sans['hmtx'][name][0]}, 'zero-width glyphs differ')
+    expect(zero == {name for name in mono.getGlyphOrder() if not sans['hmtx'][lato(name)][0]}, 'zero-width glyphs differ')
     expect(mono['post'].isFixedPitch == 1 and mono['OS/2'].panose.bProportion == 9, 'not flagged fixed pitch')
     glyf = mono['glyf']
     # An italic is judged upright: it leans about half the x-height, so its
@@ -172,12 +183,14 @@ def check(label, failures):
     # No character lost. Glyphs go only where nothing leads to them any more:
     # Lato's stylistic alternates, ligatures, and the plain forms replaced.
     kept = set(mono.getGlyphOrder())
-    expect([name for name in sans.getGlyphOrder() if name in kept] == mono.getGlyphOrder(), 'glyphs added or reordered')
+    expect([name for name in sans.getGlyphOrder() if name in kept]+added == mono.getGlyphOrder(), 'glyphs added or reordered')
+    expect('r'+build.PLAIN in added and all(lato(name) in kept and lato(name).startswith('r') for name in added),
+           f'glyphs added: {added[:8]}')
     before, after = sans.getBestCmap(), mono.getBestCmap()
     expect(before.keys() == after.keys(), 'encoded characters differ')
     moved = {chr(code): after[code] for code in before if before[code] != after[code]}
-    expect(all(name.endswith(('.ss05', '.ss09', '.salt')) for name in moved.values()), 'unexpected re-encoding')
-    replaced = {before[ord(ch)] for ch, name in moved.items() if not name.endswith('.salt')}  # the old g stays, behind ss01
+    expect(all(name.endswith(('.ss05', '.ss09')) for name in moved.values()), 'unexpected re-encoding')
+    replaced = {before[ord(ch)] for ch in moved}
     expect(not kept & replaced, f'replaced plain forms still in the font: {sorted(kept & replaced)[:8]}')
     expect(after[ord('I')] == 'I.ss05' and after[ord('l')] == 'l.ss05', 'barred I and tailed l are not the defaults')
     # Lato26's revised a and e. The italic a has no ss09 form; its e has.
@@ -186,10 +199,11 @@ def check(label, failures):
         expect(after[ord(ch)] == (revised if revised in sans.getGlyphOrder() else before[ord(ch)]),
                f'{ch} is {after[ord(ch)]}')
     expect([name for name, _, _ in shape(mono_path, 'e', {'sups': True})] == ['e.sups.ss09'], 'superior e is not the ss09 form')
-    # Single-storey g by default; the double-storey one is the mono's only stylistic set.
-    expect(after[ord('g')] == 'g.salt' and after[0x11F] == 'gbreve.salt', 'single-storey g is not the default')
-    expect([name for name, _, _ in shape(mono_path, 'g'+chr(0x11F), {'ss01': True})] == ['g', 'gbreve'],
-           'ss01 does not give the double-storey g')
+    # Lato's double-storey g and the slab r by default; the single-storey g
+    # and Lato's plain r are the mono's only stylistic set.
+    expect(after[ord('g')] == 'g' and after[0x11F] == 'gbreve' and after[ord('r')] == 'r', 'g or r re-encoded')
+    expect([name for name, _, _ in shape(mono_path, 'g'+chr(0x11F)+'r'+chr(0x155), {'ss01': True})]
+           == ['g.salt', 'gbreve.salt', 'r'+build.PLAIN, 'racute'+build.PLAIN], 'ss01 does not give the single-storey g and plain r')
     report['re-encoded'], report['glyphs'] = len(moved), [len(kept), len(sans.getGlyphOrder())]
 
     # Heights unchanged.
@@ -219,10 +233,29 @@ def check(label, failures):
     expect(abs(glyf[after[ord("l")]].yMax-sans['glyf']['l'].yMax) <= LEVEL and abs(glyf['h'].yMax-sans['glyf']['h'].yMax) <= LEVEL,
            'ascenders moved')
     report['x-height'] = [sans['glyf']['x'].yMax, glyf['x'].yMax]
+    # The loop of the upright g, and of the letters composed on it, reaches deeper.
+    looped = set() if slant else {'g'} | {name for name in sans.getGlyphOrder() if source[name].isComposite()
+                                          and source[name].components[0].glyphName == 'g'}
+    # 9 is the 6 turned over: as tall as the 6, standing as high as Lato26's 9.
+    turned = {}
+    for nine, six in build.NINES.items():
+        turned.update({name: six for name in sans.getGlyphOrder() if name == nine or (
+            source[name].isComposite() and source[name].components[0].glyphName == nine
+            and not hasattr(source[name].components[0], 'transform'))})
     taller = []
     for name in mono.getGlyphOrder():
-        a, b = sans['glyf'][name], glyf[name]
+        a, b = sans['glyf'][lato(name)], glyf[name]
         if not a.numberOfContours or not b.numberOfContours or name in dots:
+            continue
+        if name in turned:
+            six = sans['glyf'][turned[name]]
+            if abs(b.yMax-a.yMax) > LEVEL or abs((b.yMax-b.yMin)-(six.yMax-six.yMin)) > LEVEL:
+                taller.append(name)
+            continue
+        if name in looped:
+            if not -LEVEL <= b.yMax-a.yMax <= rise+LEVEL or not (
+                    a.yMin*stretch*(1+build.DROP)-LEVEL <= b.yMin <= a.yMin*stretch):
+                taller.append(name)
             continue
         # A descender may be drawn down, to Roboto Mono's depth and no further.
         deeper = a.yMin < -0.1*em and a.yMin*stretch-LEVEL <= b.yMin <= a.yMin
@@ -232,10 +265,10 @@ def check(label, failures):
         if (abs(a.yMin-b.yMin) > LEVEL and not deeper) or (abs(a.yMax-b.yMax) > LEVEL and not risen):
             taller.append(name)
     expect(not taller, f'heights changed: {taller[:8]}')
-    depths = [-glyf[after[ord(ch)]].yMin for ch in build.DESCENDING]
+    depths = [-glyf[after[ord(ch)]].yMin for ch in build.DESCENDING if after[ord(ch)] not in looped]
     expect(abs(max(depths)-wanted_depth) <= 3, f'deepest descender is {max(depths)} units, Roboto Mono\'s is {wanted_depth:.0f}')
     expect(min(glyf[name].yMin for name in mono.getGlyphOrder() if glyf[name].numberOfContours) >= -mono['OS/2'].usWinDescent-LEVEL
-           or min(sans['glyf'][name].yMin for name in mono.getGlyphOrder() if sans['glyf'][name].numberOfContours) < -sans['OS/2'].usWinDescent-LEVEL,
+           or min(sans['glyf'][lato(name)].yMin for name in mono.getGlyphOrder() if sans['glyf'][lato(name)].numberOfContours) < -sans['OS/2'].usWinDescent-LEVEL,
            'ink below the descent the font declares')
     report['descender'] = [max(-sans['glyf'][before[ord(ch)]].yMin for ch in build.DESCENDING), max(depths)]
 
@@ -284,10 +317,10 @@ def check(label, failures):
             expect(abs(new_bar-bar) <= max(2.5, 0.03*bar), f'crossbar of {name} went from {bar:.0f} to {new_bar:.0f} units')
             # in proportion too, as nearly as whole font units allow at light weights
             expect(abs(new_stem/new_bar-stem/bar) <= max(0.04, 2/bar+1/stem)*stem/bar, f'stroke to crossbar of {name} went from {stem/bar:.2f} to {new_stem/new_bar:.2f}')
-    # H, M, N, U and r at Roboto Mono's widths, slant removed.
+    # H, M, N, U and the plain r at Roboto Mono's widths, slant removed.
     for ch, rows in build.MODEL['matched_widths'].items():
         pen = BoundsPen(glyphs)
-        glyphs[ch].draw(TransformPen(pen, (1, 0, -slant, 1, pivot*slant, 0)))
+        glyphs[ch+build.PLAIN if ch == 'r' else ch].draw(TransformPen(pen, (1, 0, -slant, 1, pivot*slant, 0)))
         wanted = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*mono['head'].unitsPerEm
         strokes.setdefault(ch, {})['ink'] = [round(float(wanted)), round(pen.bounds[2]-pen.bounds[0])]
         expect(abs(pen.bounds[2]-pen.bounds[0]-wanted) <= 2.5, f'{ch} is {pen.bounds[2]-pen.bounds[0]:.0f} units wide, Roboto Mono\'s is {wanted:.0f}')
@@ -302,8 +335,10 @@ def check(label, failures):
     # Every printable ASCII character balances, left to right, where Roboto
     # Mono's does, slant removed, unless that would push it out of the cell.
     astray, balance = [], {}
+    # Roboto Mono's g has one storey and its r no bars: the forms in ss01 answer for those.
+    forms = {'r': 'r'+build.PLAIN} if slant else {'r': 'r'+build.PLAIN, 'g': 'g.salt'}
     for ch, rows in build.MODEL['centre_of_mass'].items():
-        name = after[ord(ch)]
+        name = forms.get(ch, after[ord(ch)])
         lines = upright_lines(mono, name)
         wanted = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*em
         balance[ch] = round(float(build.centre_of_mass(lines)-wanted), 1)
@@ -323,7 +358,7 @@ def check(label, failures):
     strokes['s'] = {'spine to arcs': [round(spine(sans, 's'), 3), round(spine(mono, 's'), 3)]}
     expect(abs(spine(mono, 's')/spine(sans, 's')-1) < 0.03, f's spine to arcs went from {spine(sans, "s"):.3f} to {spine(mono, "s"):.3f}')
     # a: the stroke under its bowl thickened part of the way to g's.
-    names = [after[ord(ch)] for ch in 'ag']
+    names = [after[ord('a')], 'g.salt']
     was, like = (build.bowl_floor(sans['glyf'][name], slant, em)[0] for name in names)
     now = build.bowl_floor(glyf[names[0]], slant, em)[0]
     strokes['a bowl floor'] = [round(was), round(now), round(like)]
@@ -332,16 +367,39 @@ def check(label, failures):
     rows = build.MODEL['f_height']
     f_top = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*em
     expect(abs(glyf['f'].yMax-f_top) <= 3, f'f reaches {glyf["f"].yMax}, Roboto Mono\'s reaches {f_top:.0f}')
-    # The bars added to i, j and l: as heavy as Lato26's own lowercase
+    # The bars added to i, j, l and r: as heavy as Lato26's own lowercase
     # crossbars, on stems that have not changed.
     crossbar = np.mean([build.stem_and_bar(sans, name)[1] for name in 'ft'])
-    for ch in 'ijl':
+    for ch in 'ijlr':
         (stem, _), (new_stem, bar) = build.stem_and_bar(sans, mono.getBestCmap()[ord(ch)].split('.')[0]), \
             build.stem_and_bar(mono, mono.getBestCmap()[ord(ch)])
         strokes[ch] = {'stem': [round(stem, 1), round(new_stem, 1)], 'bar': [round(float(crossbar), 1), round(bar, 1)]}
         expect(abs(new_stem-stem) <= 3, f'stem of {ch} went from {stem:.0f} to {new_stem:.0f} units')
         expect(abs(bar-crossbar) <= max(2, 0.03*crossbar), f'bar of {ch} is {bar:.0f} units, crossbars are {crossbar:.0f}')
     check_tails(mono, sans, expect)
+    # r: Lato's, with bars either side of its stem.
+    slab, bare = ink(mono, 'r'), ink(mono, 'r'+build.PLAIN)
+    expect(slab[2]-slab[0] > bare[2]-bare[0]+0.08*em and abs((slab[3]-slab[1])-(bare[3]-bare[1])) <= LEVEL,
+           f'r is {slab[2]-slab[0]:.0f} units wide, the plain r {bare[2]-bare[0]:.0f}')
+    # g: the counter of its loop is not left much shallower than that of its bowl.
+    if not slant:
+        contours = sorted(build.read(glyf['g']), key=lambda contour: np.ptp(contour[0][:, 0])*np.ptp(contour[0][:, 1]))
+        (loop, bowl) = sorted((contour[0][:, 1] for contour in contours[:2]), key=np.min)
+        strokes['g counters'] = [round(float(np.ptp(loop))), round(float(np.ptp(bowl)))]
+        expect(len(contours) == 3 and np.ptp(loop) >= 0.9*np.ptp(bowl), f'loop of g is {np.ptp(loop):.0f} units deep inside, its bowl {np.ptp(bowl):.0f}')
+    # 9: the 6 turned over. Half a turn about the middle of the two takes
+    # the outline of one onto the other; the furthest they stand apart, in units.
+    def traced(ch):
+        points, ends, flags = glyf[after[ord(ch)]].getCoordinates(glyf)
+        x, y = np.array(points, float).T
+        lines = build.polylines(x, y, ends, [f & 1 for f in flags])
+        return np.vstack([np.column_stack([np.interp(np.linspace(0, 1, 9), [0, 1], [p, q]) for p, q in zip(start, end)])
+                          for line in lines for start, end in zip(line[:-1], line[1:])])
+    six, nine = traced('6'), traced('9')
+    turned = (six.min(axis=0)+six.max(axis=0)+nine.min(axis=0)+nine.max(axis=0))/2-six
+    apart = float(max(cKDTree(nine).query(turned)[0].max(), cKDTree(turned).query(nine)[0].max()))
+    strokes['9 from the 6 turned over'] = round(apart, 1)
+    expect(apart <= 0.006*em, f'9 stands {apart:.0f} units from the 6 turned over')
     report['strokes'] = strokes
 
     # Weight: the ink of an average letter or figure, against Roboto Mono's
