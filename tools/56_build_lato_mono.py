@@ -39,7 +39,7 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     exactly the width Roboto Mono gives them at each weight; so is r, which
     both references widen and IBM Plex Mono much more than Roboto Mono; and
     so are n, h and u, which Lato's proportions left a little wide
-  * c, C, n, h and u stand with their left side where Roboto Mono's is
+  * C, n, h and u stand with their left side where Roboto Mono's is
   * across the weights a letter widens or narrows as the same letter of
     Roboto Mono does, so that the two families keep step from Thin to Bold
   * descenders are drawn down to the depth of Roboto Mono's; Lato's are
@@ -141,6 +141,7 @@ LINK = 0.85  # Share of the gap between its bowl and its loop that is kept; the 
 DEPTH = 0.88  # Share of the depth of the other descenders that the loop reaches: about as deep as in Lato.
 WIDER = 1.1  # How much wider the letter is fitted, so that the taller loop keeps its roundness.
 EAR_TURN = 15  # Its ear is Lato's, turned up by this many degrees.
+FLUSH = 'Cnhu'  # Letters set with their left side where Roboto Mono's is (MODEL['left_edges']), not balanced.
 HINTED = (12, 21)  # The sizes, in pixels per em, at which the hinting of its storeys is looked after: from, up to.
 # 9 is the 6 turned over, as in Roboto Mono and Google Sans Code: nine -> six,
 # for the lining, old-style and small figures. The rest are composed on these.
@@ -1155,7 +1156,7 @@ class Fitter:
         # H, M, N, U and r are set to Roboto Mono's width for them at each weight.
         self.box = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows) for ch, rows in MODEL['matched_widths'].items()}
         # Some stand with their left side where Roboto Mono's is, and are not balanced.
-        self.lefts = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows) for ch, rows in MODEL['left_edges'].items()}
+        self.lefts = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(MODEL['left_edges'][ch]) for ch in FLUSH}
         # Every printable ASCII character balances, left to right, where Roboto Mono's does.
         self.masses = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows)
                        for ch, rows in MODEL['centre_of_mass'].items()}
