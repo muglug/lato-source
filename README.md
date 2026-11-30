@@ -158,9 +158,9 @@ follows it in these, and turns its `9` over:
   takes the turned ear and keeps Lato's loop.
 - `r` keeps the fitted outline described below and gains the bars of `i`: a
   bar at its head with the lead-in of the `t` crossbar, and a square foot.
-  To the left they reach 70% as far as those of `i`, since the stem of `r`
+  To the left they reach 55% as far as those of `i`, since the stem of `r`
   stands left of the middle; to the right the foot reaches as far. It is
-  0.49 em wide in Regular, against 0.36 for the plain `r`, and the accented
+  0.46 em wide in Regular, against 0.36 for the plain `r`, and the accented
   forms follow. Lato's plain `r` stays in ss01.
 - `9` is the `6` turned over, as it is in Roboto Mono and Google Sans Code.
   Lato draws its `9` with a smaller bowl than its `6`: turned over, the two
@@ -206,6 +206,9 @@ measurements, weight by weight, instead of the general curves:
   taking Roboto Mono's width (0.36 em in Regular, against 0.42 for the
   median of the two) leaves it nearer Lato's own. This is the plain `r` of
   ss01, and the body of the default `r` before its bars are added.
+- `n`, `h` and `u`. Fitted from Lato's own proportions, `n` and `h` came
+  out 4% wider than Roboto Mono's and `u` 6% wider; they take Roboto Mono's
+  widths instead (0.435, 0.436 and 0.427 em in Regular).
 - Descender depth. Lato's descenders reach 0.18 em below the baseline and
   look tight in a mono; Roboto Mono's reach 0.213 em, and Lato26 Mono's are
   drawn down to that. Everything below the baseline is stretched except the
@@ -229,6 +232,11 @@ measurements, weight by weight, instead of the general curves:
   `R` in the heavier weights are stopped by the edge of the cell. The
   upright `g` and the `r` are the exceptions: Roboto Mono's have one storey
   and no bars, so it is the forms in ss01 that balance where they do.
+- Left sides. `c`, `C`, `n`, `h` and `u` are not balanced but set with
+  their left side where Roboto Mono's is. Lato's `c` and `C` are more open
+  than Roboto Mono's, so balanced they stood 0.026 and 0.016 em to its
+  right in Regular. The three whose widths are also Roboto Mono's now fill
+  exactly the space its letters do.
 - The 32 ASCII punctuation marks and symbols. Each sits as high as Roboto
   Mono's, balanced left to right as above, and takes Roboto Mono's size
   wherever size is form: the span of a bracket, the reach of an asterisk, the length of a
@@ -241,7 +249,7 @@ measurements, weight by weight, instead of the general curves:
 
 `tools/59_compare_roboto_mono.py` lays the result over Roboto Mono for every
 printable ASCII character, unscaled, and reports how much of the ink the two
-do not share. For Regular that is 0.21 on average and for Bold 0.18, against
+do not share. For Regular that is 0.20 on average and for Bold 0.17, against
 0.35 and 0.30 before these steps; what remains is the shape of the letters,
 not their placement or their weight. `g` and `r` now differ most, by design.
 

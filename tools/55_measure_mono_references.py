@@ -10,9 +10,10 @@ character both families encode and records what the designers changed:
   * placement: how the leftover space is split between the side bearings
   * shape: which letters were redrawn rather than refitted (stretch the sans
     glyph onto the mono glyph's ink box and see how much still disagrees)
-  * the width of Roboto Mono's H, M, N, U and r at each weight, which the
-    build matches outright, the depth of its descenders, and its x-height
-    as a share of its cap height
+  * the width of Roboto Mono's H, M, N, U, r, n, h and u at each weight,
+    which the build matches outright, where the left side of its c, C, n,
+    h and u stands, the depth of its descenders, and its x-height as a
+    share of its cap height
   * how every letter and figure of Roboto Mono widens with weight, and how
     much ink an average one carries
   * where Roboto Mono places each ASCII punctuation mark and symbol in the
@@ -54,7 +55,8 @@ OTHER = '?()[]{}/\\|-_+=<>*#%&@$~^'
 STRAIGHT = 'HEFLTIhnmulr'  # letters whose strokes are plain verticals and horizontals
 # Sans ink widths, in units of the family mean, at which the curves are sampled.
 KNOTS = [round(0.1*i, 1) for i in range(1, 23)]
-MATCHED, BOX_FONT = 'HMNUr', 'RobotoMono-wght.ttf'  # letters set to Roboto Mono's own width
+MATCHED, BOX_FONT = 'HMNUrnhu', 'RobotoMono-wght.ttf'  # letters set to Roboto Mono's own width
+ALIGNED = 'cCnhu'  # letters whose left side stands where Roboto Mono's does
 DESCENDING = 'gjpqy'
 # (family, sans italic, mono italic, mono wght or None)
 ITALICS = [('Roboto', 'roboto-v20-latin-italic.ttf', 'RobotoMono-Italic-wght.ttf', 400),
@@ -324,6 +326,13 @@ def main():
         # width); r is here so that it is widened no more than Roboto Mono's.
         'matched_widths': {ch: [[weight, round(measure(load(args.fonts/BOX_FONT, weight), ch)['ink'], 4)]
                                 for weight in range(100, 800, 100)] for ch in MATCHED},
+        # Where the ink of some letters begins in Roboto Mono, weight by weight:
+        # [weight, left edge in em from the origin]. The build sets these by
+        # their left side, not by where their ink balances: c and C, whose
+        # open side makes them balance elsewhere than Roboto Mono's, and
+        # the lowercase letters it matches in width.
+        'left_edges': {ch: [[weight, round(measure(load(args.fonts/BOX_FONT, weight), ch)['left'], 4)]
+                            for weight in range(100, 800, 100)] for ch in ALIGNED},
         # Roboto Mono's x-height as a share of its cap height: [weight, top of x / top of H].
         'x_height': [[weight, round(measure(load(args.fonts/BOX_FONT, weight), 'x')['top']
                                     / measure(load(args.fonts/BOX_FONT, weight), 'H')['top'], 4)]

@@ -37,7 +37,9 @@ Roboto Mono and IBM Plex Sans -> IBM Plex Mono (sources/data/mono-references.jso
     The mono has one set of its own: ss01, Lato's single-storey g and plain r
   * H, M, N and U, the capitals that reach the edges of the box, are set to
     exactly the width Roboto Mono gives them at each weight; so is r, which
-    both references widen and IBM Plex Mono much more than Roboto Mono
+    both references widen and IBM Plex Mono much more than Roboto Mono; and
+    so are n, h and u, which Lato's proportions left a little wide
+  * c, C, n, h and u stand with their left side where Roboto Mono's is
   * across the weights a letter widens or narrows as the same letter of
     Roboto Mono does, so that the two families keep step from Thin to Bold
   * descenders are drawn down to the depth of Roboto Mono's; Lato's are
@@ -143,7 +145,7 @@ HINTED = (12, 21)  # The sizes, in pixels per em, at which the hinting of its st
 # 9 is the 6 turned over, as in Roboto Mono and Google Sans Code: nine -> six,
 # for the lining, old-style and small figures. The rest are composed on these.
 NINES = {'nine': 'six', 'nine.onum_tnum': 'six.onum_tnum', 'nine.dnom': 'six.dnom'}
-SLAB_LEFT = 0.7  # The bars of r reach this far left of its stem, as a share of those of i.
+SLAB_LEFT = 0.55  # The bars of r reach this far left of its stem, as a share of those of i.
 SLAB_SPACE = 0.6  # Share of the space beside r that is put on its left.
 PLAIN = '.ss01'  # Suffix of the glyphs that keep Lato's plain r.
 BOWL = 0.6  # How far the floor of a's bowl is thickened towards that of g's.
@@ -1151,7 +1153,9 @@ class Fitter:
                                             ('other', string.digits))}
         self.named = {cmap[ord(ch)]: MODEL['named_ink_width'][ch]*em for ch in NAMED}
         # H, M, N, U and r are set to Roboto Mono's width for them at each weight.
-        self.box = {cmap[ord(ch)]: np.array(rows) for ch, rows in MODEL['matched_widths'].items()}
+        self.box = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows) for ch, rows in MODEL['matched_widths'].items()}
+        # Some stand with their left side where Roboto Mono's is, and are not balanced.
+        self.lefts = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows) for ch, rows in MODEL['left_edges'].items()}
         # Every printable ASCII character balances, left to right, where Roboto Mono's does.
         self.masses = {defaults.get(cmap[ord(ch)], cmap[ord(ch)]): np.array(rows)
                        for ch, rows in MODEL['centre_of_mass'].items()}
@@ -1440,6 +1444,10 @@ class Fitter:
         else:
             target = self.target(name, weight)
         position, rise = self.solve(outline, target, weight)
+        if name in self.box:
+            # A width taken from Roboto Mono is met exactly: by the whole outline, where a
+            # curve swells past its points, not by its on-curve points alone.
+            return position, rise, target/np.ptp(self.axis.at(np.concatenate(outline.segments[:2], axis=1), position))
         return position, rise, target/self.width(outline, position)
 
     def place(self, outline, weight, position, scale):
@@ -1480,10 +1488,25 @@ class Fitter:
             # is built on) is balanced as that character, so the two agree.
             judged, offset = self.led.get(name, (name, None))
             # (Not the reshaped g: Roboto Mono's has one storey, and balances elsewhere.)
-            if judged in self.masses and judged not in self.storeyed:
+            if judged in self.lefts:
+                result = self.flush(judged, weight, result, offset)
+            elif judged in self.masses and judged not in self.storeyed:
                 result = self.balance(judged, weight, result, offset)
         done[name] = result
         return result
+
+    def flush(self, name, weight, fitted, offset=None):
+        """Shift a fit so that the ink of `name` begins where the same
+        character of Roboto Mono begins, as far as the cell allows."""
+        outline, rows = self.outlines[name], self.lefts[name]
+        x = self.axis.at(np.concatenate(outline.segments[:2], axis=1), fitted.position)*fitted.scale+fitted.shift
+        if offset is not None:
+            x -= fitted.scale*self.axis.at(offset, fitted.position)
+        wanted = float(np.interp(self.declared, rows[:, 0], rows[:, 1]))*self.em
+        low, high = EDGE-x.min(), self.cell-EDGE-x.max()
+        if low > high:
+            return fitted
+        return fitted._replace(shift=fitted.shift+float(np.clip(wanted-x.min(), low, high)))
 
     def balance(self, name, weight, fitted, offset=None):
         """Shift a fit so that the ink of `name` balances, left to right,
@@ -1879,8 +1902,9 @@ def build(vf, axis, slant, pivot, masters, label, weight, italic, source=None):
                     slant, pivot, weight, optional_alternates(font))
     here = axis.position(source)
     redraw_tails(fitter, fonts, tails, upper, here)
+    chosen = default_alternates(font)[0]
     follow = bases(default, fonts, outlines, origin, stems, marks,
-                   [vf.getBestCmap()[ord(ch)] for ch in MODEL['matched_widths']])
+                   [chosen.get(name, name) for name in (vf.getBestCmap()[ord(ch)] for ch in MODEL['matched_widths'])])
     fitter.follow = follow
     fitter.led = {follow[n][0]: (n, follow[n][1]) for n in fitter.masses if n in follow}
 

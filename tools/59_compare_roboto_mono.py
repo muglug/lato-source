@@ -8,7 +8,10 @@ The difference is the share of the combined ink the two do not have in
 common: 0 for identical outlines, 1 for no overlap at all.
 
 Writes output/lato-mono/roboto-mono-<style>.png, most different first: red is
-Lato26 Mono alone, blue Roboto Mono alone, dark where they agree. Needs
+Lato26 Mono alone, blue Roboto Mono alone, dark where they agree. With
+--order codepoint the sheet is roboto-mono-<style>-ascii.png and runs in code
+point order, sixteen to a row from U+0020, so that each row is one column of
+the ASCII table. Needs
 RobotoMono-wght.ttf, and RobotoMono-Italic-wght.ttf for --italic, in
 .cache/mono-references/ (see 55_measure_mono_references.py).
 """
@@ -51,6 +54,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--weight', choices=list(WEIGHTS), default='Regular')
     ap.add_argument('--italic', action='store_true')
+    ap.add_argument('--order', choices=['difference', 'codepoint'], default='difference',
+                    help='how the sheet is ordered: most different first, or as in the ASCII table')
     ap.add_argument('--roboto', type=Path, help='Roboto Mono variable font; default: the one in .cache/mono-references/')
     args = ap.parse_args()
     style = (('Italic' if args.weight == 'Regular' else args.weight+'Italic') if args.italic else args.weight)
@@ -83,15 +88,18 @@ def main():
 
     columns, scale, gap = 16, 0.16, 34
     width, height = round((CELL+2*SIDE)*PX*scale), round((TOP+BOTTOM)*PX*scale)
-    sheet = Image.new('RGB', (columns*(width+12)+12, -(-len(rows)//columns)*(height+gap)+12), 'white')
+    # Where each character goes: in order of difference, or at its place in the ASCII table.
+    places = {row[1]: i for i, row in enumerate(rows)} if args.order == 'difference' else {ch: ord(ch)-0x20 for ch in ASCII}
+    sheet = Image.new('RGB', (columns*(width+12)+12, -(-(max(places.values())+1)//columns)*(height+gap)+12), 'white')
     draw = ImageDraw.Draw(sheet)
     label = ImageFont.truetype(str(ROOT/'build/Lato26-Desktop/Lato26/TTF/Lato26-Regular.ttf'), 15)
-    for i, (difference, ch, _, _, _, image) in enumerate(rows):
+    for difference, ch, _, _, _, image in rows:
+        i = places[ch]
         x, y = 12+(i % columns)*(width+12), 12+(i//columns)*(height+gap)
         sheet.paste(image.resize((width, height), Image.LANCZOS), (x, y))
         draw.rectangle([x, y, x+width-1, y+height-1], outline=(215, 215, 215))
         draw.text((x+width//2, y+height+18), f'{difference:.2f}', font=label, fill=(90, 90, 90), anchor='ms')
-    output = ROOT/f'output/lato-mono/roboto-mono-{style.lower()}.png'
+    output = ROOT/f'output/lato-mono/roboto-mono-{style.lower()}{"-ascii" if args.order == "codepoint" else ""}.png'
     sheet.save(output)
     print('Wrote', output)
 

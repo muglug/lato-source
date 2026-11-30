@@ -18,7 +18,7 @@ tailed l (Lato's ss05) and Lato26's revised a and e (ss09). The bars of I
 are wider. The l shares its foot with t, and l, i
 and j have a left-pointing bar. Capital J has a left-facing top bar and a longer hook
 drawn from the single-storey g. The i also has a foot and the zero a dot. Full
-stops, commas and colons are larger. H, M, N, U and the plain r are as wide as Roboto
+stops, commas and colons are larger. H, M, N, U, n, h, u and the plain r are as wide as Roboto
 Mono's, descenders reach as deep as Roboto Mono's, and ASCII characters are
 placed in the cell as Roboto Mono places them.
 There is no kerning and there are no ligatures. The line metrics (ascent,

@@ -17,10 +17,11 @@
   * the line metrics are Roboto Mono's
   * stroke weights kept: stems and bars measured on rendered letters, mono
     against Lato26. Squeezed letters may thin as far as the references did
-  * H, M, N, U and the plain r are as wide as Roboto Mono's at the same
-    weight; ASCII punctuation and symbols are as high in the cell as Roboto
-    Mono's; and every ASCII character balances, left to right, where Roboto
-    Mono's does (the single-storey g and the plain r standing for their own)
+  * H, M, N, U, the plain r, n, h and u are as wide as Roboto Mono's at
+    the same weight; c, C, n, h and u begin where Roboto Mono's do; ASCII
+    punctuation and symbols are as high in the cell as Roboto Mono's; and
+    every other ASCII character balances, left to right, where Roboto Mono's
+    does (the single-storey g and the plain r standing for their own)
   * weight: from Regular up, each upright carries the ink of Roboto Mono at
     the weight it is sold as
   * layout: no kerning, no ligatures; marks still attach over their bases
@@ -311,10 +312,10 @@ def check(label, failures):
             expect(abs(new_bar-bar) <= max(2.5, 0.03*bar), f'crossbar of {name} went from {bar:.0f} to {new_bar:.0f} units')
             # in proportion too, as nearly as whole font units allow at light weights
             expect(abs(new_stem/new_bar-stem/bar) <= max(0.04, 2/bar+1/stem)*stem/bar, f'stroke to crossbar of {name} went from {stem/bar:.2f} to {new_stem/new_bar:.2f}')
-    # H, M, N, U and the plain r at Roboto Mono's widths, slant removed.
+    # H, M, N, U, the plain r, n, h and u at Roboto Mono's widths, slant removed.
     for ch, rows in build.MODEL['matched_widths'].items():
         pen = BoundsPen(glyphs)
-        glyphs[ch+build.PLAIN if ch == 'r' else ch].draw(TransformPen(pen, (1, 0, -slant, 1, pivot*slant, 0)))
+        glyphs[ch+build.PLAIN if ch == 'r' else after[ord(ch)]].draw(TransformPen(pen, (1, 0, -slant, 1, pivot*slant, 0)))
         wanted = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*mono['head'].unitsPerEm
         strokes.setdefault(ch, {})['ink'] = [round(float(wanted)), round(pen.bounds[2]-pen.bounds[0])]
         expect(abs(pen.bounds[2]-pen.bounds[0]-wanted) <= 2.5, f'{ch} is {pen.bounds[2]-pen.bounds[0]:.0f} units wide, Roboto Mono\'s is {wanted:.0f}')
@@ -331,7 +332,16 @@ def check(label, failures):
     astray, balance = [], {}
     # Roboto Mono's g has one storey and its r no bars: the forms in ss01 answer for those.
     forms = {'r': 'r'+build.PLAIN} if slant else {'r': 'r'+build.PLAIN, 'g': 'g.salt'}
+    # c, C, n, h and u begin where Roboto Mono's do, slant removed, and are not balanced.
+    for ch, rows in build.MODEL['left_edges'].items():
+        pen = BoundsPen(glyphs)
+        glyphs[after[ord(ch)]].draw(TransformPen(pen, (1, 0, -slant, 1, pivot*slant, 0)))
+        wanted = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*em
+        strokes.setdefault(ch, {})['left'] = [round(float(wanted)), round(pen.bounds[0])]
+        expect(abs(pen.bounds[0]-wanted) <= 2.5 or pen.bounds[2] > cell-4, f'{ch} begins at {pen.bounds[0]:.0f} units, Roboto Mono\'s at {wanted:.0f}')
     for ch, rows in build.MODEL['centre_of_mass'].items():
+        if ch in build.MODEL['left_edges']:
+            continue
         name = forms.get(ch, after[ord(ch)])
         lines = upright_lines(mono, name)
         wanted = np.interp(weight, [r[0] for r in rows], [r[1] for r in rows])*em
