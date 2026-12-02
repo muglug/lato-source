@@ -48,7 +48,9 @@ def main(styles=("Upr", "Ita")):
         mapping = dict(spec['alternates'])
         tails = list(spec['upstreamTailGlyphs'])
         # Names as shaped by the new set, from default or upstream ss05 names.
-        to_alt = {**mapping, **{name+'.ss05': alt for name, alt in mapping.items()}}
+        capitals = dict(spec['barredCapitalAlternates'])
+        to_alt = {**mapping, **{name+'.ss05': alt for name, alt in mapping.items()},
+                  **capitals, **{name+'.ss05': alt for name, alt in capitals.items()}}
         spacing_path = CACHE/f'spacing-baseline-{style}.ttf'
         spacing_path.write_bytes(build.git_bytes('3cb00ee1b', str(path.relative_to(ROOT))))
         donor = build.load_donor(style)
@@ -63,7 +65,38 @@ def main(styles=("Upr", "Ita")):
                     (mapping.get(c.name,c.name),tuple(c.transform)) for c in b.components], (style,name,'components')
         policy = json.loads(build.git_bytes(build.DONOR, 'sources/data/lowercase-spacing.json'))['punctuation_allowance']
         assert not set(('J.ss05', 'Jcircumflex.ss05', 'Jstroke.ss05', 'LJ.ss05', 'NJ.ss05')) & set(current.getGlyphOrder())
-        unchanged = set(original.getGlyphOrder())-set(mapping.values())
+        # The barred I keeps upstream's stem, bar heights, sidebearings and
+        # accents; its bars are shorter and its advance loses the same length.
+        def extent(layer):
+            xs = [n.position.x for p in layer.paths for n in p.nodes]
+            return min(xs), layer.width-max(xs)
+        for master in source.masters:
+            a, b = source.glyphs[capitals['I']].layers[master.id], source.glyphs['I.ss05'].layers[master.id]
+            assert all(abs(x-y) < .02 for x, y in zip(extent(a), extent(b))), (style, master.name, 'sidebearings', extent(a), extent(b))
+            shift = a.paths[0].nodes[0].position.x-b.paths[0].nodes[0].position.x
+            total = b.width-a.width
+            assert all(abs(n.position.x-shift-o.position.x) < .02 and n.position.y == o.position.y
+                       for n, o in zip(a.paths[0].nodes, b.paths[0].nodes, strict=True)), (style, 'stem')
+            target = float(spec['barOverhang'][str(master.axes[0])])*max(n.position.y for p in a.paths for n in p.nodes)
+            for bar, old in zip(a.paths[1:], b.paths[1:]):
+                assert [n.position.y for n in bar.nodes] == [n.position.y for n in old.nodes], (style, 'bar height')
+                ys = [n.position.y for n in bar.nodes]
+                outer = max(ys) if min(ys) > 700 else min(ys)
+                left, right = build.stem_edges(a.paths[0], outer)
+                ends = [n.position.x for n in bar.nodes if n.position.y == outer]
+                assert abs(left-min(ends)-target) <= 1 and abs(max(ends)-right-target) <= 1, (style, master.name, ends, target)
+            for name, alt in capitals.items():
+                a, b = source.glyphs[alt].layers[master.id], source.glyphs[name+'.ss05'].layers[master.id]
+                assert abs(b.width-a.width-total) < .02, (style, alt, 'advance')
+                assert len(a.anchors) == len(b.anchors) and all(abs(x.position.x-y.position.x-shift) < .02 or abs(x.position.x-y.position.x+total) < .02
+                    for x, y in zip(a.anchors, b.anchors)), (style, alt, 'anchors')
+                assert [c.name for c in a.components] == [to_alt.get(c.name, c.name) for c in b.components], (style, alt)
+                for x, y in zip(a.components, b.components):
+                    dx = x.position[0]-y.position[0]
+                    assert x.name == capitals['I'] and dx == 0 or abs(dx-shift) < .02 or abs(dx+total) < .02, (style, alt, x.name)
+                if name != 'I':
+                    assert not a.paths and not b.paths, (style, alt)
+        unchanged = set(original.getGlyphOrder())-set(mapping.values())-set(capitals.values())
         for weight in sorted(set(range(100,901,100)) | {250,550,850}):
             a = instantiateVariableFont(current,{'wght':weight},inplace=False)
             b = instantiateVariableFont(original,{'wght':weight},inplace=False)
@@ -132,17 +165,20 @@ def main(styles=("Upr", "Ita")):
                 after = shape(path, text, weight, SET)
                 assert before == after, (style, weight, text, 'mark attachment')
             # The reviewed spacing, when its forms were still in ss05, plus
-            # the later capital additions.
+            # the later capital additions; the barred I is narrower.
+            narrower = {shape(path, char, weight, 'ss05')[0][0]:
+                        shape(path, char, weight, SET)[0][1]-shape(path, char, weight, 'ss05')[0][1] for char in 'IĲ'}
+            assert all(value < 0 for value in narrower.values()), narrower
             for text in ('lJ', 'lI', 'lJlI', 'lJlJ', 'lIlI', 'FillJitter', 'Jl', 'Il', 'JJ', 'II',
                          'la', 'le', 'lo', 'lĴ', 'lɈ', 'lǇ', 'lǊ', 'Ĳ'):
                 before = shape(spacing_path, text, weight, 'ss05')
                 after = shape(path, text, weight, SET)
                 expected = []
                 for index, item in enumerate(before):
-                    extra = build.CAPITAL_SPACING[before[index+1][0]] if (
-                        item[0] == 'l.ss05' and index+1 < len(before)
-                        and before[index+1][0] in ('J', 'I.ss05')) else 0
-                    expected.append((to_alt.get(item[0], item[0]), item[1]+extra, item[2], item[3]))
+                    following = before[index+1][0] if index+1 < len(before) else None
+                    extra = build.CAPITAL_SPACING[to_alt.get(following, following)] if (
+                        item[0] == 'l.ss05' and following in ('J', 'I.ss05')) else 0
+                    expected.append((to_alt.get(item[0], item[0]), item[1]+extra+narrower.get(item[0], 0), item[2], item[3]))
                 assert after == expected, (style, weight, text, before, after)
         for master in source.masters:
             for left, additions in (('l'+build.SUFFIX, build.CAPITAL_SPACING), ('l.ss05', build.UPSTREAM_TAIL_SPACING)):
@@ -184,7 +220,8 @@ def main(styles=("Upr", "Ita")):
                 static_fonts.append(static_path.name)
         result['styles'][style]={'unchanged_upstream_glyphs':len(unchanged),'alternate_set':SET,'alternate_glyphs':len(mapping),
             'capital_spacing_addition':build.CAPITAL_SPACING,
-            'capital_spacing_pairs':[f'l{build.SUFFIX} J', f'l{build.SUFFIX} I.ss05'],
+            'capital_spacing_pairs':[f'l{build.SUFFIX} J', f'l{build.SUFFIX} I{build.SUFFIX}'],
+            'barred_capital_alternates':len(capitals),
             'upstream_tail_spacing_addition':build.UPSTREAM_TAIL_SPACING,
             'upstream_tail_glyphs':tails,
             'ligatures':{'fl':f'f + l{build.SUFFIX}', 'ffl':f'f_f + l{build.SUFFIX}', 'ffi':'upstream'},

@@ -31,9 +31,18 @@ CACHE = ROOT / '.cache/ss05'
 ALTERNATE_SET = 'ss09'  # The first free set: upstream's italic uses ss08.
 SUFFIX = '.'+ALTERNATE_SET
 LO_SPACING = 25  # A 0.0125 em increase, at every weight.
-CAPITAL_SPACING = {'J': 60, 'I.ss05': 40}  # After our l.
+CAPITAL_SPACING = {'J': 60, 'I'+SUFFIX: 40}  # After our l.
 UPSTREAM_TAIL_SPACING = {'J': 60, 'I.ss05': 40}  # After upstream's longer-tailed l.ss05.
 HINT_OPTIONS = ('--no-info', '--ttfa-table', '--stem-width-mode=qsq', '--fallback-script=latn')
+# The barred I in our set trims upstream's I.ss05 bars, keeping its stem.
+# Regular's bounding box becomes 2.5 times as tall as it is wide, about IBM
+# Plex Sans Regular's 698/280. Other weights follow Plex's bar overhang curve
+# past the stem, in units of cap height, at wght 100, 400 and 700 (107, 98 and
+# 90 of 698), scaled by the same factor as Regular; Black continues Plex's
+# 500-700 trend. Keyed by master design location. Advances shrink by the
+# trimmed length, keeping upstream's sidebearings.
+I_ASPECT_REGULAR = 2.5
+PLEX_I_OVERHANG = {0: 107/698, 540: 98/698, 780: 90/698, 1000: 85.4/698}
 GLYPHS_HINT_OPTIONS = ' '.join(option for option in HINT_OPTIONS if option != '--ttfa-table')
 export = importlib.import_module('11_export_editable_glyphs')
 build = importlib.import_module('07_build_revised_lato')
@@ -173,6 +182,109 @@ def effective(font, master_id, left, right):
     return 0
 
 
+def stem_edges(stem, y):
+    """x of the stem's left and right edges at height y, for upright or slanted stems."""
+    nodes = sorted((n.position for n in stem.nodes), key=lambda p: p.y)
+    bottom, top = sorted(nodes[:2], key=lambda p: p.x), sorted(nodes[2:], key=lambda p: p.x)
+    return [b.x+(t.x-b.x)*(y-b.y)/(t.y-b.y) for b, t in zip(bottom, top)]
+
+
+def trim_i_bars(layer, ratio):
+    """Shorten both bars of a barred I so each extends ratio*cap height past the stem.
+
+    Returns the left trim and the total advance reduction."""
+    spans = [max(n.position.y for n in p.nodes)-min(n.position.y for n in p.nodes) for p in layer.paths]
+    assert len(layer.paths) == 3 and all(len(p.nodes) == 4 for p in layer.paths), layer
+    stem = layer.paths[spans.index(max(spans))]
+    cap = max(n.position.y for p in layer.paths for n in p.nodes)
+    target = ratio*cap
+    xs = [n.position.x for p in layer.paths for n in p.nodes]
+    bounds = min(xs), max(xs)
+    for bar in layer.paths:
+        if bar is stem:
+            continue
+        ys = [n.position.y for n in bar.nodes]
+        outer = max(ys) if min(ys) > cap/2 else min(ys)
+        left, right = stem_edges(stem, outer)
+        ends = sorted(bar.nodes, key=lambda n: n.position.x)
+        outer_x = lambda pair: next(n.position.x for n in pair if n.position.y == outer)
+        shift_left = left-outer_x(ends[:2])-target
+        shift_right = outer_x(ends[2:])-right-target
+        assert shift_left >= 0 and shift_right >= 0, (layer, shift_left, shift_right)
+        for node, shift in [(n, shift_left) for n in ends[:2]]+[(n, -shift_right) for n in ends[2:]]:
+            node.position = type(node.position)(round(node.position.x+shift), node.position.y)
+    # Keep upstream's sidebearings: the advance loses what the bars lose.
+    xs = [n.position.x for p in layer.paths for n in p.nodes]
+    left_trim, right_trim = min(xs)-bounds[0], bounds[1]-max(xs)
+    shift_layer(layer, -left_trim)
+    layer.width = float(round(layer.width-left_trim-right_trim, 2))
+    return left_trim, left_trim+right_trim
+
+
+def shift_layer(layer, dx, after=None, far=None):
+    """Move outlines, anchors and components; those at or past x=after move by far instead."""
+    def moved(x):
+        return x+(far if after is not None and x >= after-1 else dx)
+    for path in layer.paths:
+        for node in path.nodes:
+            node.position = type(node.position)(float(moved(node.position.x)), node.position.y)
+    for anchor in layer.anchors:
+        anchor.position = type(anchor.position)(float(round(moved(anchor.position.x), 2)), anchor.position.y)
+    for component in layer.components:
+        if component.name != 'I'+SUFFIX:
+            x, y = component.position
+            component.position = type(component.position)(float(round(moved(x), 2)), y)
+
+
+def i_overhang_ratios(font):
+    """Bar overhang per master, in units of cap height, giving Regular its aspect ratio."""
+    regular = next(m for m in font.masters if m.axes[0] == 540)
+    layer = font.glyphs['I.ss05'].layers[regular.id]
+    spans = [max(n.position.y for n in p.nodes)-min(n.position.y for n in p.nodes) for p in layer.paths]
+    stem = layer.paths[spans.index(max(spans))]
+    cap = max(n.position.y for p in layer.paths for n in p.nodes)
+    left, right = stem_edges(stem, cap)
+    overhang = (cap/I_ASPECT_REGULAR-(right-left))/2/cap
+    scale = overhang/PLEX_I_OVERHANG[540]
+    return {design: ratio*scale for design, ratio in PLEX_I_OVERHANG.items()}
+
+
+def add_barred_i(font):
+    """Our barred I and its composites, from upstream's ss05 forms with shorter bars."""
+    upstream = dict(re.findall(r'sub\s+(\S+)\s+by\s+(\S+);', font.features['ss05'].code))
+    def uses_barred_i(name):
+        return name == 'I.ss05' or any(c.name == 'I.ss05' for l in font.glyphs[name].layers for c in l.components)
+    mapping = {name: name+SUFFIX for name, alt in upstream.items() if uses_barred_i(alt)}
+    renamed = {upstream[name]: alt for name, alt in mapping.items()}
+    ratios = i_overhang_ratios(font)
+    trims = {}
+    for name in sorted(mapping, key=lambda name: name != 'I'):
+        glyph = copy.deepcopy(font.glyphs[upstream[name]], {id(font): None})
+        glyph.name = mapping[name]
+        glyph.unicodes = []
+        for master, layer in zip(font.masters, glyph.layers):
+            assert layer.layerId == master.id
+            for component in layer.components:
+                component.name = renamed.get(component.name, component.name)
+            if name == 'I':
+                trims[master.id] = trim_i_bars(layer, ratios[master.axes[0]])
+            else:
+                # Accents follow the I; what follows it, such as the J of IJ,
+                # closes up by the whole advance reduction.
+                left, total = trims[master.id]
+                shift_layer(layer, -left, after=font.glyphs['I.ss05'].layers[master.id].width, far=-total)
+                layer.width = float(round(layer.width-total, 2))
+        font.glyphs.append(glyph)
+    # Pairs kerned against the ss05 glyphs themselves, not their groups.
+    for master in font.masters:
+        pairs = font.kerning.get(master.id, {})
+        for left, rights in list(pairs.items()):
+            for right, value in list(rights.items()):
+                if left in renamed or right in renamed:
+                    font.setKerningForPair(master.id, renamed.get(left, left), renamed.get(right, right), value)
+    return mapping, ratios
+
+
 def add_alternates(font, donor, style):
     manifest = json.loads(git_bytes(DONOR, 'sources/data/lowercase-revision.json'))
     names = [n for n in manifest['styles'][style]['glyphs'] if not n.endswith('.ss05')]
@@ -190,9 +302,11 @@ def add_alternates(font, donor, style):
     # The new set stands alone: it carries upstream's other ss05 alternates,
     # and replaces upstream's tailed l forms when both sets are enabled.
     upstream = dict(re.findall(r'sub\s+(\S+)\s+by\s+(\S+);', font.features['ss05'].code))
-    rules = [f'sub {name} by {alt};' for name, alt in mapping.items()]
-    rules += [f'sub {alt} by {mapping[name]};' for name, alt in upstream.items() if name in mapping]
-    rules += [f'sub {name} by {alt};' for name, alt in upstream.items() if name not in mapping]
+    capitals, overhang = add_barred_i(font)
+    replaced = {**mapping, **capitals}
+    rules = [f'sub {name} by {alt};' for name, alt in replaced.items()]
+    rules += [f'sub {alt} by {replaced[name]};' for name, alt in upstream.items() if name in replaced]
+    rules += [f'sub {name} by {alt};' for name, alt in upstream.items() if name not in replaced]
     index = next(i for i, feature in enumerate(font.features) if feature.name == 'ss05')+1
     font.features.insert(index, gs.GSFeature(ALTERNATE_SET, '\n'.join(rules)))
     # Preserve explicit and class-based Lato26 spacing, but only on alternate
@@ -214,7 +328,9 @@ def add_alternates(font, donor, style):
     policy = json.loads(git_bytes(DONOR, 'sources/data/lowercase-spacing.json'))['punctuation_allowance']
     tails = [name for name in policy['lefts'][style] if name.endswith('.ss05') and font.glyphs[name]]
     font.userData['Lato26.'+ALTERNATE_SET] = {'upstream': UPSTREAM, 'donor': DONOR,
-                                  'alternates': mapping, 'loSpacingAddition': LO_SPACING,
+                                  'alternates': mapping, 'barredCapitalAlternates': capitals,
+                                  'barOverhang': {str(k): v for k, v in overhang.items()},
+                                  'loSpacingAddition': LO_SPACING,
                                   'upstreamTailGlyphs': tails}
     return mapping, changed
 

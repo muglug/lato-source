@@ -1390,6 +1390,42 @@ sub schwadieresis-cy by schwadieresis-cy.ss09;
 sub schwainferior by schwainferior.ss09;
 sub schwamod by schwamod.ss09;
 sub schwaretroflexhook by schwaretroflexhook.ss09;
+sub I by I.ss09;
+sub IJ by IJ.ss09;
+sub Iacute by Iacute.ss09;
+sub Ibreve by Ibreve.ss09;
+sub Icaron by Icaron.ss09;
+sub Icircumflex by Icircumflex.ss09;
+sub Idblgrave by Idblgrave.ss09;
+sub Idieresis by Idieresis.ss09;
+sub Idieresisacute by Idieresisacute.ss09;
+sub Idotaccent by Idotaccent.ss09;
+sub Idotbelow by Idotbelow.ss09;
+sub Igrave by Igrave.ss09;
+sub Ihookabove by Ihookabove.ss09;
+sub Iinvertedbreve by Iinvertedbreve.ss09;
+sub Imacron by Imacron.ss09;
+sub Iogonek by Iogonek.ss09;
+sub Itilde by Itilde.ss09;
+sub Itildebelow by Itildebelow.ss09;
+sub I.ss05 by I.ss09;
+sub IJ.ss05 by IJ.ss09;
+sub Iacute.ss05 by Iacute.ss09;
+sub Ibreve.ss05 by Ibreve.ss09;
+sub Icaron.ss05 by Icaron.ss09;
+sub Icircumflex.ss05 by Icircumflex.ss09;
+sub Idblgrave.ss05 by Idblgrave.ss09;
+sub Idieresis.ss05 by Idieresis.ss09;
+sub Idieresisacute.ss05 by Idieresisacute.ss09;
+sub Idotaccent.ss05 by Idotaccent.ss09;
+sub Idotbelow.ss05 by Idotbelow.ss09;
+sub Igrave.ss05 by Igrave.ss09;
+sub Ihookabove.ss05 by Ihookabove.ss09;
+sub Iinvertedbreve.ss05 by Iinvertedbreve.ss09;
+sub Imacron.ss05 by Imacron.ss09;
+sub Iogonek.ss05 by Iogonek.ss09;
+sub Itilde.ss05 by Itilde.ss09;
+sub Itildebelow.ss05 by Itildebelow.ss09;
 sub l.ss05 by l.ss09;
 sub lacute.ss05 by lacute.ss09;
 sub lbar.ss05 by lbar.ss09;
@@ -1402,25 +1438,7 @@ sub ldoublebar.ss05 by ldoublebar.ss09;
 sub lj.ss05 by lj.ss09;
 sub llinebelow.ss05 by llinebelow.ss09;
 sub lmiddletilde.ss05 by lmiddletilde.ss09;
-sub lslash.ss05 by lslash.ss09;
-sub I by I.ss05;
-sub IJ by IJ.ss05;
-sub Iacute by Iacute.ss05;
-sub Ibreve by Ibreve.ss05;
-sub Icaron by Icaron.ss05;
-sub Icircumflex by Icircumflex.ss05;
-sub Idblgrave by Idblgrave.ss05;
-sub Idieresis by Idieresis.ss05;
-sub Idieresisacute by Idieresisacute.ss05;
-sub Idotaccent by Idotaccent.ss05;
-sub Idotbelow by Idotbelow.ss05;
-sub Igrave by Igrave.ss05;
-sub Ihookabove by Ihookabove.ss05;
-sub Iinvertedbreve by Iinvertedbreve.ss05;
-sub Imacron by Imacron.ss05;
-sub Iogonek by Iogonek.ss05;
-sub Itilde by Itilde.ss05;
-sub Itildebelow by Itildebelow.ss05;";
+sub lslash.ss05 by lslash.ss09;";
 tag = ss09;
 },
 {
@@ -547546,6 +547564,2616 @@ width = 1080;
 }
 );
 note = "schwacyr+_retroflex@straight=schwaretroflexhook";
+},
+{
+glyphname = I.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+closed = 1;
+nodes = (
+(285,1400,l),
+(285,0,l),
+(309,0,l),
+(309,1400,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(511,1380,l),
+(511,1400,l),
+(83,1400,l),
+(83,1380,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(511,-1,l),
+(511,19,l),
+(83,19,l),
+(83,-1,l)
+);
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+closed = 1;
+nodes = (
+(246.58,1410.8,l),
+(246.58,16.2,l),
+(441.22,16.2,l),
+(441.22,1410.8,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(630.08,1299,l),
+(630.08,1432.4,l),
+(57.08,1432.4,l),
+(57.08,1299,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(630.08,-0.46,l),
+(630.08,132.94,l),
+(57.08,132.94,l),
+(57.08,-0.46,l)
+);
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+closed = 1;
+nodes = (
+(221.06,1415.6,l),
+(221.06,23.4,l),
+(491.54,23.4,l),
+(491.54,1415.6,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(666.56,1263,l),
+(666.56,1446.8,l),
+(45.56,1446.8,l),
+(45.56,1263,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(666.56,-0.22,l),
+(666.56,183.58,l),
+(45.56,183.58,l),
+(45.56,-0.22,l)
+);
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+closed = 1;
+nodes = (
+(203,1420,l),
+(203,30,l),
+(543,30,l),
+(543,1420,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(711,1230,l),
+(711,1460,l),
+(35,1460,l),
+(35,1230,l)
+);
+},
+{
+closed = 1;
+nodes = (
+(711,0,l),
+(711,230,l),
+(35,230,l),
+(35,0,l)
+);
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = IJ.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_J_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (1180,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (1180,1496);
+},
+{
+name = bottom;
+pos = (862,-70);
+},
+{
+name = Bar;
+pos = (1146,700);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (594,0);
+ref = J;
+}
+);
+width = 1409;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (1266.68,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (1266.68,1511.66);
+},
+{
+name = bottom;
+pos = (985.4,-70);
+},
+{
+name = Bar;
+pos = (1251.58,715.12);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (687.16,0);
+ref = J;
+}
+);
+width = 1532.4;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (1288.76,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (1288.76,1518.62);
+},
+{
+name = bottom;
+pos = (1023.8,-70);
+},
+{
+name = Bar;
+pos = (1282.06,721.84);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (712.12,0);
+ref = J;
+}
+);
+width = 1570.8;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (1320,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (1320,1525);
+},
+{
+name = bottom;
+pos = (1070,-70);
+},
+{
+name = Bar;
+pos = (1321,728);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (746,0);
+ref = J;
+}
+);
+width = 1617;
+}
+);
+},
+{
+glyphname = Iacute.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = acute.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-66.9,0);
+ref = acute.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-59.3,0);
+ref = acute.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-47,0);
+ref = acute.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Ibreve.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = breve.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = breve.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = breve.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = breve.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Icaron.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = caron.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = caron.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = caron.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = caron.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Icircumflex.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = circumflex.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = circumflex.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = circumflex.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = circumflex.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Idblgrave.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = _doublegrave.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = _doublegrave.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = _doublegrave.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = _doublegrave.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Idieresis.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = dieresis.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = dieresis.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = dieresis.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = dieresis.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Idieresisacute.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = dieresis.case;
+},
+{
+alignment = -1;
+pos = (-103,182);
+ref = acute.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = dieresis.case;
+},
+{
+alignment = -1;
+pos = (-56.1,231.68);
+ref = acute.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = dieresis.case;
+},
+{
+alignment = -1;
+pos = (-43.7,253.76);
+ref = acute.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = dieresis.case;
+},
+{
+alignment = -1;
+pos = (-27,274);
+ref = acute.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Idotaccent.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-105,0);
+ref = dotaccent.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-57.02,-1.08);
+ref = dotaccent.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-44.14,-1.56);
+ref = dotaccent.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,-2);
+ref = dotaccent.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Idotbelow.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = _dotbelow;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = _dotbelow;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = _dotbelow;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = _dotbelow;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Igrave.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = grave.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-66.9,0);
+ref = grave.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-59.3,0);
+ref = grave.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-47,0);
+ref = grave.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Ihookabove.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = _hook.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-55.02,0);
+ref = _hook.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-42.14,0);
+ref = _hook.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-25,0);
+ref = _hook.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Iinvertedbreve.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = _invertedbreve.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = _invertedbreve.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = _invertedbreve.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = _invertedbreve.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Imacron.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = macron.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = macron.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = macron.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = macron.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Iogonek.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-23,0);
+ref = ogonek;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (45.5,0);
+ref = ogonek;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (67.5,0);
+ref = ogonek;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (93,0);
+ref = ogonek;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Itilde.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-103,0);
+ref = tilde.case;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-56.1,0);
+ref = tilde.case;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-43.7,0);
+ref = tilde.case;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-27,0);
+ref = tilde.case;
+}
+);
+width = 746;
+}
+);
+},
+{
+glyphname = Itildebelow.ss09;
+kernLeft = _KERN_Z_2ND;
+kernRight = _KERN_Z_1ST;
+layers = (
+{
+anchors = (
+{
+name = Top;
+pos = (297,1496);
+},
+{
+name = onRight;
+pos = (29,1120);
+},
+{
+name = top;
+pos = (297,1496);
+},
+{
+name = bottom;
+pos = (297,-70);
+}
+);
+layerId = "19AA5A16-AB7E-58F6-8ECF-B56DDAA4B844";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-108,-1464);
+ref = tilde;
+}
+);
+width = 594;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (343.9,1511.66);
+},
+{
+name = onRight;
+pos = (32.16,1120);
+},
+{
+name = top;
+pos = (343.9,1511.66);
+},
+{
+name = bottom;
+pos = (343.9,-70);
+}
+);
+layerId = "7E34DB9F-A80D-501A-A57E-0A6D858088AF";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-58.94,-1496.4);
+ref = tilde;
+}
+);
+width = 687.16;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (356.3,1518.62);
+},
+{
+name = onRight;
+pos = (25.12,1120);
+},
+{
+name = top;
+pos = (356.3,1518.62);
+},
+{
+name = bottom;
+pos = (356.3,-70);
+}
+);
+layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-45.58,-1510.8);
+ref = tilde;
+}
+);
+width = 712.12;
+},
+{
+anchors = (
+{
+name = Top;
+pos = (373,1525);
+},
+{
+name = onRight;
+pos = (24,1120);
+},
+{
+name = top;
+pos = (373,1525);
+},
+{
+name = bottom;
+pos = (373,-70);
+}
+);
+layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
+shapes = (
+{
+alignment = -1;
+ref = I.ss09;
+},
+{
+alignment = -1;
+pos = (-28,-1524);
+ref = tilde;
+}
+);
+width = 746;
+}
+);
 }
 );
 instances = (
@@ -547950,23 +550578,41 @@ idotless = -13;
 "@MMK_R__KERN_z_2ND" = -25;
 Ezhcaron = -44;
 I.ss05 = -39;
+I.ss09 = -39;
 IJ.ss05 = -39;
+IJ.ss09 = -39;
 Iacute.ss05 = -39;
+Iacute.ss09 = -39;
 Ibreve.ss05 = -39;
+Ibreve.ss09 = -39;
 Icaron.ss05 = -39;
+Icaron.ss09 = -39;
 Icircumflex.ss05 = -39;
+Icircumflex.ss09 = -39;
 Idblgrave.ss05 = -39;
+Idblgrave.ss09 = -39;
 Idieresis.ss05 = -39;
+Idieresis.ss09 = -39;
 Idieresisacute.ss05 = -39;
+Idieresisacute.ss09 = -39;
 Idotaccent.ss05 = -39;
+Idotaccent.ss09 = -39;
 Idotbelow.ss05 = -39;
+Idotbelow.ss09 = -39;
 Igrave.ss05 = -39;
+Igrave.ss09 = -39;
 Ihookabove.ss05 = -39;
+Ihookabove.ss09 = -39;
 Iinvertedbreve.ss05 = -39;
+Iinvertedbreve.ss09 = -39;
 Imacron.ss05 = -39;
+Imacron.ss09 = -39;
 Iogonek.ss05 = -39;
+Iogonek.ss09 = -39;
 Itilde.ss05 = -39;
+Itilde.ss09 = -39;
 Itildebelow.ss05 = -39;
+Itildebelow.ss09 = -39;
 Lslash = -16;
 Tbar = -52;
 Yogh = -44;
@@ -548544,23 +551190,41 @@ yogh = -261;
 "@MMK_R__KERN_z_2ND" = -25;
 Ezhcaron = -42;
 I.ss05 = -37;
+I.ss09 = -37;
 IJ.ss05 = -37;
+IJ.ss09 = -37;
 Iacute.ss05 = -37;
+Iacute.ss09 = -37;
 Ibreve.ss05 = -37;
+Ibreve.ss09 = -37;
 Icaron.ss05 = -37;
+Icaron.ss09 = -37;
 Icircumflex.ss05 = -37;
+Icircumflex.ss09 = -37;
 Idblgrave.ss05 = -37;
+Idblgrave.ss09 = -37;
 Idieresis.ss05 = -37;
+Idieresis.ss09 = -37;
 Idieresisacute.ss05 = -37;
+Idieresisacute.ss09 = -37;
 Idotaccent.ss05 = -37;
+Idotaccent.ss09 = -37;
 Idotbelow.ss05 = -37;
+Idotbelow.ss09 = -37;
 Igrave.ss05 = -37;
+Igrave.ss09 = -37;
 Ihookabove.ss05 = -37;
+Ihookabove.ss09 = -37;
 Iinvertedbreve.ss05 = -37;
+Iinvertedbreve.ss09 = -37;
 Imacron.ss05 = -37;
+Imacron.ss09 = -37;
 Iogonek.ss05 = -37;
+Iogonek.ss09 = -37;
 Itilde.ss05 = -37;
+Itilde.ss09 = -37;
 Itildebelow.ss05 = -37;
+Itildebelow.ss09 = -37;
 Lslash = -16;
 Tbar = -51;
 Yogh = -42;
@@ -549876,23 +552540,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -22;
 I.ss05 = -29;
+I.ss09 = -29;
 IJ.ss05 = -29;
+IJ.ss09 = -29;
 Iacute.ss05 = -29;
+Iacute.ss09 = -29;
 Ibreve.ss05 = -29;
+Ibreve.ss09 = -29;
 Icaron.ss05 = -29;
+Icaron.ss09 = -29;
 Icircumflex.ss05 = -29;
+Icircumflex.ss09 = -29;
 Idblgrave.ss05 = -29;
+Idblgrave.ss09 = -29;
 Idieresis.ss05 = -29;
+Idieresis.ss09 = -29;
 Idieresisacute.ss05 = -29;
+Idieresisacute.ss09 = -29;
 Idotaccent.ss05 = -29;
+Idotaccent.ss09 = -29;
 Idotbelow.ss05 = -29;
+Idotbelow.ss09 = -29;
 Igrave.ss05 = -29;
+Igrave.ss09 = -29;
 Ihookabove.ss05 = -29;
+Ihookabove.ss09 = -29;
 Iinvertedbreve.ss05 = -29;
+Iinvertedbreve.ss09 = -29;
 Imacron.ss05 = -29;
+Imacron.ss09 = -29;
 Iogonek.ss05 = -29;
+Iogonek.ss09 = -29;
 Itilde.ss05 = -29;
+Itilde.ss09 = -29;
 Itildebelow.ss05 = -29;
+Itildebelow.ss09 = -29;
 Z = -29;
 Zacute = -29;
 Zcaron = -29;
@@ -549956,23 +552638,41 @@ Eng.small.ss01 = -29;
 Eng.small.ss02 = -29;
 Eng.small.ss03 = -20;
 I.ss05 = -64;
+I.ss09 = -64;
 IJ.ss05 = -64;
+IJ.ss09 = -64;
 Iacute.ss05 = -64;
+Iacute.ss09 = -64;
 Ibreve.ss05 = -64;
+Ibreve.ss09 = -64;
 Icaron.ss05 = -64;
+Icaron.ss09 = -64;
 Icircumflex.ss05 = -64;
+Icircumflex.ss09 = -64;
 Idblgrave.ss05 = -64;
+Idblgrave.ss09 = -64;
 Idieresis.ss05 = -64;
+Idieresis.ss09 = -64;
 Idieresisacute.ss05 = -64;
+Idieresisacute.ss09 = -64;
 Idotaccent.ss05 = -64;
+Idotaccent.ss09 = -64;
 Idotbelow.ss05 = -64;
+Idotbelow.ss09 = -64;
 Igrave.ss05 = -64;
+Igrave.ss09 = -64;
 Ihookabove.ss05 = -64;
+Ihookabove.ss09 = -64;
 Iinvertedbreve.ss05 = -64;
+Iinvertedbreve.ss09 = -64;
 Imacron.ss05 = -64;
+Imacron.ss09 = -64;
 Iogonek.ss05 = -64;
+Iogonek.ss09 = -64;
 Itilde.ss05 = -64;
+Itilde.ss09 = -64;
 Itildebelow.ss05 = -64;
+Itildebelow.ss09 = -64;
 Z = -64;
 Zacute = -64;
 Zcaron = -64;
@@ -551390,23 +554090,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -23;
 I.ss05 = -19;
+I.ss09 = -19;
 IJ.ss05 = -19;
+IJ.ss09 = -19;
 Iacute.ss05 = -19;
+Iacute.ss09 = -19;
 Ibreve.ss05 = -19;
+Ibreve.ss09 = -19;
 Icaron.ss05 = -19;
+Icaron.ss09 = -19;
 Icircumflex.ss05 = -19;
+Icircumflex.ss09 = -19;
 Idblgrave.ss05 = -19;
+Idblgrave.ss09 = -19;
 Idieresis.ss05 = -19;
+Idieresis.ss09 = -19;
 Idieresisacute.ss05 = -19;
+Idieresisacute.ss09 = -19;
 Idotaccent.ss05 = -19;
+Idotaccent.ss09 = -19;
 Idotbelow.ss05 = -19;
+Idotbelow.ss09 = -19;
 Igrave.ss05 = -19;
+Igrave.ss09 = -19;
 Ihookabove.ss05 = -19;
+Ihookabove.ss09 = -19;
 Iinvertedbreve.ss05 = -19;
+Iinvertedbreve.ss09 = -19;
 Imacron.ss05 = -19;
+Imacron.ss09 = -19;
 Iogonek.ss05 = -19;
+Iogonek.ss09 = -19;
 Itilde.ss05 = -19;
+Itilde.ss09 = -19;
 Itildebelow.ss05 = -19;
+Itildebelow.ss09 = -19;
 Z = -19;
 Zacute = -19;
 Zcaron = -19;
@@ -551440,23 +554158,41 @@ Eng.small.ss01 = -31;
 Eng.small.ss02 = -31;
 Eng.small.ss03 = -18;
 I.ss05 = -32;
+I.ss09 = -32;
 IJ.ss05 = -32;
+IJ.ss09 = -32;
 Iacute.ss05 = -32;
+Iacute.ss09 = -32;
 Ibreve.ss05 = -32;
+Ibreve.ss09 = -32;
 Icaron.ss05 = -32;
+Icaron.ss09 = -32;
 Icircumflex.ss05 = -32;
+Icircumflex.ss09 = -32;
 Idblgrave.ss05 = -32;
+Idblgrave.ss09 = -32;
 Idieresis.ss05 = -32;
+Idieresis.ss09 = -32;
 Idieresisacute.ss05 = -32;
+Idieresisacute.ss09 = -32;
 Idotaccent.ss05 = -32;
+Idotaccent.ss09 = -32;
 Idotbelow.ss05 = -32;
+Idotbelow.ss09 = -32;
 Igrave.ss05 = -32;
+Igrave.ss09 = -32;
 Ihookabove.ss05 = -32;
+Ihookabove.ss09 = -32;
 Iinvertedbreve.ss05 = -32;
+Iinvertedbreve.ss09 = -32;
 Imacron.ss05 = -32;
+Imacron.ss09 = -32;
 Iogonek.ss05 = -32;
+Iogonek.ss09 = -32;
 Itilde.ss05 = -32;
+Itilde.ss09 = -32;
 Itildebelow.ss05 = -32;
+Itildebelow.ss09 = -32;
 Z = -32;
 Zacute = -32;
 Zcaron = -32;
@@ -551579,23 +554315,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -23;
 I.ss05 = -31;
+I.ss09 = -31;
 IJ.ss05 = -31;
+IJ.ss09 = -31;
 Iacute.ss05 = -31;
+Iacute.ss09 = -31;
 Ibreve.ss05 = -31;
+Ibreve.ss09 = -31;
 Icaron.ss05 = -31;
+Icaron.ss09 = -31;
 Icircumflex.ss05 = -31;
+Icircumflex.ss09 = -31;
 Idblgrave.ss05 = -31;
+Idblgrave.ss09 = -31;
 Idieresis.ss05 = -31;
+Idieresis.ss09 = -31;
 Idieresisacute.ss05 = -31;
+Idieresisacute.ss09 = -31;
 Idotaccent.ss05 = -31;
+Idotaccent.ss09 = -31;
 Idotbelow.ss05 = -31;
+Idotbelow.ss09 = -31;
 Igrave.ss05 = -31;
+Igrave.ss09 = -31;
 Ihookabove.ss05 = -31;
+Ihookabove.ss09 = -31;
 Iinvertedbreve.ss05 = -31;
+Iinvertedbreve.ss09 = -31;
 Imacron.ss05 = -31;
+Imacron.ss09 = -31;
 Iogonek.ss05 = -31;
+Iogonek.ss09 = -31;
 Itilde.ss05 = -31;
+Itilde.ss09 = -31;
 Itildebelow.ss05 = -31;
+Itildebelow.ss09 = -31;
 Z = -31;
 Zacute = -31;
 Zcaron = -31;
@@ -551915,23 +554669,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -23;
 I.ss05 = -16;
+I.ss09 = -16;
 IJ.ss05 = -16;
+IJ.ss09 = -16;
 Iacute.ss05 = -16;
+Iacute.ss09 = -16;
 Ibreve.ss05 = -16;
+Ibreve.ss09 = -16;
 Icaron.ss05 = -16;
+Icaron.ss09 = -16;
 Icircumflex.ss05 = -16;
+Icircumflex.ss09 = -16;
 Idblgrave.ss05 = -16;
+Idblgrave.ss09 = -16;
 Idieresis.ss05 = -16;
+Idieresis.ss09 = -16;
 Idieresisacute.ss05 = -16;
+Idieresisacute.ss09 = -16;
 Idotaccent.ss05 = -16;
+Idotaccent.ss09 = -16;
 Idotbelow.ss05 = -16;
+Idotbelow.ss09 = -16;
 Igrave.ss05 = -16;
+Igrave.ss09 = -16;
 Ihookabove.ss05 = -16;
+Ihookabove.ss09 = -16;
 Iinvertedbreve.ss05 = -16;
+Iinvertedbreve.ss09 = -16;
 Imacron.ss05 = -16;
+Imacron.ss09 = -16;
 Iogonek.ss05 = -16;
+Iogonek.ss09 = -16;
 Itilde.ss05 = -16;
+Itilde.ss09 = -16;
 Itildebelow.ss05 = -16;
+Itildebelow.ss09 = -16;
 Z = -16;
 Zacute = -16;
 Zcaron = -16;
@@ -552009,23 +554781,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -23;
 I.ss05 = -19;
+I.ss09 = -19;
 IJ.ss05 = -19;
+IJ.ss09 = -19;
 Iacute.ss05 = -19;
+Iacute.ss09 = -19;
 Ibreve.ss05 = -19;
+Ibreve.ss09 = -19;
 Icaron.ss05 = -19;
+Icaron.ss09 = -19;
 Icircumflex.ss05 = -19;
+Icircumflex.ss09 = -19;
 Idblgrave.ss05 = -19;
+Idblgrave.ss09 = -19;
 Idieresis.ss05 = -19;
+Idieresis.ss09 = -19;
 Idieresisacute.ss05 = -19;
+Idieresisacute.ss09 = -19;
 Idotaccent.ss05 = -19;
+Idotaccent.ss09 = -19;
 Idotbelow.ss05 = -19;
+Idotbelow.ss09 = -19;
 Igrave.ss05 = -19;
+Igrave.ss09 = -19;
 Ihookabove.ss05 = -19;
+Ihookabove.ss09 = -19;
 Iinvertedbreve.ss05 = -19;
+Iinvertedbreve.ss09 = -19;
 Imacron.ss05 = -19;
+Imacron.ss09 = -19;
 Iogonek.ss05 = -19;
+Iogonek.ss09 = -19;
 Itilde.ss05 = -19;
+Itilde.ss09 = -19;
 Itildebelow.ss05 = -19;
+Itildebelow.ss09 = -19;
 Z = -19;
 Zacute = -19;
 Zcaron = -19;
@@ -552058,23 +554848,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -24;
 I.ss05 = -28;
+I.ss09 = -28;
 IJ.ss05 = -28;
+IJ.ss09 = -28;
 Iacute.ss05 = -28;
+Iacute.ss09 = -28;
 Ibreve.ss05 = -28;
+Ibreve.ss09 = -28;
 Icaron.ss05 = -28;
+Icaron.ss09 = -28;
 Icircumflex.ss05 = -28;
+Icircumflex.ss09 = -28;
 Idblgrave.ss05 = -28;
+Idblgrave.ss09 = -28;
 Idieresis.ss05 = -28;
+Idieresis.ss09 = -28;
 Idieresisacute.ss05 = -28;
+Idieresisacute.ss09 = -28;
 Idotaccent.ss05 = -28;
+Idotaccent.ss09 = -28;
 Idotbelow.ss05 = -28;
+Idotbelow.ss09 = -28;
 Igrave.ss05 = -28;
+Igrave.ss09 = -28;
 Ihookabove.ss05 = -28;
+Ihookabove.ss09 = -28;
 Iinvertedbreve.ss05 = -28;
+Iinvertedbreve.ss09 = -28;
 Imacron.ss05 = -28;
+Imacron.ss09 = -28;
 Iogonek.ss05 = -28;
+Iogonek.ss09 = -28;
 Itilde.ss05 = -28;
+Itilde.ss09 = -28;
 Itildebelow.ss05 = -28;
+Itildebelow.ss09 = -28;
 Z = -28;
 Zacute = -28;
 Zcaron = -28;
@@ -552126,23 +554934,41 @@ Eng.small.ss01 = -31;
 Eng.small.ss02 = -31;
 Eng.small.ss03 = -21;
 I.ss05 = -60;
+I.ss09 = -60;
 IJ.ss05 = -60;
+IJ.ss09 = -60;
 Iacute.ss05 = -60;
+Iacute.ss09 = -60;
 Ibreve.ss05 = -60;
+Ibreve.ss09 = -60;
 Icaron.ss05 = -60;
+Icaron.ss09 = -60;
 Icircumflex.ss05 = -60;
+Icircumflex.ss09 = -60;
 Idblgrave.ss05 = -60;
+Idblgrave.ss09 = -60;
 Idieresis.ss05 = -60;
+Idieresis.ss09 = -60;
 Idieresisacute.ss05 = -60;
+Idieresisacute.ss09 = -60;
 Idotaccent.ss05 = -60;
+Idotaccent.ss09 = -60;
 Idotbelow.ss05 = -60;
+Idotbelow.ss09 = -60;
 Igrave.ss05 = -60;
+Igrave.ss09 = -60;
 Ihookabove.ss05 = -60;
+Ihookabove.ss09 = -60;
 Iinvertedbreve.ss05 = -60;
+Iinvertedbreve.ss09 = -60;
 Imacron.ss05 = -60;
+Imacron.ss09 = -60;
 Iogonek.ss05 = -60;
+Iogonek.ss09 = -60;
 Itilde.ss05 = -60;
+Itilde.ss09 = -60;
 Itildebelow.ss05 = -60;
+Itildebelow.ss09 = -60;
 Z = -60;
 Zacute = -60;
 Zcaron = -60;
@@ -552475,23 +555301,41 @@ Eng.small.ss01 = -40;
 Eng.small.ss02 = -40;
 Eng.small.ss03 = -14;
 I.ss05 = -69;
+I.ss09 = -69;
 IJ.ss05 = -69;
+IJ.ss09 = -69;
 Iacute.ss05 = -69;
+Iacute.ss09 = -69;
 Ibreve.ss05 = -69;
+Ibreve.ss09 = -69;
 Icaron.ss05 = -69;
+Icaron.ss09 = -69;
 Icircumflex.ss05 = -69;
+Icircumflex.ss09 = -69;
 Idblgrave.ss05 = -69;
+Idblgrave.ss09 = -69;
 Idieresis.ss05 = -69;
+Idieresis.ss09 = -69;
 Idieresisacute.ss05 = -69;
+Idieresisacute.ss09 = -69;
 Idotaccent.ss05 = -69;
+Idotaccent.ss09 = -69;
 Idotbelow.ss05 = -69;
+Idotbelow.ss09 = -69;
 Igrave.ss05 = -69;
+Igrave.ss09 = -69;
 Ihookabove.ss05 = -69;
+Ihookabove.ss09 = -69;
 Iinvertedbreve.ss05 = -69;
+Iinvertedbreve.ss09 = -69;
 Imacron.ss05 = -69;
+Imacron.ss09 = -69;
 Iogonek.ss05 = -69;
+Iogonek.ss09 = -69;
 Itilde.ss05 = -69;
+Itilde.ss09 = -69;
 Itildebelow.ss05 = -69;
+Itildebelow.ss09 = -69;
 Z = -69;
 Zacute = -69;
 Zcaron = -69;
@@ -552532,23 +555376,41 @@ Eng.small.ss01 = -33;
 Eng.small.ss02 = -33;
 Eng.small.ss03 = -17;
 I.ss05 = -23;
+I.ss09 = -23;
 IJ.ss05 = -23;
+IJ.ss09 = -23;
 Iacute.ss05 = -23;
+Iacute.ss09 = -23;
 Ibreve.ss05 = -23;
+Ibreve.ss09 = -23;
 Icaron.ss05 = -23;
+Icaron.ss09 = -23;
 Icircumflex.ss05 = -23;
+Icircumflex.ss09 = -23;
 Idblgrave.ss05 = -23;
+Idblgrave.ss09 = -23;
 Idieresis.ss05 = -23;
+Idieresis.ss09 = -23;
 Idieresisacute.ss05 = -23;
+Idieresisacute.ss09 = -23;
 Idotaccent.ss05 = -23;
+Idotaccent.ss09 = -23;
 Idotbelow.ss05 = -23;
+Idotbelow.ss09 = -23;
 Igrave.ss05 = -23;
+Igrave.ss09 = -23;
 Ihookabove.ss05 = -23;
+Ihookabove.ss09 = -23;
 Iinvertedbreve.ss05 = -23;
+Iinvertedbreve.ss09 = -23;
 Imacron.ss05 = -23;
+Imacron.ss09 = -23;
 Iogonek.ss05 = -23;
+Iogonek.ss09 = -23;
 Itilde.ss05 = -23;
+Itilde.ss09 = -23;
 Itildebelow.ss05 = -23;
+Itildebelow.ss09 = -23;
 Z = -23;
 Zacute = -23;
 Zcaron = -23;
@@ -552600,23 +555462,41 @@ Eng.small.ss01 = -14;
 Eng.small.ss02 = -14;
 Eng.small.ss03 = -21;
 I.ss05 = -29;
+I.ss09 = -29;
 IJ.ss05 = -29;
+IJ.ss09 = -29;
 Iacute.ss05 = -29;
+Iacute.ss09 = -29;
 Ibreve.ss05 = -29;
+Ibreve.ss09 = -29;
 Icaron.ss05 = -29;
+Icaron.ss09 = -29;
 Icircumflex.ss05 = -29;
+Icircumflex.ss09 = -29;
 Idblgrave.ss05 = -29;
+Idblgrave.ss09 = -29;
 Idieresis.ss05 = -29;
+Idieresis.ss09 = -29;
 Idieresisacute.ss05 = -29;
+Idieresisacute.ss09 = -29;
 Idotaccent.ss05 = -29;
+Idotaccent.ss09 = -29;
 Idotbelow.ss05 = -29;
+Idotbelow.ss09 = -29;
 Igrave.ss05 = -29;
+Igrave.ss09 = -29;
 Ihookabove.ss05 = -29;
+Ihookabove.ss09 = -29;
 Iinvertedbreve.ss05 = -29;
+Iinvertedbreve.ss09 = -29;
 Imacron.ss05 = -29;
+Imacron.ss09 = -29;
 Iogonek.ss05 = -29;
+Iogonek.ss09 = -29;
 Itilde.ss05 = -29;
+Itilde.ss09 = -29;
 Itildebelow.ss05 = -29;
+Itildebelow.ss09 = -29;
 Z = -29;
 Zacute = -29;
 Zcaron = -29;
@@ -552685,23 +555565,41 @@ Eng.small.ss01 = -38;
 Eng.small.ss02 = -38;
 Eng.small.ss03 = -15;
 I.ss05 = -75;
+I.ss09 = -75;
 IJ.ss05 = -75;
+IJ.ss09 = -75;
 Iacute.ss05 = -75;
+Iacute.ss09 = -75;
 Ibreve.ss05 = -75;
+Ibreve.ss09 = -75;
 Icaron.ss05 = -75;
+Icaron.ss09 = -75;
 Icircumflex.ss05 = -75;
+Icircumflex.ss09 = -75;
 Idblgrave.ss05 = -75;
+Idblgrave.ss09 = -75;
 Idieresis.ss05 = -75;
+Idieresis.ss09 = -75;
 Idieresisacute.ss05 = -75;
+Idieresisacute.ss09 = -75;
 Idotaccent.ss05 = -75;
+Idotaccent.ss09 = -75;
 Idotbelow.ss05 = -75;
+Idotbelow.ss09 = -75;
 Igrave.ss05 = -75;
+Igrave.ss09 = -75;
 Ihookabove.ss05 = -75;
+Ihookabove.ss09 = -75;
 Iinvertedbreve.ss05 = -75;
+Iinvertedbreve.ss09 = -75;
 Imacron.ss05 = -75;
+Imacron.ss09 = -75;
 Iogonek.ss05 = -75;
+Iogonek.ss09 = -75;
 Itilde.ss05 = -75;
+Itilde.ss09 = -75;
 Itildebelow.ss05 = -75;
+Itildebelow.ss09 = -75;
 Z = -75;
 Zacute = -75;
 Zcaron = -75;
@@ -552744,23 +555642,41 @@ Eng.small.ss01 = -32;
 Eng.small.ss02 = -32;
 Eng.small.ss03 = -9;
 I.ss05 = -62;
+I.ss09 = -62;
 IJ.ss05 = -62;
+IJ.ss09 = -62;
 Iacute.ss05 = -62;
+Iacute.ss09 = -62;
 Ibreve.ss05 = -62;
+Ibreve.ss09 = -62;
 Icaron.ss05 = -62;
+Icaron.ss09 = -62;
 Icircumflex.ss05 = -62;
+Icircumflex.ss09 = -62;
 Idblgrave.ss05 = -62;
+Idblgrave.ss09 = -62;
 Idieresis.ss05 = -62;
+Idieresis.ss09 = -62;
 Idieresisacute.ss05 = -62;
+Idieresisacute.ss09 = -62;
 Idotaccent.ss05 = -62;
+Idotaccent.ss09 = -62;
 Idotbelow.ss05 = -62;
+Idotbelow.ss09 = -62;
 Igrave.ss05 = -62;
+Igrave.ss09 = -62;
 Ihookabove.ss05 = -62;
+Ihookabove.ss09 = -62;
 Iinvertedbreve.ss05 = -62;
+Iinvertedbreve.ss09 = -62;
 Imacron.ss05 = -62;
+Imacron.ss09 = -62;
 Iogonek.ss05 = -62;
+Iogonek.ss09 = -62;
 Itilde.ss05 = -62;
+Itilde.ss09 = -62;
 Itildebelow.ss05 = -62;
+Itildebelow.ss09 = -62;
 Z = -62;
 Zacute = -62;
 Zcaron = -62;
@@ -552828,23 +555744,41 @@ Eng.small.ss01 = -37;
 Eng.small.ss02 = -37;
 Eng.small.ss03 = -15;
 I.ss05 = -74;
+I.ss09 = -74;
 IJ.ss05 = -74;
+IJ.ss09 = -74;
 Iacute.ss05 = -74;
+Iacute.ss09 = -74;
 Ibreve.ss05 = -74;
+Ibreve.ss09 = -74;
 Icaron.ss05 = -74;
+Icaron.ss09 = -74;
 Icircumflex.ss05 = -74;
+Icircumflex.ss09 = -74;
 Idblgrave.ss05 = -74;
+Idblgrave.ss09 = -74;
 Idieresis.ss05 = -74;
+Idieresis.ss09 = -74;
 Idieresisacute.ss05 = -74;
+Idieresisacute.ss09 = -74;
 Idotaccent.ss05 = -74;
+Idotaccent.ss09 = -74;
 Idotbelow.ss05 = -74;
+Idotbelow.ss09 = -74;
 Igrave.ss05 = -74;
+Igrave.ss09 = -74;
 Ihookabove.ss05 = -74;
+Ihookabove.ss09 = -74;
 Iinvertedbreve.ss05 = -74;
+Iinvertedbreve.ss09 = -74;
 Imacron.ss05 = -74;
+Imacron.ss09 = -74;
 Iogonek.ss05 = -74;
+Iogonek.ss09 = -74;
 Itilde.ss05 = -74;
+Itilde.ss09 = -74;
 Itildebelow.ss05 = -74;
+Itildebelow.ss09 = -74;
 Z = -74;
 Zacute = -74;
 Zcaron = -74;
@@ -556097,6 +559031,41 @@ jcircumflex = -9;
 ocircumflexgrave = -60;
 yogh = -67;
 };
+I.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+acircumflexgrave = -16;
+ecircumflexgrave = -60;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+hbar = -16;
+iacute = -9;
+ibreve = -9;
+icaron = -9;
+icircumflex = -9;
+idieresis = -9;
+idotless = -34;
+igrave = -9;
+imacron = -9;
+itilde = -9;
+jcircumflex = -9;
+ocircumflexgrave = -60;
+yogh = -67;
+};
 IJ = {
 l.ss09 = -20;
 lacute.ss09 = -20;
@@ -556113,6 +559082,48 @@ llinebelow.ss09 = -20;
 lslash.ss09 = -20;
 };
 IJ.ss05 = {
+"@MMK_R__KERN_A" = -14;
+"@MMK_R__KERN_AE_2ND" = -28;
+"@MMK_R__KERN_J_2ND" = -47;
+"@MMK_R__KERN_a_2ND" = -48;
+"@MMK_R__KERN_d_2ND" = -43;
+"@MMK_R__KERN_f_2ND" = -22;
+"@MMK_R__KERN_g" = -43;
+"@MMK_R__KERN_g.alt" = -39;
+"@MMK_R__KERN_h_2ND" = -20;
+"@MMK_R__KERN_i_2ND" = -20;
+"@MMK_R__KERN_n_2ND" = -18;
+"@MMK_R__KERN_o_2ND" = -43;
+"@MMK_R__KERN_s_2ND" = -51;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -24;
+"@MMK_R__KERN_u_2ND" = -27;
+"@MMK_R__KERN_v" = -19;
+"@MMK_R__KERN_x" = -27;
+"@MMK_R__KERN_y" = -19;
+"@MMK_R__KERN_z_2ND" = -36;
+eopen = -44;
+eth = -46;
+ezhcaron = -11;
+ij.ss06 = -28;
+l = -20;
+l.ss05 = -20;
+lacute = -20;
+lbar = -20;
+lcaron = -20;
+lcircumflexbelow = -20;
+lcommaaccent = -20;
+ldot = -20;
+ldotbelow = -20;
+ldotbelowmacron = -20;
+ldoublebar = -20;
+lj = -20;
+llinebelow = -20;
+lslash = -20;
+oopen = -41;
+yogh = -11;
+};
+IJ.ss09 = {
 "@MMK_R__KERN_A" = -14;
 "@MMK_R__KERN_AE_2ND" = -28;
 "@MMK_R__KERN_J_2ND" = -47;
@@ -556191,6 +559202,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Iacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Ibreve = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556207,6 +559240,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Ibreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Ibreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556265,6 +559320,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Icaron.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Icircumflex = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556281,6 +559358,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Icircumflex.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Icircumflex.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556339,6 +559438,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Idblgrave.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Idieresis = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556355,6 +559476,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Idieresis.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Idieresis.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556413,6 +559556,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Idieresisacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Idotaccent = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556429,6 +559594,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Idotaccent.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Idotaccent.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556487,6 +559674,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Idotbelow.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Igrave = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556503,6 +559712,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Igrave.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Igrave.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556561,6 +559792,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Ihookabove.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Iinvertedbreve = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556577,6 +559830,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Iinvertedbreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Iinvertedbreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556664,6 +559939,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Imacron.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Iogonek = {
 j = -16;
 l.ss09 = -16;
@@ -556681,6 +559978,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Iogonek.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Iogonek.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -556787,6 +560106,28 @@ germandbls = -29;
 idotless = -34;
 yogh = -67;
 };
+Itilde.ss09 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
 Itildebelow = {
 l.ss09 = -16;
 lacute.ss09 = -16;
@@ -556803,6 +560144,28 @@ llinebelow.ss09 = -16;
 lslash.ss09 = -16;
 };
 Itildebelow.ss05 = {
+"@MMK_R__KERN_O_2ND" = -38;
+"@MMK_R__KERN_d_2ND" = -52;
+"@MMK_R__KERN_f_2ND" = -46;
+"@MMK_R__KERN_g" = -21;
+"@MMK_R__KERN_g.alt" = -55;
+"@MMK_R__KERN_n_2ND" = -34;
+"@MMK_R__KERN_o_2ND" = -60;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -36;
+"@MMK_R__KERN_t_2ND" = -46;
+"@MMK_R__KERN_u_2ND" = -61;
+"@MMK_R__KERN_v" = -73;
+"@MMK_R__KERN_w" = -64;
+"@MMK_R__KERN_y" = -71;
+eopen = -32;
+eth = -58;
+ezhcaron = -67;
+germandbls = -29;
+idotless = -34;
+yogh = -67;
+};
+Itildebelow.ss09 = {
 "@MMK_R__KERN_O_2ND" = -38;
 "@MMK_R__KERN_d_2ND" = -52;
 "@MMK_R__KERN_f_2ND" = -46;
@@ -560384,23 +563747,41 @@ Thorn = {
 "@MMK_R__KERN_x" = -15;
 "@MMK_R__KERN_z_2ND" = -9;
 I.ss05 = -63;
+I.ss09 = -63;
 IJ.ss05 = -63;
+IJ.ss09 = -63;
 Iacute.ss05 = -63;
+Iacute.ss09 = -63;
 Ibreve.ss05 = -63;
+Ibreve.ss09 = -63;
 Icaron.ss05 = -63;
+Icaron.ss09 = -63;
 Icircumflex.ss05 = -63;
+Icircumflex.ss09 = -63;
 Idblgrave.ss05 = -63;
+Idblgrave.ss09 = -63;
 Idieresis.ss05 = -63;
+Idieresis.ss09 = -63;
 Idieresisacute.ss05 = -63;
+Idieresisacute.ss09 = -63;
 Idotaccent.ss05 = -63;
+Idotaccent.ss09 = -63;
 Idotbelow.ss05 = -63;
+Idotbelow.ss09 = -63;
 Igrave.ss05 = -63;
+Igrave.ss09 = -63;
 Ihookabove.ss05 = -63;
+Ihookabove.ss09 = -63;
 Iinvertedbreve.ss05 = -63;
+Iinvertedbreve.ss09 = -63;
 Imacron.ss05 = -63;
+Imacron.ss09 = -63;
 Iogonek.ss05 = -63;
+Iogonek.ss09 = -63;
 Itilde.ss05 = -63;
+Itilde.ss09 = -63;
 Itildebelow.ss05 = -63;
+Itildebelow.ss09 = -63;
 Z = -63;
 Zacute = -63;
 Zcaron = -63;
@@ -561253,23 +564634,41 @@ Wynn = {
 "@MMK_R__KERN_x" = -18;
 "@MMK_R__KERN_z_2ND" = -13;
 I.ss05 = -42;
+I.ss09 = -42;
 IJ.ss05 = -42;
+IJ.ss09 = -42;
 Iacute.ss05 = -42;
+Iacute.ss09 = -42;
 Ibreve.ss05 = -42;
+Ibreve.ss09 = -42;
 Icaron.ss05 = -42;
+Icaron.ss09 = -42;
 Icircumflex.ss05 = -42;
+Icircumflex.ss09 = -42;
 Idblgrave.ss05 = -42;
+Idblgrave.ss09 = -42;
 Idieresis.ss05 = -42;
+Idieresis.ss09 = -42;
 Idieresisacute.ss05 = -42;
+Idieresisacute.ss09 = -42;
 Idotaccent.ss05 = -42;
+Idotaccent.ss09 = -42;
 Idotbelow.ss05 = -42;
+Idotbelow.ss09 = -42;
 Igrave.ss05 = -42;
+Igrave.ss09 = -42;
 Ihookabove.ss05 = -42;
+Ihookabove.ss09 = -42;
 Iinvertedbreve.ss05 = -42;
+Iinvertedbreve.ss09 = -42;
 Imacron.ss05 = -42;
+Imacron.ss09 = -42;
 Iogonek.ss05 = -42;
+Iogonek.ss09 = -42;
 Itilde.ss05 = -42;
+Itilde.ss09 = -42;
 Itildebelow.ss05 = -42;
+Itildebelow.ss09 = -42;
 Z = -42;
 Zacute = -42;
 Zcaron = -42;
@@ -565613,7 +569012,7 @@ oopen = -16;
 yogh = -33;
 };
 l.ss09 = {
-I.ss05 = 21;
+I.ss09 = 21;
 J = 60;
 a.ss09 = -10;
 aacute.ss09 = -10;
@@ -568045,6 +571444,7 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = -23;
 I.ss05 = -16;
+I.ss09 = -16;
 Z = -16;
 Zacute = -16;
 Zcaron = -16;
@@ -570753,23 +574153,41 @@ idotless = -3;
 "@MMK_R__KERN_z_2ND" = -21;
 Ezhcaron = -28;
 I.ss05 = -32;
+I.ss09 = -32;
 IJ.ss05 = -9;
+IJ.ss09 = -9;
 Iacute.ss05 = -9;
+Iacute.ss09 = -9;
 Ibreve.ss05 = -9;
+Ibreve.ss09 = -9;
 Icaron.ss05 = -9;
+Icaron.ss09 = -9;
 Icircumflex.ss05 = -9;
+Icircumflex.ss09 = -9;
 Idblgrave.ss05 = -9;
+Idblgrave.ss09 = -9;
 Idieresis.ss05 = -9;
+Idieresis.ss09 = -9;
 Idieresisacute.ss05 = -9;
+Idieresisacute.ss09 = -9;
 Idotaccent.ss05 = -9;
+Idotaccent.ss09 = -9;
 Idotbelow.ss05 = -9;
+Idotbelow.ss09 = -9;
 Igrave.ss05 = -9;
+Igrave.ss09 = -9;
 Ihookabove.ss05 = -9;
+Ihookabove.ss09 = -9;
 Iinvertedbreve.ss05 = -9;
+Iinvertedbreve.ss09 = -9;
 Imacron.ss05 = -9;
+Imacron.ss09 = -9;
 Iogonek.ss05 = -9;
+Iogonek.ss09 = -9;
 Itilde.ss05 = -9;
+Itilde.ss09 = -9;
 Itildebelow.ss05 = -9;
+Itildebelow.ss09 = -9;
 Lslash = -18;
 Tbar = -29;
 Yogh = -28;
@@ -571347,23 +574765,41 @@ yogh = -150;
 "@MMK_R__KERN_z_2ND" = -20;
 Ezhcaron = -26;
 I.ss05 = -31;
+I.ss09 = -31;
 IJ.ss05 = -8;
+IJ.ss09 = -8;
 Iacute.ss05 = -8;
+Iacute.ss09 = -8;
 Ibreve.ss05 = -8;
+Ibreve.ss09 = -8;
 Icaron.ss05 = -8;
+Icaron.ss09 = -8;
 Icircumflex.ss05 = -8;
+Icircumflex.ss09 = -8;
 Idblgrave.ss05 = -8;
+Idblgrave.ss09 = -8;
 Idieresis.ss05 = -8;
+Idieresis.ss09 = -8;
 Idieresisacute.ss05 = -8;
+Idieresisacute.ss09 = -8;
 Idotaccent.ss05 = -8;
+Idotaccent.ss09 = -8;
 Idotbelow.ss05 = -8;
+Idotbelow.ss09 = -8;
 Igrave.ss05 = -8;
+Igrave.ss09 = -8;
 Ihookabove.ss05 = -8;
+Ihookabove.ss09 = -8;
 Iinvertedbreve.ss05 = -8;
+Iinvertedbreve.ss09 = -8;
 Imacron.ss05 = -8;
+Imacron.ss09 = -8;
 Iogonek.ss05 = -8;
+Iogonek.ss09 = -8;
 Itilde.ss05 = -8;
+Itilde.ss09 = -8;
 Itildebelow.ss05 = -8;
+Itildebelow.ss09 = -8;
 Lslash = -18;
 Tbar = -28;
 Yogh = -26;
@@ -572679,23 +576115,41 @@ Eng.small.ss01 = -21;
 Eng.small.ss02 = -21;
 Eng.small.ss03 = -17;
 I.ss05 = -17;
+I.ss09 = -17;
 IJ.ss05 = -6;
+IJ.ss09 = -6;
 Iacute.ss05 = -6;
+Iacute.ss09 = -6;
 Ibreve.ss05 = -6;
+Ibreve.ss09 = -6;
 Icaron.ss05 = -6;
+Icaron.ss09 = -6;
 Icircumflex.ss05 = -6;
+Icircumflex.ss09 = -6;
 Idblgrave.ss05 = -6;
+Idblgrave.ss09 = -6;
 Idieresis.ss05 = -6;
+Idieresis.ss09 = -6;
 Idieresisacute.ss05 = -6;
+Idieresisacute.ss09 = -6;
 Idotaccent.ss05 = -6;
+Idotaccent.ss09 = -6;
 Idotbelow.ss05 = -6;
+Idotbelow.ss09 = -6;
 Igrave.ss05 = -6;
+Igrave.ss09 = -6;
 Ihookabove.ss05 = -6;
+Ihookabove.ss09 = -6;
 Iinvertedbreve.ss05 = -6;
+Iinvertedbreve.ss09 = -6;
 Imacron.ss05 = -6;
+Imacron.ss09 = -6;
 Iogonek.ss05 = -6;
+Iogonek.ss09 = -6;
 Itilde.ss05 = -6;
+Itilde.ss09 = -6;
 Itildebelow.ss05 = -6;
+Itildebelow.ss09 = -6;
 Z = -17;
 Zacute = -17;
 Zcaron = -17;
@@ -572759,23 +576213,41 @@ Eng.small.ss01 = -24;
 Eng.small.ss02 = -24;
 Eng.small.ss03 = -17;
 I.ss05 = -44;
+I.ss09 = -44;
 IJ.ss05 = -14;
+IJ.ss09 = -14;
 Iacute.ss05 = -14;
+Iacute.ss09 = -14;
 Ibreve.ss05 = -14;
+Ibreve.ss09 = -14;
 Icaron.ss05 = -14;
+Icaron.ss09 = -14;
 Icircumflex.ss05 = -14;
+Icircumflex.ss09 = -14;
 Idblgrave.ss05 = -14;
+Idblgrave.ss09 = -14;
 Idieresis.ss05 = -14;
+Idieresis.ss09 = -14;
 Idieresisacute.ss05 = -14;
+Idieresisacute.ss09 = -14;
 Idotaccent.ss05 = -14;
+Idotaccent.ss09 = -14;
 Idotbelow.ss05 = -14;
+Idotbelow.ss09 = -14;
 Igrave.ss05 = -14;
+Igrave.ss09 = -14;
 Ihookabove.ss05 = -14;
+Ihookabove.ss09 = -14;
 Iinvertedbreve.ss05 = -14;
+Iinvertedbreve.ss09 = -14;
 Imacron.ss05 = -14;
+Imacron.ss09 = -14;
 Iogonek.ss05 = -14;
+Iogonek.ss09 = -14;
 Itilde.ss05 = -14;
+Itilde.ss09 = -14;
 Itildebelow.ss05 = -14;
+Itildebelow.ss09 = -14;
 Z = -44;
 Zacute = -44;
 Zcaron = -44;
@@ -574193,23 +577665,41 @@ Eng.small.ss01 = -13;
 Eng.small.ss02 = -13;
 Eng.small.ss03 = -17;
 I.ss05 = -14;
+I.ss09 = -14;
 IJ.ss05 = -4;
+IJ.ss09 = -4;
 Iacute.ss05 = -4;
+Iacute.ss09 = -4;
 Ibreve.ss05 = -4;
+Ibreve.ss09 = -4;
 Icaron.ss05 = -4;
+Icaron.ss09 = -4;
 Icircumflex.ss05 = -4;
+Icircumflex.ss09 = -4;
 Idblgrave.ss05 = -4;
+Idblgrave.ss09 = -4;
 Idieresis.ss05 = -4;
+Idieresis.ss09 = -4;
 Idieresisacute.ss05 = -4;
+Idieresisacute.ss09 = -4;
 Idotaccent.ss05 = -4;
+Idotaccent.ss09 = -4;
 Idotbelow.ss05 = -4;
+Idotbelow.ss09 = -4;
 Igrave.ss05 = -4;
+Igrave.ss09 = -4;
 Ihookabove.ss05 = -4;
+Ihookabove.ss09 = -4;
 Iinvertedbreve.ss05 = -4;
+Iinvertedbreve.ss09 = -4;
 Imacron.ss05 = -4;
+Imacron.ss09 = -4;
 Iogonek.ss05 = -4;
+Iogonek.ss09 = -4;
 Itilde.ss05 = -4;
+Itilde.ss09 = -4;
 Itildebelow.ss05 = -4;
+Itildebelow.ss09 = -4;
 Z = -14;
 Zacute = -14;
 Zcaron = -14;
@@ -574243,23 +577733,41 @@ Eng.small.ss01 = -19;
 Eng.small.ss02 = -19;
 Eng.small.ss03 = -4;
 I.ss05 = -18;
+I.ss09 = -18;
 IJ.ss05 = -7;
+IJ.ss09 = -7;
 Iacute.ss05 = -7;
+Iacute.ss09 = -7;
 Ibreve.ss05 = -7;
+Ibreve.ss09 = -7;
 Icaron.ss05 = -7;
+Icaron.ss09 = -7;
 Icircumflex.ss05 = -7;
+Icircumflex.ss09 = -7;
 Idblgrave.ss05 = -7;
+Idblgrave.ss09 = -7;
 Idieresis.ss05 = -7;
+Idieresis.ss09 = -7;
 Idieresisacute.ss05 = -7;
+Idieresisacute.ss09 = -7;
 Idotaccent.ss05 = -7;
+Idotaccent.ss09 = -7;
 Idotbelow.ss05 = -7;
+Idotbelow.ss09 = -7;
 Igrave.ss05 = -7;
+Igrave.ss09 = -7;
 Ihookabove.ss05 = -7;
+Ihookabove.ss09 = -7;
 Iinvertedbreve.ss05 = -7;
+Iinvertedbreve.ss09 = -7;
 Imacron.ss05 = -7;
+Imacron.ss09 = -7;
 Iogonek.ss05 = -7;
+Iogonek.ss09 = -7;
 Itilde.ss05 = -7;
+Itilde.ss09 = -7;
 Itildebelow.ss05 = -7;
+Itildebelow.ss09 = -7;
 Z = -18;
 Zacute = -18;
 Zcaron = -18;
@@ -574382,23 +577890,41 @@ Eng.small.ss01 = -13;
 Eng.small.ss02 = -13;
 Eng.small.ss03 = -16;
 I.ss05 = -17;
+I.ss09 = -17;
 IJ.ss05 = -7;
+IJ.ss09 = -7;
 Iacute.ss05 = -7;
+Iacute.ss09 = -7;
 Ibreve.ss05 = -7;
+Ibreve.ss09 = -7;
 Icaron.ss05 = -7;
+Icaron.ss09 = -7;
 Icircumflex.ss05 = -7;
+Icircumflex.ss09 = -7;
 Idblgrave.ss05 = -7;
+Idblgrave.ss09 = -7;
 Idieresis.ss05 = -7;
+Idieresis.ss09 = -7;
 Idieresisacute.ss05 = -7;
+Idieresisacute.ss09 = -7;
 Idotaccent.ss05 = -7;
+Idotaccent.ss09 = -7;
 Idotbelow.ss05 = -7;
+Idotbelow.ss09 = -7;
 Igrave.ss05 = -7;
+Igrave.ss09 = -7;
 Ihookabove.ss05 = -7;
+Ihookabove.ss09 = -7;
 Iinvertedbreve.ss05 = -7;
+Iinvertedbreve.ss09 = -7;
 Imacron.ss05 = -7;
+Imacron.ss09 = -7;
 Iogonek.ss05 = -7;
+Iogonek.ss09 = -7;
 Itilde.ss05 = -7;
+Itilde.ss09 = -7;
 Itildebelow.ss05 = -7;
+Itildebelow.ss09 = -7;
 Z = -17;
 Zacute = -17;
 Zcaron = -17;
@@ -574718,23 +578244,41 @@ Eng.small.ss01 = -13;
 Eng.small.ss02 = -13;
 Eng.small.ss03 = -16;
 I.ss05 = -12;
+I.ss09 = -12;
 IJ.ss05 = -4;
+IJ.ss09 = -4;
 Iacute.ss05 = -4;
+Iacute.ss09 = -4;
 Ibreve.ss05 = -4;
+Ibreve.ss09 = -4;
 Icaron.ss05 = -4;
+Icaron.ss09 = -4;
 Icircumflex.ss05 = -4;
+Icircumflex.ss09 = -4;
 Idblgrave.ss05 = -4;
+Idblgrave.ss09 = -4;
 Idieresis.ss05 = -4;
+Idieresis.ss09 = -4;
 Idieresisacute.ss05 = -4;
+Idieresisacute.ss09 = -4;
 Idotaccent.ss05 = -4;
+Idotaccent.ss09 = -4;
 Idotbelow.ss05 = -4;
+Idotbelow.ss09 = -4;
 Igrave.ss05 = -4;
+Igrave.ss09 = -4;
 Ihookabove.ss05 = -4;
+Ihookabove.ss09 = -4;
 Iinvertedbreve.ss05 = -4;
+Iinvertedbreve.ss09 = -4;
 Imacron.ss05 = -4;
+Imacron.ss09 = -4;
 Iogonek.ss05 = -4;
+Iogonek.ss09 = -4;
 Itilde.ss05 = -4;
+Itilde.ss09 = -4;
 Itildebelow.ss05 = -4;
+Itildebelow.ss09 = -4;
 Z = -12;
 Zacute = -12;
 Zcaron = -12;
@@ -574812,23 +578356,41 @@ Eng.small.ss01 = -13;
 Eng.small.ss02 = -13;
 Eng.small.ss03 = -17;
 I.ss05 = -13;
+I.ss09 = -13;
 IJ.ss05 = -4;
+IJ.ss09 = -4;
 Iacute.ss05 = -4;
+Iacute.ss09 = -4;
 Ibreve.ss05 = -4;
+Ibreve.ss09 = -4;
 Icaron.ss05 = -4;
+Icaron.ss09 = -4;
 Icircumflex.ss05 = -4;
+Icircumflex.ss09 = -4;
 Idblgrave.ss05 = -4;
+Idblgrave.ss09 = -4;
 Idieresis.ss05 = -4;
+Idieresis.ss09 = -4;
 Idieresisacute.ss05 = -4;
+Idieresisacute.ss09 = -4;
 Idotaccent.ss05 = -4;
+Idotaccent.ss09 = -4;
 Idotbelow.ss05 = -4;
+Idotbelow.ss09 = -4;
 Igrave.ss05 = -4;
+Igrave.ss09 = -4;
 Ihookabove.ss05 = -4;
+Ihookabove.ss09 = -4;
 Iinvertedbreve.ss05 = -4;
+Iinvertedbreve.ss09 = -4;
 Imacron.ss05 = -4;
+Imacron.ss09 = -4;
 Iogonek.ss05 = -4;
+Iogonek.ss09 = -4;
 Itilde.ss05 = -4;
+Itilde.ss09 = -4;
 Itildebelow.ss05 = -4;
+Itildebelow.ss09 = -4;
 Z = -13;
 Zacute = -13;
 Zcaron = -13;
@@ -574861,23 +578423,41 @@ Eng.small.ss01 = -21;
 Eng.small.ss02 = -21;
 Eng.small.ss03 = -17;
 I.ss05 = -16;
+I.ss09 = -16;
 IJ.ss05 = -6;
+IJ.ss09 = -6;
 Iacute.ss05 = -6;
+Iacute.ss09 = -6;
 Ibreve.ss05 = -6;
+Ibreve.ss09 = -6;
 Icaron.ss05 = -6;
+Icaron.ss09 = -6;
 Icircumflex.ss05 = -6;
+Icircumflex.ss09 = -6;
 Idblgrave.ss05 = -6;
+Idblgrave.ss09 = -6;
 Idieresis.ss05 = -6;
+Idieresis.ss09 = -6;
 Idieresisacute.ss05 = -6;
+Idieresisacute.ss09 = -6;
 Idotaccent.ss05 = -6;
+Idotaccent.ss09 = -6;
 Idotbelow.ss05 = -6;
+Idotbelow.ss09 = -6;
 Igrave.ss05 = -6;
+Igrave.ss09 = -6;
 Ihookabove.ss05 = -6;
+Ihookabove.ss09 = -6;
 Iinvertedbreve.ss05 = -6;
+Iinvertedbreve.ss09 = -6;
 Imacron.ss05 = -6;
+Imacron.ss09 = -6;
 Iogonek.ss05 = -6;
+Iogonek.ss09 = -6;
 Itilde.ss05 = -6;
+Itilde.ss09 = -6;
 Itildebelow.ss05 = -6;
+Itildebelow.ss09 = -6;
 Z = -16;
 Zacute = -16;
 Zcaron = -16;
@@ -574929,23 +578509,41 @@ Eng.small.ss01 = -26;
 Eng.small.ss02 = -26;
 Eng.small.ss03 = -19;
 I.ss05 = -44;
+I.ss09 = -44;
 IJ.ss05 = -13;
+IJ.ss09 = -13;
 Iacute.ss05 = -13;
+Iacute.ss09 = -13;
 Ibreve.ss05 = -13;
+Ibreve.ss09 = -13;
 Icaron.ss05 = -13;
+Icaron.ss09 = -13;
 Icircumflex.ss05 = -13;
+Icircumflex.ss09 = -13;
 Idblgrave.ss05 = -13;
+Idblgrave.ss09 = -13;
 Idieresis.ss05 = -13;
+Idieresis.ss09 = -13;
 Idieresisacute.ss05 = -13;
+Idieresisacute.ss09 = -13;
 Idotaccent.ss05 = -13;
+Idotaccent.ss09 = -13;
 Idotbelow.ss05 = -13;
+Idotbelow.ss09 = -13;
 Igrave.ss05 = -13;
+Igrave.ss09 = -13;
 Ihookabove.ss05 = -13;
+Ihookabove.ss09 = -13;
 Iinvertedbreve.ss05 = -13;
+Iinvertedbreve.ss09 = -13;
 Imacron.ss05 = -13;
+Imacron.ss09 = -13;
 Iogonek.ss05 = -13;
+Iogonek.ss09 = -13;
 Itilde.ss05 = -13;
+Itilde.ss09 = -13;
 Itildebelow.ss05 = -13;
+Itildebelow.ss09 = -13;
 Z = -44;
 Zacute = -44;
 Zcaron = -44;
@@ -575278,23 +578876,41 @@ Eng.small.ss01 = -22;
 Eng.small.ss02 = -22;
 Eng.small.ss03 = -14;
 I.ss05 = -56;
+I.ss09 = -56;
 IJ.ss05 = -15;
+IJ.ss09 = -15;
 Iacute.ss05 = -15;
+Iacute.ss09 = -15;
 Ibreve.ss05 = -15;
+Ibreve.ss09 = -15;
 Icaron.ss05 = -15;
+Icaron.ss09 = -15;
 Icircumflex.ss05 = -15;
+Icircumflex.ss09 = -15;
 Idblgrave.ss05 = -15;
+Idblgrave.ss09 = -15;
 Idieresis.ss05 = -15;
+Idieresis.ss09 = -15;
 Idieresisacute.ss05 = -15;
+Idieresisacute.ss09 = -15;
 Idotaccent.ss05 = -15;
+Idotaccent.ss09 = -15;
 Idotbelow.ss05 = -15;
+Idotbelow.ss09 = -15;
 Igrave.ss05 = -15;
+Igrave.ss09 = -15;
 Ihookabove.ss05 = -15;
+Ihookabove.ss09 = -15;
 Iinvertedbreve.ss05 = -15;
+Iinvertedbreve.ss09 = -15;
 Imacron.ss05 = -15;
+Imacron.ss09 = -15;
 Iogonek.ss05 = -15;
+Iogonek.ss09 = -15;
 Itilde.ss05 = -15;
+Itilde.ss09 = -15;
 Itildebelow.ss05 = -15;
+Itildebelow.ss09 = -15;
 Z = -56;
 Zacute = -56;
 Zcaron = -56;
@@ -575335,23 +578951,41 @@ Eng.small.ss01 = -21;
 Eng.small.ss02 = -22;
 Eng.small.ss03 = -13;
 I.ss05 = -15;
+I.ss09 = -15;
 IJ.ss05 = -5;
+IJ.ss09 = -5;
 Iacute.ss05 = -5;
+Iacute.ss09 = -5;
 Ibreve.ss05 = -5;
+Ibreve.ss09 = -5;
 Icaron.ss05 = -5;
+Icaron.ss09 = -5;
 Icircumflex.ss05 = -5;
+Icircumflex.ss09 = -5;
 Idblgrave.ss05 = -5;
+Idblgrave.ss09 = -5;
 Idieresis.ss05 = -5;
+Idieresis.ss09 = -5;
 Idieresisacute.ss05 = -5;
+Idieresisacute.ss09 = -5;
 Idotaccent.ss05 = -5;
+Idotaccent.ss09 = -5;
 Idotbelow.ss05 = -5;
+Idotbelow.ss09 = -5;
 Igrave.ss05 = -5;
+Igrave.ss09 = -5;
 Ihookabove.ss05 = -5;
+Ihookabove.ss09 = -5;
 Iinvertedbreve.ss05 = -5;
+Iinvertedbreve.ss09 = -5;
 Imacron.ss05 = -5;
+Imacron.ss09 = -5;
 Iogonek.ss05 = -5;
+Iogonek.ss09 = -5;
 Itilde.ss05 = -5;
+Itilde.ss09 = -5;
 Itildebelow.ss05 = -5;
+Itildebelow.ss09 = -5;
 Z = -15;
 Zacute = -15;
 Zcaron = -15;
@@ -575403,23 +579037,41 @@ Eng.small.ss01 = -12;
 Eng.small.ss02 = -12;
 Eng.small.ss03 = -16;
 I.ss05 = -17;
+I.ss09 = -17;
 IJ.ss05 = -6;
+IJ.ss09 = -6;
 Iacute.ss05 = -6;
+Iacute.ss09 = -6;
 Ibreve.ss05 = -6;
+Ibreve.ss09 = -6;
 Icaron.ss05 = -6;
+Icaron.ss09 = -6;
 Icircumflex.ss05 = -6;
+Icircumflex.ss09 = -6;
 Idblgrave.ss05 = -6;
+Idblgrave.ss09 = -6;
 Idieresis.ss05 = -6;
+Idieresis.ss09 = -6;
 Idieresisacute.ss05 = -6;
+Idieresisacute.ss09 = -6;
 Idotaccent.ss05 = -6;
+Idotaccent.ss09 = -6;
 Idotbelow.ss05 = -6;
+Idotbelow.ss09 = -6;
 Igrave.ss05 = -6;
+Igrave.ss09 = -6;
 Ihookabove.ss05 = -6;
+Ihookabove.ss09 = -6;
 Iinvertedbreve.ss05 = -6;
+Iinvertedbreve.ss09 = -6;
 Imacron.ss05 = -6;
+Imacron.ss09 = -6;
 Iogonek.ss05 = -6;
+Iogonek.ss09 = -6;
 Itilde.ss05 = -6;
+Itilde.ss09 = -6;
 Itildebelow.ss05 = -6;
+Itildebelow.ss09 = -6;
 Z = -17;
 Zacute = -17;
 Zcaron = -17;
@@ -575488,23 +579140,41 @@ Eng.small.ss01 = -29;
 Eng.small.ss02 = -30;
 Eng.small.ss03 = -20;
 I.ss05 = -50;
+I.ss09 = -50;
 IJ.ss05 = -16;
+IJ.ss09 = -16;
 Iacute.ss05 = -16;
+Iacute.ss09 = -16;
 Ibreve.ss05 = -16;
+Ibreve.ss09 = -16;
 Icaron.ss05 = -16;
+Icaron.ss09 = -16;
 Icircumflex.ss05 = -16;
+Icircumflex.ss09 = -16;
 Idblgrave.ss05 = -16;
+Idblgrave.ss09 = -16;
 Idieresis.ss05 = -16;
+Idieresis.ss09 = -16;
 Idieresisacute.ss05 = -16;
+Idieresisacute.ss09 = -16;
 Idotaccent.ss05 = -16;
+Idotaccent.ss09 = -16;
 Idotbelow.ss05 = -16;
+Idotbelow.ss09 = -16;
 Igrave.ss05 = -16;
+Igrave.ss09 = -16;
 Ihookabove.ss05 = -16;
+Ihookabove.ss09 = -16;
 Iinvertedbreve.ss05 = -16;
+Iinvertedbreve.ss09 = -16;
 Imacron.ss05 = -16;
+Imacron.ss09 = -16;
 Iogonek.ss05 = -16;
+Iogonek.ss09 = -16;
 Itilde.ss05 = -16;
+Itilde.ss09 = -16;
 Itildebelow.ss05 = -16;
+Itildebelow.ss09 = -16;
 Z = -50;
 Zacute = -50;
 Zcaron = -50;
@@ -575547,23 +579217,41 @@ Eng.small.ss01 = -20;
 Eng.small.ss02 = -20;
 Eng.small.ss03 = -11;
 I.ss05 = -39;
+I.ss09 = -39;
 IJ.ss05 = -14;
+IJ.ss09 = -14;
 Iacute.ss05 = -14;
+Iacute.ss09 = -14;
 Ibreve.ss05 = -14;
+Ibreve.ss09 = -14;
 Icaron.ss05 = -14;
+Icaron.ss09 = -14;
 Icircumflex.ss05 = -14;
+Icircumflex.ss09 = -14;
 Idblgrave.ss05 = -14;
+Idblgrave.ss09 = -14;
 Idieresis.ss05 = -14;
+Idieresis.ss09 = -14;
 Idieresisacute.ss05 = -14;
+Idieresisacute.ss09 = -14;
 Idotaccent.ss05 = -14;
+Idotaccent.ss09 = -14;
 Idotbelow.ss05 = -14;
+Idotbelow.ss09 = -14;
 Igrave.ss05 = -14;
+Igrave.ss09 = -14;
 Ihookabove.ss05 = -14;
+Ihookabove.ss09 = -14;
 Iinvertedbreve.ss05 = -14;
+Iinvertedbreve.ss09 = -14;
 Imacron.ss05 = -14;
+Imacron.ss09 = -14;
 Iogonek.ss05 = -14;
+Iogonek.ss09 = -14;
 Itilde.ss05 = -14;
+Itilde.ss09 = -14;
 Itildebelow.ss05 = -14;
+Itildebelow.ss09 = -14;
 Z = -39;
 Zacute = -39;
 Zcaron = -39;
@@ -575631,23 +579319,41 @@ Eng.small.ss01 = -27;
 Eng.small.ss02 = -27;
 Eng.small.ss03 = -19;
 I.ss05 = -47;
+I.ss09 = -47;
 IJ.ss05 = -16;
+IJ.ss09 = -16;
 Iacute.ss05 = -16;
+Iacute.ss09 = -16;
 Ibreve.ss05 = -16;
+Ibreve.ss09 = -16;
 Icaron.ss05 = -16;
+Icaron.ss09 = -16;
 Icircumflex.ss05 = -16;
+Icircumflex.ss09 = -16;
 Idblgrave.ss05 = -16;
+Idblgrave.ss09 = -16;
 Idieresis.ss05 = -16;
+Idieresis.ss09 = -16;
 Idieresisacute.ss05 = -16;
+Idieresisacute.ss09 = -16;
 Idotaccent.ss05 = -16;
+Idotaccent.ss09 = -16;
 Idotbelow.ss05 = -16;
+Idotbelow.ss09 = -16;
 Igrave.ss05 = -16;
+Igrave.ss09 = -16;
 Ihookabove.ss05 = -16;
+Ihookabove.ss09 = -16;
 Iinvertedbreve.ss05 = -16;
+Iinvertedbreve.ss09 = -16;
 Imacron.ss05 = -16;
+Imacron.ss09 = -16;
 Iogonek.ss05 = -16;
+Iogonek.ss09 = -16;
 Itilde.ss05 = -16;
+Itilde.ss09 = -16;
 Itildebelow.ss05 = -16;
+Itildebelow.ss09 = -16;
 Z = -47;
 Zacute = -47;
 Zcaron = -47;
@@ -579025,6 +582731,41 @@ jcircumflex = 24;
 ocircumflexgrave = -18;
 yogh = -48;
 };
+I.ss09 = {
+"@MMK_R__KERN_O_2ND" = -31;
+"@MMK_R__KERN_d_2ND" = -37;
+"@MMK_R__KERN_f_2ND" = -48;
+"@MMK_R__KERN_g" = -26;
+"@MMK_R__KERN_g.alt" = -41;
+"@MMK_R__KERN_n_2ND" = -25;
+"@MMK_R__KERN_o_2ND" = -43;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -28;
+"@MMK_R__KERN_t_2ND" = -53;
+"@MMK_R__KERN_u_2ND" = -40;
+"@MMK_R__KERN_v" = -57;
+"@MMK_R__KERN_w" = -46;
+"@MMK_R__KERN_y" = -57;
+acircumflexgrave = 48;
+ecircumflexgrave = -7;
+eopen = -23;
+eth = -38;
+ezhcaron = -48;
+germandbls = -22;
+hbar = 13;
+iacute = -15;
+ibreve = 32;
+icaron = 71;
+icircumflex = 18;
+idieresis = 43;
+idotless = -25;
+igrave = 53;
+imacron = 18;
+itilde = 29;
+jcircumflex = 24;
+ocircumflexgrave = -18;
+yogh = -48;
+};
 IJ = {
 acircumflexgrave.ss09 = -24;
 l.ss09 = -18;
@@ -579042,6 +582783,48 @@ llinebelow.ss09 = -18;
 lslash.ss09 = -18;
 };
 IJ.ss05 = {
+"@MMK_R__KERN_A" = -3;
+"@MMK_R__KERN_AE_2ND" = -6;
+"@MMK_R__KERN_J_2ND" = -10;
+"@MMK_R__KERN_a_2ND" = -11;
+"@MMK_R__KERN_d_2ND" = -9;
+"@MMK_R__KERN_f_2ND" = -5;
+"@MMK_R__KERN_g" = -9;
+"@MMK_R__KERN_g.alt" = -9;
+"@MMK_R__KERN_h_2ND" = -4;
+"@MMK_R__KERN_i_2ND" = -4;
+"@MMK_R__KERN_n_2ND" = -4;
+"@MMK_R__KERN_o_2ND" = -9;
+"@MMK_R__KERN_s_2ND" = -11;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -5;
+"@MMK_R__KERN_u_2ND" = -6;
+"@MMK_R__KERN_v" = -4;
+"@MMK_R__KERN_x" = -6;
+"@MMK_R__KERN_y" = -4;
+"@MMK_R__KERN_z_2ND" = -8;
+eopen = -10;
+eth = -10;
+ezhcaron = -2;
+ij.ss06 = -6;
+l = -4;
+l.ss05 = -4;
+lacute = -4;
+lbar = -4;
+lcaron = -4;
+lcircumflexbelow = -4;
+lcommaaccent = -4;
+ldot = -4;
+ldotbelow = -4;
+ldotbelowmacron = -4;
+ldoublebar = -4;
+lj = -4;
+llinebelow = -4;
+lslash = -4;
+oopen = -9;
+yogh = -2;
+};
+IJ.ss09 = {
 "@MMK_R__KERN_A" = -3;
 "@MMK_R__KERN_AE_2ND" = -6;
 "@MMK_R__KERN_J_2ND" = -10;
@@ -579120,6 +582903,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Iacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Ibreve = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579136,6 +582941,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Ibreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Ibreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579194,6 +583021,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Icaron.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Icircumflex = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579210,6 +583059,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Icircumflex.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Icircumflex.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579268,6 +583139,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Idblgrave.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Idieresis = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579284,6 +583177,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Idieresis.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Idieresis.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579342,6 +583257,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Idieresisacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Idotaccent = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579358,6 +583295,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Idotaccent.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Idotaccent.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579416,6 +583375,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Idotbelow.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Igrave = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579432,6 +583413,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Igrave.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Igrave.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579490,6 +583493,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Ihookabove.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Iinvertedbreve = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579506,6 +583531,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Iinvertedbreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Iinvertedbreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579593,6 +583640,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Imacron.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Iogonek = {
 j = 6;
 l.ss09 = -15;
@@ -579610,6 +583679,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Iogonek.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Iogonek.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -579716,6 +583807,28 @@ germandbls = -6;
 idotless = -7;
 yogh = -15;
 };
+Itilde.ss09 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
 Itildebelow = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -579732,6 +583845,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Itildebelow.ss05 = {
+"@MMK_R__KERN_O_2ND" = -8;
+"@MMK_R__KERN_d_2ND" = -11;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -5;
+"@MMK_R__KERN_g.alt" = -12;
+"@MMK_R__KERN_n_2ND" = -7;
+"@MMK_R__KERN_o_2ND" = -13;
+"@MMK_R__KERN_s_2ND" = -4;
+"@MMK_R__KERN_schwa_2ND" = -8;
+"@MMK_R__KERN_t_2ND" = -10;
+"@MMK_R__KERN_u_2ND" = -13;
+"@MMK_R__KERN_v" = -16;
+"@MMK_R__KERN_w" = -14;
+"@MMK_R__KERN_y" = -16;
+eopen = -7;
+eth = -13;
+ezhcaron = -15;
+germandbls = -6;
+idotless = -7;
+yogh = -15;
+};
+Itildebelow.ss09 = {
 "@MMK_R__KERN_O_2ND" = -8;
 "@MMK_R__KERN_d_2ND" = -11;
 "@MMK_R__KERN_f_2ND" = -10;
@@ -583363,23 +587498,41 @@ Thorn = {
 "@MMK_R__KERN_x" = -3;
 "@MMK_R__KERN_z_2ND" = -2;
 I.ss05 = -38;
+I.ss09 = -38;
 IJ.ss05 = -14;
+IJ.ss09 = -14;
 Iacute.ss05 = -14;
+Iacute.ss09 = -14;
 Ibreve.ss05 = -14;
+Ibreve.ss09 = -14;
 Icaron.ss05 = -14;
+Icaron.ss09 = -14;
 Icircumflex.ss05 = -14;
+Icircumflex.ss09 = -14;
 Idblgrave.ss05 = -14;
+Idblgrave.ss09 = -14;
 Idieresis.ss05 = -14;
+Idieresis.ss09 = -14;
 Idieresisacute.ss05 = -14;
+Idieresisacute.ss09 = -14;
 Idotaccent.ss05 = -14;
+Idotaccent.ss09 = -14;
 Idotbelow.ss05 = -14;
+Idotbelow.ss09 = -14;
 Igrave.ss05 = -14;
+Igrave.ss09 = -14;
 Ihookabove.ss05 = -14;
+Ihookabove.ss09 = -14;
 Iinvertedbreve.ss05 = -14;
+Iinvertedbreve.ss09 = -14;
 Imacron.ss05 = -14;
+Imacron.ss09 = -14;
 Iogonek.ss05 = -14;
+Iogonek.ss09 = -14;
 Itilde.ss05 = -14;
+Itilde.ss09 = -14;
 Itildebelow.ss05 = -14;
+Itildebelow.ss09 = -14;
 Z = -38;
 Zacute = -38;
 Zcaron = -38;
@@ -584376,23 +588529,41 @@ Wynn = {
 "@MMK_R__KERN_x" = -4;
 "@MMK_R__KERN_z_2ND" = -18;
 I.ss05 = -30;
+I.ss09 = -30;
 IJ.ss05 = -9;
+IJ.ss09 = -9;
 Iacute.ss05 = -9;
+Iacute.ss09 = -9;
 Ibreve.ss05 = -9;
+Ibreve.ss09 = -9;
 Icaron.ss05 = -9;
+Icaron.ss09 = -9;
 Icircumflex.ss05 = -9;
+Icircumflex.ss09 = -9;
 Idblgrave.ss05 = -9;
+Idblgrave.ss09 = -9;
 Idieresis.ss05 = -9;
+Idieresis.ss09 = -9;
 Idieresisacute.ss05 = -9;
+Idieresisacute.ss09 = -9;
 Idotaccent.ss05 = -9;
+Idotaccent.ss09 = -9;
 Idotbelow.ss05 = -9;
+Idotbelow.ss09 = -9;
 Igrave.ss05 = -9;
+Igrave.ss09 = -9;
 Ihookabove.ss05 = -9;
+Ihookabove.ss09 = -9;
 Iinvertedbreve.ss05 = -9;
+Iinvertedbreve.ss09 = -9;
 Imacron.ss05 = -9;
+Imacron.ss09 = -9;
 Iogonek.ss05 = -9;
+Iogonek.ss09 = -9;
 Itilde.ss05 = -9;
+Itilde.ss09 = -9;
 Itildebelow.ss05 = -9;
+Itildebelow.ss09 = -9;
 Z = -30;
 Zacute = -30;
 Zcaron = -30;
@@ -588941,7 +593112,7 @@ oopen = -14;
 yogh = -28;
 };
 l.ss09 = {
-I.ss05 = 27;
+I.ss09 = 27;
 J = 60;
 a.ss09 = 12;
 aacute.ss09 = 12;
@@ -591515,6 +595686,7 @@ Eng.small.ss01 = -4;
 Eng.small.ss02 = -4;
 Eng.small.ss03 = -5;
 I.ss05 = -4;
+I.ss09 = -4;
 Z = -4;
 Zacute = -4;
 Zcaron = -4;
@@ -594292,23 +598464,41 @@ idotless = 0;
 "@MMK_R__KERN_z_2ND" = -20;
 Ezhcaron = -23;
 I.ss05 = -30;
+I.ss09 = -30;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Lslash = -19;
 Tbar = -23;
 Yogh = -23;
@@ -594886,23 +599076,41 @@ yogh = -119;
 "@MMK_R__KERN_z_2ND" = -19;
 Ezhcaron = -22;
 I.ss05 = -29;
+I.ss09 = -29;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Lslash = -18;
 Tbar = -22;
 Yogh = -22;
@@ -596218,23 +600426,41 @@ Eng.small.ss01 = -23;
 Eng.small.ss02 = -23;
 Eng.small.ss03 = -15;
 I.ss05 = -13;
+I.ss09 = -13;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -13;
 Zacute = -13;
 Zcaron = -13;
@@ -596298,23 +600524,41 @@ Eng.small.ss01 = -22;
 Eng.small.ss02 = -22;
 Eng.small.ss03 = -16;
 I.ss05 = -38;
+I.ss09 = -38;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -38;
 Zacute = -38;
 Zcaron = -38;
@@ -597732,23 +601976,41 @@ Eng.small.ss01 = -12;
 Eng.small.ss02 = -12;
 Eng.small.ss03 = -15;
 I.ss05 = -12;
+I.ss09 = -12;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -12;
 Zacute = -12;
 Zcaron = -12;
@@ -597782,23 +602044,41 @@ Eng.small.ss01 = -16;
 Eng.small.ss02 = -16;
 Eng.small.ss03 = 0;
 I.ss05 = -14;
+I.ss09 = -14;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -14;
 Zacute = -14;
 Zcaron = -14;
@@ -597921,23 +602201,41 @@ Eng.small.ss01 = -12;
 Eng.small.ss02 = -12;
 Eng.small.ss03 = -14;
 I.ss05 = -13;
+I.ss09 = -13;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -13;
 Zacute = -13;
 Zcaron = -13;
@@ -598257,23 +602555,41 @@ Eng.small.ss01 = -12;
 Eng.small.ss02 = -12;
 Eng.small.ss03 = -14;
 I.ss05 = -11;
+I.ss09 = -11;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -11;
 Zacute = -11;
 Zcaron = -11;
@@ -598351,23 +602667,41 @@ Eng.small.ss01 = -12;
 Eng.small.ss02 = -12;
 Eng.small.ss03 = -15;
 I.ss05 = -11;
+I.ss09 = -11;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -11;
 Zacute = -11;
 Zcaron = -11;
@@ -598400,23 +602734,41 @@ Eng.small.ss01 = -22;
 Eng.small.ss02 = -22;
 Eng.small.ss03 = -15;
 I.ss05 = -13;
+I.ss09 = -13;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -13;
 Zacute = -13;
 Zcaron = -13;
@@ -598468,23 +602820,41 @@ Eng.small.ss01 = -24;
 Eng.small.ss02 = -25;
 Eng.small.ss03 = -19;
 I.ss05 = -40;
+I.ss09 = -40;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -40;
 Zacute = -40;
 Zcaron = -40;
@@ -598817,23 +603187,41 @@ Eng.small.ss01 = -17;
 Eng.small.ss02 = -17;
 Eng.small.ss03 = -14;
 I.ss05 = -52;
+I.ss09 = -52;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -52;
 Zacute = -52;
 Zcaron = -52;
@@ -598874,23 +603262,41 @@ Eng.small.ss01 = -17;
 Eng.small.ss02 = -19;
 Eng.small.ss03 = -12;
 I.ss05 = -13;
+I.ss09 = -13;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -13;
 Zacute = -13;
 Zcaron = -13;
@@ -598942,23 +603348,41 @@ Eng.small.ss01 = -12;
 Eng.small.ss02 = -12;
 Eng.small.ss03 = -15;
 I.ss05 = -14;
+I.ss09 = -14;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -14;
 Zacute = -14;
 Zcaron = -14;
@@ -599027,23 +603451,41 @@ Eng.small.ss01 = -26;
 Eng.small.ss02 = -28;
 Eng.small.ss03 = -22;
 I.ss05 = -43;
+I.ss09 = -43;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -43;
 Zacute = -43;
 Zcaron = -43;
@@ -599086,23 +603528,41 @@ Eng.small.ss01 = -17;
 Eng.small.ss02 = -17;
 Eng.small.ss03 = -11;
 I.ss05 = -32;
+I.ss09 = -32;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -32;
 Zacute = -32;
 Zcaron = -32;
@@ -599170,23 +603630,41 @@ Eng.small.ss01 = -24;
 Eng.small.ss02 = -24;
 Eng.small.ss03 = -20;
 I.ss05 = -39;
+I.ss09 = -39;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -39;
 Zacute = -39;
 Zcaron = -39;
@@ -602564,6 +607042,41 @@ jcircumflex = 33;
 ocircumflexgrave = -6;
 yogh = -42;
 };
+I.ss09 = {
+"@MMK_R__KERN_O_2ND" = -29;
+"@MMK_R__KERN_d_2ND" = -33;
+"@MMK_R__KERN_f_2ND" = -49;
+"@MMK_R__KERN_g" = -27;
+"@MMK_R__KERN_g.alt" = -37;
+"@MMK_R__KERN_n_2ND" = -23;
+"@MMK_R__KERN_o_2ND" = -38;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -26;
+"@MMK_R__KERN_t_2ND" = -55;
+"@MMK_R__KERN_u_2ND" = -34;
+"@MMK_R__KERN_v" = -52;
+"@MMK_R__KERN_w" = -41;
+"@MMK_R__KERN_y" = -53;
+acircumflexgrave = 66;
+ecircumflexgrave = 8;
+eopen = -21;
+eth = -33;
+ezhcaron = -42;
+germandbls = -20;
+hbar = 21;
+iacute = -17;
+ibreve = 44;
+icaron = 93;
+icircumflex = 25;
+idieresis = 58;
+idotless = -23;
+igrave = 71;
+imacron = 26;
+itilde = 40;
+jcircumflex = 33;
+ocircumflexgrave = -6;
+yogh = -42;
+};
 IJ = {
 acircumflexgrave.ss09 = -17;
 l.ss09 = -17;
@@ -602581,6 +607094,48 @@ llinebelow.ss09 = -17;
 lslash.ss09 = -17;
 };
 IJ.ss05 = {
+"@MMK_R__KERN_A" = 0;
+"@MMK_R__KERN_AE_2ND" = 0;
+"@MMK_R__KERN_J_2ND" = 0;
+"@MMK_R__KERN_a_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_h_2ND" = 0;
+"@MMK_R__KERN_i_2ND" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_x" = 0;
+"@MMK_R__KERN_y" = 0;
+"@MMK_R__KERN_z_2ND" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+ij.ss06 = 0;
+l = 0;
+l.ss05 = 0;
+lacute = 0;
+lbar = 0;
+lcaron = 0;
+lcircumflexbelow = 0;
+lcommaaccent = 0;
+ldot = 0;
+ldotbelow = 0;
+ldotbelowmacron = 0;
+ldoublebar = 0;
+lj = 0;
+llinebelow = 0;
+lslash = 0;
+oopen = 0;
+yogh = 0;
+};
+IJ.ss09 = {
 "@MMK_R__KERN_A" = 0;
 "@MMK_R__KERN_AE_2ND" = 0;
 "@MMK_R__KERN_J_2ND" = 0;
@@ -602659,6 +607214,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Iacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Ibreve = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -602675,6 +607252,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Ibreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Ibreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -602733,6 +607332,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Icaron.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Icircumflex = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -602749,6 +607370,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Icircumflex.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Icircumflex.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -602807,6 +607450,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Idblgrave.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Idieresis = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -602823,6 +607488,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Idieresis.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Idieresis.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -602881,6 +607568,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Idieresisacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Idotaccent = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -602897,6 +607606,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Idotaccent.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Idotaccent.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -602955,6 +607686,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Idotbelow.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Igrave = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -602971,6 +607724,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Igrave.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Igrave.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -603029,6 +607804,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Ihookabove.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Iinvertedbreve = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -603045,6 +607842,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Iinvertedbreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Iinvertedbreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -603132,6 +607951,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Imacron.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Iogonek = {
 j = 12;
 l.ss09 = -15;
@@ -603149,6 +607990,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Iogonek.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Iogonek.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -603255,6 +608118,28 @@ germandbls = 0;
 idotless = 0;
 yogh = 0;
 };
+Itilde.ss09 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
 Itildebelow = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -603271,6 +608156,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Itildebelow.ss05 = {
+"@MMK_R__KERN_O_2ND" = 0;
+"@MMK_R__KERN_d_2ND" = 0;
+"@MMK_R__KERN_f_2ND" = 0;
+"@MMK_R__KERN_g" = 0;
+"@MMK_R__KERN_g.alt" = 0;
+"@MMK_R__KERN_n_2ND" = 0;
+"@MMK_R__KERN_o_2ND" = 0;
+"@MMK_R__KERN_s_2ND" = 0;
+"@MMK_R__KERN_schwa_2ND" = 0;
+"@MMK_R__KERN_t_2ND" = 0;
+"@MMK_R__KERN_u_2ND" = 0;
+"@MMK_R__KERN_v" = 0;
+"@MMK_R__KERN_w" = 0;
+"@MMK_R__KERN_y" = 0;
+eopen = 0;
+eth = 0;
+ezhcaron = 0;
+germandbls = 0;
+idotless = 0;
+yogh = 0;
+};
+Itildebelow.ss09 = {
 "@MMK_R__KERN_O_2ND" = 0;
 "@MMK_R__KERN_d_2ND" = 0;
 "@MMK_R__KERN_f_2ND" = 0;
@@ -606874,23 +611781,41 @@ Thorn = {
 "@MMK_R__KERN_x" = 0;
 "@MMK_R__KERN_z_2ND" = 0;
 I.ss05 = -31;
+I.ss09 = -31;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -31;
 Zacute = -31;
 Zcaron = -31;
@@ -607883,23 +612808,41 @@ Wynn = {
 "@MMK_R__KERN_x" = 0;
 "@MMK_R__KERN_z_2ND" = -19;
 I.ss05 = -27;
+I.ss09 = -27;
 IJ.ss05 = 0;
+IJ.ss09 = 0;
 Iacute.ss05 = 0;
+Iacute.ss09 = 0;
 Ibreve.ss05 = 0;
+Ibreve.ss09 = 0;
 Icaron.ss05 = 0;
+Icaron.ss09 = 0;
 Icircumflex.ss05 = 0;
+Icircumflex.ss09 = 0;
 Idblgrave.ss05 = 0;
+Idblgrave.ss09 = 0;
 Idieresis.ss05 = 0;
+Idieresis.ss09 = 0;
 Idieresisacute.ss05 = 0;
+Idieresisacute.ss09 = 0;
 Idotaccent.ss05 = 0;
+Idotaccent.ss09 = 0;
 Idotbelow.ss05 = 0;
+Idotbelow.ss09 = 0;
 Igrave.ss05 = 0;
+Igrave.ss09 = 0;
 Ihookabove.ss05 = 0;
+Ihookabove.ss09 = 0;
 Iinvertedbreve.ss05 = 0;
+Iinvertedbreve.ss09 = 0;
 Imacron.ss05 = 0;
+Imacron.ss09 = 0;
 Iogonek.ss05 = 0;
+Iogonek.ss09 = 0;
 Itilde.ss05 = 0;
+Itilde.ss09 = 0;
 Itildebelow.ss05 = 0;
+Itildebelow.ss09 = 0;
 Z = -27;
 Zacute = -27;
 Zcaron = -27;
@@ -612404,7 +617347,7 @@ oopen = -13;
 yogh = -26;
 };
 l.ss09 = {
-I.ss05 = 29;
+I.ss09 = 29;
 J = 60;
 a.ss09 = 25;
 aacute.ss09 = 25;
@@ -614983,6 +619926,7 @@ Eng.small.ss01 = 0;
 Eng.small.ss02 = 0;
 Eng.small.ss03 = 0;
 I.ss05 = 0;
+I.ss09 = 0;
 Z = 0;
 Zacute = 0;
 Zcaron = 0;
@@ -617798,23 +622742,41 @@ idotless = -6;
 "@MMK_R__KERN_z_2ND" = -22;
 Ezhcaron = -33;
 I.ss05 = -34;
+I.ss09 = -34;
 IJ.ss05 = -18;
+IJ.ss09 = -18;
 Iacute.ss05 = -18;
+Iacute.ss09 = -18;
 Ibreve.ss05 = -18;
+Ibreve.ss09 = -18;
 Icaron.ss05 = -18;
+Icaron.ss09 = -18;
 Icircumflex.ss05 = -18;
+Icircumflex.ss09 = -18;
 Idblgrave.ss05 = -18;
+Idblgrave.ss09 = -18;
 Idieresis.ss05 = -18;
+Idieresis.ss09 = -18;
 Idieresisacute.ss05 = -18;
+Idieresisacute.ss09 = -18;
 Idotaccent.ss05 = -18;
+Idotaccent.ss09 = -18;
 Idotbelow.ss05 = -18;
+Idotbelow.ss09 = -18;
 Igrave.ss05 = -18;
+Igrave.ss09 = -18;
 Ihookabove.ss05 = -18;
+Ihookabove.ss09 = -18;
 Iinvertedbreve.ss05 = -18;
+Iinvertedbreve.ss09 = -18;
 Imacron.ss05 = -18;
+Imacron.ss09 = -18;
 Iogonek.ss05 = -18;
+Iogonek.ss09 = -18;
 Itilde.ss05 = -18;
+Itilde.ss09 = -18;
 Itildebelow.ss05 = -18;
+Itildebelow.ss09 = -18;
 Lslash = -18;
 Tbar = -36;
 Yogh = -33;
@@ -618392,23 +623354,41 @@ yogh = -184;
 "@MMK_R__KERN_z_2ND" = -22;
 Ezhcaron = -31;
 I.ss05 = -33;
+I.ss09 = -33;
 IJ.ss05 = -17;
+IJ.ss09 = -17;
 Iacute.ss05 = -17;
+Iacute.ss09 = -17;
 Ibreve.ss05 = -17;
+Ibreve.ss09 = -17;
 Icaron.ss05 = -17;
+Icaron.ss09 = -17;
 Icircumflex.ss05 = -17;
+Icircumflex.ss09 = -17;
 Idblgrave.ss05 = -17;
+Idblgrave.ss09 = -17;
 Idieresis.ss05 = -17;
+Idieresis.ss09 = -17;
 Idieresisacute.ss05 = -17;
+Idieresisacute.ss09 = -17;
 Idotaccent.ss05 = -17;
+Idotaccent.ss09 = -17;
 Idotbelow.ss05 = -17;
+Idotbelow.ss09 = -17;
 Igrave.ss05 = -17;
+Igrave.ss09 = -17;
 Ihookabove.ss05 = -17;
+Ihookabove.ss09 = -17;
 Iinvertedbreve.ss05 = -17;
+Iinvertedbreve.ss09 = -17;
 Imacron.ss05 = -17;
+Imacron.ss09 = -17;
 Iogonek.ss05 = -17;
+Iogonek.ss09 = -17;
 Itilde.ss05 = -17;
+Itilde.ss09 = -17;
 Itildebelow.ss05 = -17;
+Itildebelow.ss09 = -17;
 Lslash = -17;
 Tbar = -35;
 Yogh = -31;
@@ -619724,23 +624704,41 @@ Eng.small.ss01 = -20;
 Eng.small.ss02 = -20;
 Eng.small.ss03 = -18;
 I.ss05 = -20;
+I.ss09 = -20;
 IJ.ss05 = -13;
+IJ.ss09 = -13;
 Iacute.ss05 = -13;
+Iacute.ss09 = -13;
 Ibreve.ss05 = -13;
+Ibreve.ss09 = -13;
 Icaron.ss05 = -13;
+Icaron.ss09 = -13;
 Icircumflex.ss05 = -13;
+Icircumflex.ss09 = -13;
 Idblgrave.ss05 = -13;
+Idblgrave.ss09 = -13;
 Idieresis.ss05 = -13;
+Idieresis.ss09 = -13;
 Idieresisacute.ss05 = -13;
+Idieresisacute.ss09 = -13;
 Idotaccent.ss05 = -13;
+Idotaccent.ss09 = -13;
 Idotbelow.ss05 = -13;
+Idotbelow.ss09 = -13;
 Igrave.ss05 = -13;
+Igrave.ss09 = -13;
 Ihookabove.ss05 = -13;
+Ihookabove.ss09 = -13;
 Iinvertedbreve.ss05 = -13;
+Iinvertedbreve.ss09 = -13;
 Imacron.ss05 = -13;
+Imacron.ss09 = -13;
 Iogonek.ss05 = -13;
+Iogonek.ss09 = -13;
 Itilde.ss05 = -13;
+Itilde.ss09 = -13;
 Itildebelow.ss05 = -13;
+Itildebelow.ss09 = -13;
 Z = -20;
 Zacute = -20;
 Zcaron = -20;
@@ -619804,23 +624802,41 @@ Eng.small.ss01 = -25;
 Eng.small.ss02 = -25;
 Eng.small.ss03 = -18;
 I.ss05 = -50;
+I.ss09 = -50;
 IJ.ss05 = -29;
+IJ.ss09 = -29;
 Iacute.ss05 = -29;
+Iacute.ss09 = -29;
 Ibreve.ss05 = -29;
+Ibreve.ss09 = -29;
 Icaron.ss05 = -29;
+Icaron.ss09 = -29;
 Icircumflex.ss05 = -29;
+Icircumflex.ss09 = -29;
 Idblgrave.ss05 = -29;
+Idblgrave.ss09 = -29;
 Idieresis.ss05 = -29;
+Idieresis.ss09 = -29;
 Idieresisacute.ss05 = -29;
+Idieresisacute.ss09 = -29;
 Idotaccent.ss05 = -29;
+Idotaccent.ss09 = -29;
 Idotbelow.ss05 = -29;
+Idotbelow.ss09 = -29;
 Igrave.ss05 = -29;
+Igrave.ss09 = -29;
 Ihookabove.ss05 = -29;
+Ihookabove.ss09 = -29;
 Iinvertedbreve.ss05 = -29;
+Iinvertedbreve.ss09 = -29;
 Imacron.ss05 = -29;
+Imacron.ss09 = -29;
 Iogonek.ss05 = -29;
+Iogonek.ss09 = -29;
 Itilde.ss05 = -29;
+Itilde.ss09 = -29;
 Itildebelow.ss05 = -29;
+Itildebelow.ss09 = -29;
 Z = -50;
 Zacute = -50;
 Zcaron = -50;
@@ -621238,23 +626254,41 @@ Eng.small.ss01 = -14;
 Eng.small.ss02 = -14;
 Eng.small.ss03 = -19;
 I.ss05 = -15;
+I.ss09 = -15;
 IJ.ss05 = -9;
+IJ.ss09 = -9;
 Iacute.ss05 = -9;
+Iacute.ss09 = -9;
 Ibreve.ss05 = -9;
+Ibreve.ss09 = -9;
 Icaron.ss05 = -9;
+Icaron.ss09 = -9;
 Icircumflex.ss05 = -9;
+Icircumflex.ss09 = -9;
 Idblgrave.ss05 = -9;
+Idblgrave.ss09 = -9;
 Idieresis.ss05 = -9;
+Idieresis.ss09 = -9;
 Idieresisacute.ss05 = -9;
+Idieresisacute.ss09 = -9;
 Idotaccent.ss05 = -9;
+Idotaccent.ss09 = -9;
 Idotbelow.ss05 = -9;
+Idotbelow.ss09 = -9;
 Igrave.ss05 = -9;
+Igrave.ss09 = -9;
 Ihookabove.ss05 = -9;
+Ihookabove.ss09 = -9;
 Iinvertedbreve.ss05 = -9;
+Iinvertedbreve.ss09 = -9;
 Imacron.ss05 = -9;
+Imacron.ss09 = -9;
 Iogonek.ss05 = -9;
+Iogonek.ss09 = -9;
 Itilde.ss05 = -9;
+Itilde.ss09 = -9;
 Itildebelow.ss05 = -9;
+Itildebelow.ss09 = -9;
 Z = -15;
 Zacute = -15;
 Zcaron = -15;
@@ -621288,23 +626322,41 @@ Eng.small.ss01 = -23;
 Eng.small.ss02 = -23;
 Eng.small.ss03 = -8;
 I.ss05 = -22;
+I.ss09 = -22;
 IJ.ss05 = -15;
+IJ.ss09 = -15;
 Iacute.ss05 = -15;
+Iacute.ss09 = -15;
 Ibreve.ss05 = -15;
+Ibreve.ss09 = -15;
 Icaron.ss05 = -15;
+Icaron.ss09 = -15;
 Icircumflex.ss05 = -15;
+Icircumflex.ss09 = -15;
 Idblgrave.ss05 = -15;
+Idblgrave.ss09 = -15;
 Idieresis.ss05 = -15;
+Idieresis.ss09 = -15;
 Idieresisacute.ss05 = -15;
+Idieresisacute.ss09 = -15;
 Idotaccent.ss05 = -15;
+Idotaccent.ss09 = -15;
 Idotbelow.ss05 = -15;
+Idotbelow.ss09 = -15;
 Igrave.ss05 = -15;
+Igrave.ss09 = -15;
 Ihookabove.ss05 = -15;
+Ihookabove.ss09 = -15;
 Iinvertedbreve.ss05 = -15;
+Iinvertedbreve.ss09 = -15;
 Imacron.ss05 = -15;
+Imacron.ss09 = -15;
 Iogonek.ss05 = -15;
+Iogonek.ss09 = -15;
 Itilde.ss05 = -15;
+Itilde.ss09 = -15;
 Itildebelow.ss05 = -15;
+Itildebelow.ss09 = -15;
 Z = -22;
 Zacute = -22;
 Zcaron = -22;
@@ -621427,23 +626479,41 @@ Eng.small.ss01 = -14;
 Eng.small.ss02 = -14;
 Eng.small.ss03 = -18;
 I.ss05 = -21;
+I.ss09 = -21;
 IJ.ss05 = -14;
+IJ.ss09 = -14;
 Iacute.ss05 = -14;
+Iacute.ss09 = -14;
 Ibreve.ss05 = -14;
+Ibreve.ss09 = -14;
 Icaron.ss05 = -14;
+Icaron.ss09 = -14;
 Icircumflex.ss05 = -14;
+Icircumflex.ss09 = -14;
 Idblgrave.ss05 = -14;
+Idblgrave.ss09 = -14;
 Idieresis.ss05 = -14;
+Idieresis.ss09 = -14;
 Idieresisacute.ss05 = -14;
+Idieresisacute.ss09 = -14;
 Idotaccent.ss05 = -14;
+Idotaccent.ss09 = -14;
 Idotbelow.ss05 = -14;
+Idotbelow.ss09 = -14;
 Igrave.ss05 = -14;
+Igrave.ss09 = -14;
 Ihookabove.ss05 = -14;
+Ihookabove.ss09 = -14;
 Iinvertedbreve.ss05 = -14;
+Iinvertedbreve.ss09 = -14;
 Imacron.ss05 = -14;
+Imacron.ss09 = -14;
 Iogonek.ss05 = -14;
+Iogonek.ss09 = -14;
 Itilde.ss05 = -14;
+Itilde.ss09 = -14;
 Itildebelow.ss05 = -14;
+Itildebelow.ss09 = -14;
 Z = -21;
 Zacute = -21;
 Zcaron = -21;
@@ -621763,23 +626833,41 @@ Eng.small.ss01 = -14;
 Eng.small.ss02 = -14;
 Eng.small.ss03 = -18;
 I.ss05 = -13;
+I.ss09 = -13;
 IJ.ss05 = -7;
+IJ.ss09 = -7;
 Iacute.ss05 = -7;
+Iacute.ss09 = -7;
 Ibreve.ss05 = -7;
+Ibreve.ss09 = -7;
 Icaron.ss05 = -7;
+Icaron.ss09 = -7;
 Icircumflex.ss05 = -7;
+Icircumflex.ss09 = -7;
 Idblgrave.ss05 = -7;
+Idblgrave.ss09 = -7;
 Idieresis.ss05 = -7;
+Idieresis.ss09 = -7;
 Idieresisacute.ss05 = -7;
+Idieresisacute.ss09 = -7;
 Idotaccent.ss05 = -7;
+Idotaccent.ss09 = -7;
 Idotbelow.ss05 = -7;
+Idotbelow.ss09 = -7;
 Igrave.ss05 = -7;
+Igrave.ss09 = -7;
 Ihookabove.ss05 = -7;
+Ihookabove.ss09 = -7;
 Iinvertedbreve.ss05 = -7;
+Iinvertedbreve.ss09 = -7;
 Imacron.ss05 = -7;
+Imacron.ss09 = -7;
 Iogonek.ss05 = -7;
+Iogonek.ss09 = -7;
 Itilde.ss05 = -7;
+Itilde.ss09 = -7;
 Itildebelow.ss05 = -7;
+Itildebelow.ss09 = -7;
 Z = -13;
 Zacute = -13;
 Zcaron = -13;
@@ -621857,23 +626945,41 @@ Eng.small.ss01 = -14;
 Eng.small.ss02 = -14;
 Eng.small.ss03 = -19;
 I.ss05 = -15;
+I.ss09 = -15;
 IJ.ss05 = -9;
+IJ.ss09 = -9;
 Iacute.ss05 = -9;
+Iacute.ss09 = -9;
 Ibreve.ss05 = -9;
+Ibreve.ss09 = -9;
 Icaron.ss05 = -9;
+Icaron.ss09 = -9;
 Icircumflex.ss05 = -9;
+Icircumflex.ss09 = -9;
 Idblgrave.ss05 = -9;
+Idblgrave.ss09 = -9;
 Idieresis.ss05 = -9;
+Idieresis.ss09 = -9;
 Idieresisacute.ss05 = -9;
+Idieresisacute.ss09 = -9;
 Idotaccent.ss05 = -9;
+Idotaccent.ss09 = -9;
 Idotbelow.ss05 = -9;
+Idotbelow.ss09 = -9;
 Igrave.ss05 = -9;
+Igrave.ss09 = -9;
 Ihookabove.ss05 = -9;
+Ihookabove.ss09 = -9;
 Iinvertedbreve.ss05 = -9;
+Iinvertedbreve.ss09 = -9;
 Imacron.ss05 = -9;
+Imacron.ss09 = -9;
 Iogonek.ss05 = -9;
+Iogonek.ss09 = -9;
 Itilde.ss05 = -9;
+Itilde.ss09 = -9;
 Itildebelow.ss05 = -9;
+Itildebelow.ss09 = -9;
 Z = -15;
 Zacute = -15;
 Zcaron = -15;
@@ -621906,23 +627012,41 @@ Eng.small.ss01 = -19;
 Eng.small.ss02 = -19;
 Eng.small.ss03 = -19;
 I.ss05 = -20;
+I.ss09 = -20;
 IJ.ss05 = -13;
+IJ.ss09 = -13;
 Iacute.ss05 = -13;
+Iacute.ss09 = -13;
 Ibreve.ss05 = -13;
+Ibreve.ss09 = -13;
 Icaron.ss05 = -13;
+Icaron.ss09 = -13;
 Icircumflex.ss05 = -13;
+Icircumflex.ss09 = -13;
 Idblgrave.ss05 = -13;
+Idblgrave.ss09 = -13;
 Idieresis.ss05 = -13;
+Idieresis.ss09 = -13;
 Idieresisacute.ss05 = -13;
+Idieresisacute.ss09 = -13;
 Idotaccent.ss05 = -13;
+Idotaccent.ss09 = -13;
 Idotbelow.ss05 = -13;
+Idotbelow.ss09 = -13;
 Igrave.ss05 = -13;
+Igrave.ss09 = -13;
 Ihookabove.ss05 = -13;
+Ihookabove.ss09 = -13;
 Iinvertedbreve.ss05 = -13;
+Iinvertedbreve.ss09 = -13;
 Imacron.ss05 = -13;
+Imacron.ss09 = -13;
 Iogonek.ss05 = -13;
+Iogonek.ss09 = -13;
 Itilde.ss05 = -13;
+Itilde.ss09 = -13;
 Itildebelow.ss05 = -13;
+Itildebelow.ss09 = -13;
 Z = -20;
 Zacute = -20;
 Zcaron = -20;
@@ -621974,23 +627098,41 @@ Eng.small.ss01 = -27;
 Eng.small.ss02 = -28;
 Eng.small.ss03 = -20;
 I.ss05 = -49;
+I.ss09 = -49;
 IJ.ss05 = -28;
+IJ.ss09 = -28;
 Iacute.ss05 = -28;
+Iacute.ss09 = -28;
 Ibreve.ss05 = -28;
+Ibreve.ss09 = -28;
 Icaron.ss05 = -28;
+Icaron.ss09 = -28;
 Icircumflex.ss05 = -28;
+Icircumflex.ss09 = -28;
 Idblgrave.ss05 = -28;
+Idblgrave.ss09 = -28;
 Idieresis.ss05 = -28;
+Idieresis.ss09 = -28;
 Idieresisacute.ss05 = -28;
+Idieresisacute.ss09 = -28;
 Idotaccent.ss05 = -28;
+Idotaccent.ss09 = -28;
 Idotbelow.ss05 = -28;
+Idotbelow.ss09 = -28;
 Igrave.ss05 = -28;
+Igrave.ss09 = -28;
 Ihookabove.ss05 = -28;
+Ihookabove.ss09 = -28;
 Iinvertedbreve.ss05 = -28;
+Iinvertedbreve.ss09 = -28;
 Imacron.ss05 = -28;
+Imacron.ss09 = -28;
 Iogonek.ss05 = -28;
+Iogonek.ss09 = -28;
 Itilde.ss05 = -28;
+Itilde.ss09 = -28;
 Itildebelow.ss05 = -28;
+Itildebelow.ss09 = -28;
 Z = -49;
 Zacute = -49;
 Zcaron = -49;
@@ -622323,23 +627465,41 @@ Eng.small.ss01 = -28;
 Eng.small.ss02 = -28;
 Eng.small.ss03 = -14;
 I.ss05 = -60;
+I.ss09 = -60;
 IJ.ss05 = -32;
+IJ.ss09 = -32;
 Iacute.ss05 = -32;
+Iacute.ss09 = -32;
 Ibreve.ss05 = -32;
+Ibreve.ss09 = -32;
 Icaron.ss05 = -32;
+Icaron.ss09 = -32;
 Icircumflex.ss05 = -32;
+Icircumflex.ss09 = -32;
 Idblgrave.ss05 = -32;
+Idblgrave.ss09 = -32;
 Idieresis.ss05 = -32;
+Idieresis.ss09 = -32;
 Idieresisacute.ss05 = -32;
+Idieresisacute.ss09 = -32;
 Idotaccent.ss05 = -32;
+Idotaccent.ss09 = -32;
 Idotbelow.ss05 = -32;
+Idotbelow.ss09 = -32;
 Igrave.ss05 = -32;
+Igrave.ss09 = -32;
 Ihookabove.ss05 = -32;
+Ihookabove.ss09 = -32;
 Iinvertedbreve.ss05 = -32;
+Iinvertedbreve.ss09 = -32;
 Imacron.ss05 = -32;
+Imacron.ss09 = -32;
 Iogonek.ss05 = -32;
+Iogonek.ss09 = -32;
 Itilde.ss05 = -32;
+Itilde.ss09 = -32;
 Itildebelow.ss05 = -32;
+Itildebelow.ss09 = -32;
 Z = -60;
 Zacute = -60;
 Zcaron = -60;
@@ -622380,23 +627540,41 @@ Eng.small.ss01 = -24;
 Eng.small.ss02 = -25;
 Eng.small.ss03 = -14;
 I.ss05 = -18;
+I.ss09 = -18;
 IJ.ss05 = -11;
+IJ.ss09 = -11;
 Iacute.ss05 = -11;
+Iacute.ss09 = -11;
 Ibreve.ss05 = -11;
+Ibreve.ss09 = -11;
 Icaron.ss05 = -11;
+Icaron.ss09 = -11;
 Icircumflex.ss05 = -11;
+Icircumflex.ss09 = -11;
 Idblgrave.ss05 = -11;
+Idblgrave.ss09 = -11;
 Idieresis.ss05 = -11;
+Idieresis.ss09 = -11;
 Idieresisacute.ss05 = -11;
+Idieresisacute.ss09 = -11;
 Idotaccent.ss05 = -11;
+Idotaccent.ss09 = -11;
 Idotbelow.ss05 = -11;
+Idotbelow.ss09 = -11;
 Igrave.ss05 = -11;
+Igrave.ss09 = -11;
 Ihookabove.ss05 = -11;
+Ihookabove.ss09 = -11;
 Iinvertedbreve.ss05 = -11;
+Iinvertedbreve.ss09 = -11;
 Imacron.ss05 = -11;
+Imacron.ss09 = -11;
 Iogonek.ss05 = -11;
+Iogonek.ss09 = -11;
 Itilde.ss05 = -11;
+Itilde.ss09 = -11;
 Itildebelow.ss05 = -11;
+Itildebelow.ss09 = -11;
 Z = -18;
 Zacute = -18;
 Zcaron = -18;
@@ -622448,23 +627626,41 @@ Eng.small.ss01 = -13;
 Eng.small.ss02 = -13;
 Eng.small.ss03 = -18;
 I.ss05 = -21;
+I.ss09 = -21;
 IJ.ss05 = -13;
+IJ.ss09 = -13;
 Iacute.ss05 = -13;
+Iacute.ss09 = -13;
 Ibreve.ss05 = -13;
+Ibreve.ss09 = -13;
 Icaron.ss05 = -13;
+Icaron.ss09 = -13;
 Icircumflex.ss05 = -13;
+Icircumflex.ss09 = -13;
 Idblgrave.ss05 = -13;
+Idblgrave.ss09 = -13;
 Idieresis.ss05 = -13;
+Idieresis.ss09 = -13;
 Idieresisacute.ss05 = -13;
+Idieresisacute.ss09 = -13;
 Idotaccent.ss05 = -13;
+Idotaccent.ss09 = -13;
 Idotbelow.ss05 = -13;
+Idotbelow.ss09 = -13;
 Igrave.ss05 = -13;
+Igrave.ss09 = -13;
 Ihookabove.ss05 = -13;
+Ihookabove.ss09 = -13;
 Iinvertedbreve.ss05 = -13;
+Iinvertedbreve.ss09 = -13;
 Imacron.ss05 = -13;
+Imacron.ss09 = -13;
 Iogonek.ss05 = -13;
+Iogonek.ss09 = -13;
 Itilde.ss05 = -13;
+Itilde.ss09 = -13;
 Itildebelow.ss05 = -13;
+Itildebelow.ss09 = -13;
 Z = -21;
 Zacute = -21;
 Zcaron = -21;
@@ -622533,23 +627729,41 @@ Eng.small.ss01 = -32;
 Eng.small.ss02 = -33;
 Eng.small.ss03 = -19;
 I.ss05 = -58;
+I.ss09 = -58;
 IJ.ss05 = -34;
+IJ.ss09 = -34;
 Iacute.ss05 = -34;
+Iacute.ss09 = -34;
 Ibreve.ss05 = -34;
+Ibreve.ss09 = -34;
 Icaron.ss05 = -34;
+Icaron.ss09 = -34;
 Icircumflex.ss05 = -34;
+Icircumflex.ss09 = -34;
 Idblgrave.ss05 = -34;
+Idblgrave.ss09 = -34;
 Idieresis.ss05 = -34;
+Idieresis.ss09 = -34;
 Idieresisacute.ss05 = -34;
+Idieresisacute.ss09 = -34;
 Idotaccent.ss05 = -34;
+Idotaccent.ss09 = -34;
 Idotbelow.ss05 = -34;
+Idotbelow.ss09 = -34;
 Igrave.ss05 = -34;
+Igrave.ss09 = -34;
 Ihookabove.ss05 = -34;
+Ihookabove.ss09 = -34;
 Iinvertedbreve.ss05 = -34;
+Iinvertedbreve.ss09 = -34;
 Imacron.ss05 = -34;
+Imacron.ss09 = -34;
 Iogonek.ss05 = -34;
+Iogonek.ss09 = -34;
 Itilde.ss05 = -34;
+Itilde.ss09 = -34;
 Itildebelow.ss05 = -34;
+Itildebelow.ss09 = -34;
 Z = -58;
 Zacute = -58;
 Zcaron = -58;
@@ -622592,23 +627806,41 @@ Eng.small.ss01 = -24;
 Eng.small.ss02 = -24;
 Eng.small.ss03 = -10;
 I.ss05 = -46;
+I.ss09 = -46;
 IJ.ss05 = -29;
+IJ.ss09 = -29;
 Iacute.ss05 = -29;
+Iacute.ss09 = -29;
 Ibreve.ss05 = -29;
+Ibreve.ss09 = -29;
 Icaron.ss05 = -29;
+Icaron.ss09 = -29;
 Icircumflex.ss05 = -29;
+Icircumflex.ss09 = -29;
 Idblgrave.ss05 = -29;
+Idblgrave.ss09 = -29;
 Idieresis.ss05 = -29;
+Idieresis.ss09 = -29;
 Idieresisacute.ss05 = -29;
+Idieresisacute.ss09 = -29;
 Idotaccent.ss05 = -29;
+Idotaccent.ss09 = -29;
 Idotbelow.ss05 = -29;
+Idotbelow.ss09 = -29;
 Igrave.ss05 = -29;
+Igrave.ss09 = -29;
 Ihookabove.ss05 = -29;
+Ihookabove.ss09 = -29;
 Iinvertedbreve.ss05 = -29;
+Iinvertedbreve.ss09 = -29;
 Imacron.ss05 = -29;
+Imacron.ss09 = -29;
 Iogonek.ss05 = -29;
+Iogonek.ss09 = -29;
 Itilde.ss05 = -29;
+Itilde.ss09 = -29;
 Itildebelow.ss05 = -29;
+Itildebelow.ss09 = -29;
 Z = -46;
 Zacute = -46;
 Zcaron = -46;
@@ -622676,23 +627908,41 @@ Eng.small.ss01 = -30;
 Eng.small.ss02 = -30;
 Eng.small.ss03 = -18;
 I.ss05 = -55;
+I.ss09 = -55;
 IJ.ss05 = -34;
+IJ.ss09 = -34;
 Iacute.ss05 = -34;
+Iacute.ss09 = -34;
 Ibreve.ss05 = -34;
+Ibreve.ss09 = -34;
 Icaron.ss05 = -34;
+Icaron.ss09 = -34;
 Icircumflex.ss05 = -34;
+Icircumflex.ss09 = -34;
 Idblgrave.ss05 = -34;
+Idblgrave.ss09 = -34;
 Idieresis.ss05 = -34;
+Idieresis.ss09 = -34;
 Idieresisacute.ss05 = -34;
+Idieresisacute.ss09 = -34;
 Idotaccent.ss05 = -34;
+Idotaccent.ss09 = -34;
 Idotbelow.ss05 = -34;
+Idotbelow.ss09 = -34;
 Igrave.ss05 = -34;
+Igrave.ss09 = -34;
 Ihookabove.ss05 = -34;
+Ihookabove.ss09 = -34;
 Iinvertedbreve.ss05 = -34;
+Iinvertedbreve.ss09 = -34;
 Imacron.ss05 = -34;
+Imacron.ss09 = -34;
 Iogonek.ss05 = -34;
+Iogonek.ss09 = -34;
 Itilde.ss05 = -34;
+Itilde.ss09 = -34;
 Itildebelow.ss05 = -34;
+Itildebelow.ss09 = -34;
 Z = -55;
 Zacute = -55;
 Zcaron = -55;
@@ -626070,6 +631320,41 @@ jcircumflex = 14;
 ocircumflexgrave = -31;
 yogh = -54;
 };
+I.ss09 = {
+"@MMK_R__KERN_O_2ND" = -33;
+"@MMK_R__KERN_d_2ND" = -42;
+"@MMK_R__KERN_f_2ND" = -48;
+"@MMK_R__KERN_g" = -24;
+"@MMK_R__KERN_g.alt" = -45;
+"@MMK_R__KERN_n_2ND" = -28;
+"@MMK_R__KERN_o_2ND" = -48;
+"@MMK_R__KERN_s_2ND" = -16;
+"@MMK_R__KERN_schwa_2ND" = -31;
+"@MMK_R__KERN_t_2ND" = -51;
+"@MMK_R__KERN_u_2ND" = -46;
+"@MMK_R__KERN_v" = -62;
+"@MMK_R__KERN_w" = -52;
+"@MMK_R__KERN_y" = -61;
+acircumflexgrave = 28;
+ecircumflexgrave = -23;
+eopen = -26;
+eth = -44;
+ezhcaron = -54;
+germandbls = -24;
+hbar = 4;
+iacute = -13;
+ibreve = 20;
+icaron = 46;
+icircumflex = 9;
+idieresis = 27;
+idotless = -28;
+igrave = 34;
+imacron = 10;
+itilde = 17;
+jcircumflex = 14;
+ocircumflexgrave = -31;
+yogh = -54;
+};
 IJ = {
 acircumflexgrave.ss09 = -31;
 l.ss09 = -18;
@@ -626087,6 +631372,48 @@ llinebelow.ss09 = -18;
 lslash.ss09 = -18;
 };
 IJ.ss05 = {
+"@MMK_R__KERN_A" = -6;
+"@MMK_R__KERN_AE_2ND" = -13;
+"@MMK_R__KERN_J_2ND" = -22;
+"@MMK_R__KERN_a_2ND" = -22;
+"@MMK_R__KERN_d_2ND" = -20;
+"@MMK_R__KERN_f_2ND" = -10;
+"@MMK_R__KERN_g" = -20;
+"@MMK_R__KERN_g.alt" = -18;
+"@MMK_R__KERN_h_2ND" = -9;
+"@MMK_R__KERN_i_2ND" = -9;
+"@MMK_R__KERN_n_2ND" = -8;
+"@MMK_R__KERN_o_2ND" = -20;
+"@MMK_R__KERN_s_2ND" = -23;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -11;
+"@MMK_R__KERN_u_2ND" = -12;
+"@MMK_R__KERN_v" = -9;
+"@MMK_R__KERN_x" = -12;
+"@MMK_R__KERN_y" = -9;
+"@MMK_R__KERN_z_2ND" = -17;
+eopen = -20;
+eth = -21;
+ezhcaron = -5;
+ij.ss06 = -13;
+l = -9;
+l.ss05 = -9;
+lacute = -9;
+lbar = -9;
+lcaron = -9;
+lcircumflexbelow = -9;
+lcommaaccent = -9;
+ldot = -9;
+ldotbelow = -9;
+ldotbelowmacron = -9;
+ldoublebar = -9;
+lj = -9;
+llinebelow = -9;
+lslash = -9;
+oopen = -19;
+yogh = -5;
+};
+IJ.ss09 = {
 "@MMK_R__KERN_A" = -6;
 "@MMK_R__KERN_AE_2ND" = -13;
 "@MMK_R__KERN_J_2ND" = -22;
@@ -626165,6 +631492,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Iacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Ibreve = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626181,6 +631530,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Ibreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Ibreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626239,6 +631610,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Icaron.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Icircumflex = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626255,6 +631648,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Icircumflex.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Icircumflex.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626313,6 +631728,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Idblgrave.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Idieresis = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626329,6 +631766,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Idieresis.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Idieresis.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626387,6 +631846,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Idieresisacute.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Idotaccent = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626403,6 +631884,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Idotaccent.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Idotaccent.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626461,6 +631964,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Idotbelow.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Igrave = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626477,6 +632002,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Igrave.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Igrave.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626535,6 +632082,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Ihookabove.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Iinvertedbreve = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626551,6 +632120,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Iinvertedbreve.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Iinvertedbreve.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626638,6 +632229,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Imacron.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Iogonek = {
 j = -1;
 l.ss09 = -15;
@@ -626655,6 +632268,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Iogonek.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Iogonek.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -626761,6 +632396,28 @@ germandbls = -13;
 idotless = -16;
 yogh = -31;
 };
+Itilde.ss09 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
 Itildebelow = {
 l.ss09 = -15;
 lacute.ss09 = -15;
@@ -626777,6 +632434,28 @@ llinebelow.ss09 = -15;
 lslash.ss09 = -15;
 };
 Itildebelow.ss05 = {
+"@MMK_R__KERN_O_2ND" = -17;
+"@MMK_R__KERN_d_2ND" = -24;
+"@MMK_R__KERN_f_2ND" = -21;
+"@MMK_R__KERN_g" = -10;
+"@MMK_R__KERN_g.alt" = -25;
+"@MMK_R__KERN_n_2ND" = -16;
+"@MMK_R__KERN_o_2ND" = -28;
+"@MMK_R__KERN_s_2ND" = -7;
+"@MMK_R__KERN_schwa_2ND" = -17;
+"@MMK_R__KERN_t_2ND" = -21;
+"@MMK_R__KERN_u_2ND" = -28;
+"@MMK_R__KERN_v" = -34;
+"@MMK_R__KERN_w" = -29;
+"@MMK_R__KERN_y" = -33;
+eopen = -15;
+eth = -27;
+ezhcaron = -31;
+germandbls = -13;
+idotless = -16;
+yogh = -31;
+};
+Itildebelow.ss09 = {
 "@MMK_R__KERN_O_2ND" = -17;
 "@MMK_R__KERN_d_2ND" = -24;
 "@MMK_R__KERN_f_2ND" = -21;
@@ -630408,23 +636087,41 @@ Thorn = {
 "@MMK_R__KERN_x" = -7;
 "@MMK_R__KERN_z_2ND" = -4;
 I.ss05 = -46;
+I.ss09 = -46;
 IJ.ss05 = -29;
+IJ.ss09 = -29;
 Iacute.ss05 = -29;
+Iacute.ss09 = -29;
 Ibreve.ss05 = -29;
+Ibreve.ss09 = -29;
 Icaron.ss05 = -29;
+Icaron.ss09 = -29;
 Icircumflex.ss05 = -29;
+Icircumflex.ss09 = -29;
 Idblgrave.ss05 = -29;
+Idblgrave.ss09 = -29;
 Idieresis.ss05 = -29;
+Idieresis.ss09 = -29;
 Idieresisacute.ss05 = -29;
+Idieresisacute.ss09 = -29;
 Idotaccent.ss05 = -29;
+Idotaccent.ss09 = -29;
 Idotbelow.ss05 = -29;
+Idotbelow.ss09 = -29;
 Igrave.ss05 = -29;
+Igrave.ss09 = -29;
 Ihookabove.ss05 = -29;
+Ihookabove.ss09 = -29;
 Iinvertedbreve.ss05 = -29;
+Iinvertedbreve.ss09 = -29;
 Imacron.ss05 = -29;
+Imacron.ss09 = -29;
 Iogonek.ss05 = -29;
+Iogonek.ss09 = -29;
 Itilde.ss05 = -29;
+Itilde.ss09 = -29;
 Itildebelow.ss05 = -29;
+Itildebelow.ss09 = -29;
 Z = -46;
 Zacute = -46;
 Zcaron = -46;
@@ -631421,23 +637118,41 @@ Wynn = {
 "@MMK_R__KERN_x" = -8;
 "@MMK_R__KERN_z_2ND" = -16;
 I.ss05 = -34;
+I.ss09 = -34;
 IJ.ss05 = -19;
+IJ.ss09 = -19;
 Iacute.ss05 = -19;
+Iacute.ss09 = -19;
 Ibreve.ss05 = -19;
+Ibreve.ss09 = -19;
 Icaron.ss05 = -19;
+Icaron.ss09 = -19;
 Icircumflex.ss05 = -19;
+Icircumflex.ss09 = -19;
 Idblgrave.ss05 = -19;
+Idblgrave.ss09 = -19;
 Idieresis.ss05 = -19;
+Idieresis.ss09 = -19;
 Idieresisacute.ss05 = -19;
+Idieresisacute.ss09 = -19;
 Idotaccent.ss05 = -19;
+Idotaccent.ss09 = -19;
 Idotbelow.ss05 = -19;
+Idotbelow.ss09 = -19;
 Igrave.ss05 = -19;
+Igrave.ss09 = -19;
 Ihookabove.ss05 = -19;
+Ihookabove.ss09 = -19;
 Iinvertedbreve.ss05 = -19;
+Iinvertedbreve.ss09 = -19;
 Imacron.ss05 = -19;
+Imacron.ss09 = -19;
 Iogonek.ss05 = -19;
+Iogonek.ss09 = -19;
 Itilde.ss05 = -19;
+Itilde.ss09 = -19;
 Itildebelow.ss05 = -19;
+Itildebelow.ss09 = -19;
 Z = -34;
 Zacute = -34;
 Zcaron = -34;
@@ -635986,7 +641701,7 @@ oopen = -14;
 yogh = -29;
 };
 l.ss09 = {
-I.ss05 = 25;
+I.ss09 = 25;
 J = 60;
 a.ss09 = -12;
 aacute.ss09 = -12;
@@ -638703,6 +644418,7 @@ Eng.small.ss01 = -7;
 Eng.small.ss02 = -7;
 Eng.small.ss03 = -11;
 I.ss05 = -7;
+I.ss09 = -7;
 Z = -7;
 Zacute = -7;
 Zcaron = -7;
@@ -641571,8 +647287,34 @@ schwainferior = schwainferior.ss09;
 schwamod = schwamod.ss09;
 schwaretroflexhook = schwaretroflexhook.ss09;
 };
+barOverhang = {
+"0" = "0.1441858675891468";
+"1000" = "0.11507918777675831";
+"540" = "0.13205808433398494";
+"780" = "0.12127783255161881";
+};
+barredCapitalAlternates = {
+I = I.ss09;
+IJ = IJ.ss09;
+Iacute = Iacute.ss09;
+Ibreve = Ibreve.ss09;
+Icaron = Icaron.ss09;
+Icircumflex = Icircumflex.ss09;
+Idblgrave = Idblgrave.ss09;
+Idieresis = Idieresis.ss09;
+Idieresisacute = Idieresisacute.ss09;
+Idotaccent = Idotaccent.ss09;
+Idotbelow = Idotbelow.ss09;
+Igrave = Igrave.ss09;
+Ihookabove = Ihookabove.ss09;
+Iinvertedbreve = Iinvertedbreve.ss09;
+Imacron = Imacron.ss09;
+Iogonek = Iogonek.ss09;
+Itilde = Itilde.ss09;
+Itildebelow = Itildebelow.ss09;
+};
 capitalSpacingAddition = {
-I.ss05 = 40;
+I.ss09 = 40;
 J = 60;
 };
 capitalSpacingPairs = {
@@ -641588,7 +647330,7 @@ before = 0;
 };
 };
 l.ss09 = {
-I.ss05 = {
+I.ss09 = {
 after = 21;
 before = -19;
 };
@@ -641610,7 +647352,7 @@ before = 0;
 };
 };
 l.ss09 = {
-I.ss05 = {
+I.ss09 = {
 after = 27;
 before = -13;
 };
@@ -641632,7 +647374,7 @@ before = 0;
 };
 };
 l.ss09 = {
-I.ss05 = {
+I.ss09 = {
 after = 29;
 before = -11;
 };
@@ -641654,7 +647396,7 @@ before = 0;
 };
 };
 l.ss09 = {
-I.ss05 = {
+I.ss09 = {
 after = 25;
 before = -15;
 };

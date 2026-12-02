@@ -130,8 +130,9 @@ REPLACED = {'I': 'I.ss05', 'l': 'l.ss05'}
 # name prefixes it leaves alone:
 #   ss05  Lato's barred I and tailed l
 #   ss09  Lato26's revised a and e, with everything built on them; not its
-#         shorter-tailed l or its fl ligatures: the mono l is the ss05 one
-DEFAULT_SETS = {'ss05': (), 'ss09': ('l', 'f_')}
+#         shorter-tailed l or its fl ligatures: the mono l is the ss05 one;
+#         nor its short-barred I: the mono I is redrawn from the ss05 one
+DEFAULT_SETS = {'ss05': (), 'ss09': ('l', 'f_', 'I')}
 # The one set the mono offers, as (new tag, name): Lato's ss04, its
 # single-storey g. The build adds Lato's plain r to it (see add_slab).
 OPTIONS = {'ss04': ('ss01', 'Single-storey g and plain r')}

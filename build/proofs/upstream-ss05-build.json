@@ -133,7 +133,7 @@
       "lo_spacing_addition": 25,
       "capital_spacing_addition": {
         "J": 60,
-        "I.ss05": 40
+        "I.ss09": 40
       },
       "upstream_tail_spacing_addition": {
         "J": 60,
@@ -146,7 +146,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -19,
               "after": 21
             }
@@ -168,7 +168,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -15,
               "after": 25
             }
@@ -190,7 +190,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -13,
               "after": 27
             }
@@ -212,7 +212,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -11,
               "after": 29
             }
@@ -320,7 +320,7 @@
       "lo_spacing_addition": 25,
       "capital_spacing_addition": {
         "J": 60,
-        "I.ss05": 40
+        "I.ss09": 40
       },
       "upstream_tail_spacing_addition": {
         "J": 60,
@@ -333,7 +333,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -19,
               "after": 21
             }
@@ -355,7 +355,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -17,
               "after": 23
             }
@@ -377,7 +377,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -16,
               "after": 24
             }
@@ -399,7 +399,7 @@
               "before": 0,
               "after": 60
             },
-            "I.ss05": {
+            "I.ss09": {
               "before": -15,
               "after": 25
             }

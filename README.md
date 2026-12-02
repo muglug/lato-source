@@ -6,12 +6,18 @@ Default outlines, substitutions, and kerning come from upstream.
 
 Enable stylistic set **ss09** to use our revised lowercase **l, a, and e**,
 including accented and related forms. The set stands alone: it also carries
-upstream’s other ss05 alternates, including the barred capital I, and gives
-the same result whether or not ss05 is enabled with it. Upstream’s italic
+upstream’s other ss05 alternates and gives the same result whether or not
+ss05 is enabled with it. Its barred capital **I** (`I.ss09`, with accented
+forms and `IJ`) is upstream’s, with shorter bars. At Regular its bounding
+box is 2.5 times as tall as it is wide, about IBM Plex Sans Regular’s
+proportion (upstream’s is 2.29). Other weights follow Plex’s curve of bar
+overhang per cap height across weights, scaled by the same factor. The stem,
+sidebearings, kerning, and accents are unchanged; the advance width narrows by
+the trimmed length (52 font units at Regular). Upstream’s italic
 already uses ss08. Capital **J** retains its original uncapped outline. With
 ss09 enabled, the `lJ` pair gains **60 font units** (0.03 em) and barred `lI`
 gains **40 font units** (0.02 em) of spacing, across upright and italic
-weights. Individual glyph advances remain unchanged. `fl` shapes as `f` +
+weights. Other glyph advances remain unchanged. `fl` shapes as `f` +
 `l.ss09` and `ffl` as `ff` + `l.ss09`; default ligatures and `ffi` remain
 unchanged.
 

@@ -1,21 +1,21 @@
-@font-face{font-family:Lato26;src:url('assets/lato26-hairline.ttf?v=c5112ea09b38') format('truetype');font-weight:100;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-thin.ttf?v=c04209b1081a') format('truetype');font-weight:200;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-light.ttf?v=c5705d7534d5') format('truetype');font-weight:300;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-regular.ttf?v=0eb32f3b764e') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-medium.ttf?v=51a9cd1ba4df') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-semibold.ttf?v=ba11100e4979') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-bold.ttf?v=d8382c4f3640') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-heavy.ttf?v=5b8d004c1f57') format('truetype');font-weight:800;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-black.ttf?v=21aa6c38b646') format('truetype');font-weight:900;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-hairlineitalic.ttf?v=58616eb8e0f6') format('truetype');font-weight:100;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-thinitalic.ttf?v=af4f95019118') format('truetype');font-weight:200;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-lightitalic.ttf?v=b310b0036d53') format('truetype');font-weight:300;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-italic.ttf?v=a2ff4ca3006c') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-mediumitalic.ttf?v=c8bb2b0c6f05') format('truetype');font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-semibolditalic.ttf?v=0228743e688d') format('truetype');font-weight:600;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-bolditalic.ttf?v=14e1eb2e9153') format('truetype');font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-heavyitalic.ttf?v=b50237bb1f02') format('truetype');font-weight:800;font-style:italic;font-display:swap}
-@font-face{font-family:Lato26;src:url('assets/lato26-blackitalic.ttf?v=11ba5481f0eb') format('truetype');font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-hairline.ttf?v=cc0d8c7a4a65') format('truetype');font-weight:100;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-thin.ttf?v=1a36e94253e7') format('truetype');font-weight:200;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-light.ttf?v=03b0850d050f') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-regular.ttf?v=dfd011854d1a') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-medium.ttf?v=8df5647a4150') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-semibold.ttf?v=732043b783e0') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-bold.ttf?v=6123c41bcf9c') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-heavy.ttf?v=81d324a5b4a2') format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-black.ttf?v=cfe92dd5c04c') format('truetype');font-weight:900;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-hairlineitalic.ttf?v=1a726cf46c5e') format('truetype');font-weight:100;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-thinitalic.ttf?v=ff0977d3af53') format('truetype');font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-lightitalic.ttf?v=5d25f0c3b28e') format('truetype');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-italic.ttf?v=bd190d04f4bb') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-mediumitalic.ttf?v=b23252053e14') format('truetype');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-semibolditalic.ttf?v=2d099b1264d8') format('truetype');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-bolditalic.ttf?v=adb84a1746fb') format('truetype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-heavyitalic.ttf?v=066d70e9eb34') format('truetype');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:Lato26;src:url('assets/lato26-blackitalic.ttf?v=2f53fef8eb81') format('truetype');font-weight:900;font-style:italic;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#3a073b;color:#1d1c1d;font:15px/1.4667 Lato26,sans-serif;font-synthesis:none;font-feature-settings:"ss09" 1}
 .app{height:100dvh;min-height:0;display:grid;grid-template-columns:70px 263px minmax(0,1fr);grid-template-rows:39px minmax(0,1fr);padding:0 5px 5px 0;overflow:hidden}

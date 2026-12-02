@@ -7,12 +7,13 @@
       "alternate_glyphs": 117,
       "capital_spacing_addition": {
         "J": 60,
-        "I.ss05": 40
+        "I.ss09": 40
       },
       "capital_spacing_pairs": [
         "l.ss09 J",
-        "l.ss09 I.ss05"
+        "l.ss09 I.ss09"
       ],
+      "barred_capital_alternates": 18,
       "upstream_tail_spacing_addition": {
         "J": 60,
         "I.ss05": 40
@@ -113,12 +114,13 @@
       "alternate_glyphs": 82,
       "capital_spacing_addition": {
         "J": 60,
-        "I.ss05": 40
+        "I.ss09": 40
       },
       "capital_spacing_pairs": [
         "l.ss09 J",
-        "l.ss09 I.ss05"
+        "l.ss09 I.ss09"
       ],
+      "barred_capital_alternates": 18,
       "upstream_tail_spacing_addition": {
         "J": 60,
         "I.ss05": 40
