@@ -43,7 +43,16 @@ HINT_OPTIONS = ('--no-info', '--ttfa-table', '--stem-width-mode=qsq', '--fallbac
 # trimmed length, keeping upstream's sidebearings.
 I_ASPECT_REGULAR = 2.5
 PLEX_I_OVERHANG = {0: 107/698, 540: 98/698, 780: 90/698, 1000: 85.4/698}
-GLYPHS_HINT_OPTIONS = ' '.join(option for option in HINT_OPTIONS if option != '--ttfa-table')
+# Upstream's upright b is up to 1 unit narrower than p (Hairline 0, Black 1),
+# and p's accented forms were built at b's width. With glyph origins snapped to
+# whole pixels, as in TextEdit and iOS, that unit decides where the next letter
+# lands: at 40 ppem b is 22.98 px wide and drops a pixel, so "blog" spaces
+# differently from "plog". These glyphs take p's advance at every master;
+# outlines and kerning are unchanged.
+B_TAKES_P_ADVANCE = ('b', 'btopbar', 'bdotaccent', 'bdotbelow', 'blinebelow', 'bmiddletilde',
+                     'bpalatalhook', 'f_b', 'f_f_b', 'pacute', 'pdotaccent', 'pstroke',
+                     'pmiddletilde', 'ertick-cy')
+GLYPHS_HINT_OPTIONS =' '.join(option for option in HINT_OPTIONS if option != '--ttfa-table')
 export = importlib.import_module('11_export_editable_glyphs')
 build = importlib.import_module('07_build_revised_lato')
 
@@ -343,6 +352,19 @@ def designspace(font):
     return ds
 
 
+def match_b_to_p(font):
+    """Widen the upright b family by p's extra advance; return the additions per master."""
+    added = {}
+    for master in font.masters:
+        extra = round(font.glyphs['p'].layers[master.id].width-font.glyphs['b'].layers[master.id].width, 2)
+        added[master.name] = extra
+        for name in B_TAKES_P_ADVANCE:
+            layer = font.glyphs[name].layers[master.id]
+            layer.width = float(round(layer.width+extra, 2))
+    font.userData['Lato26.bTakesPAdvance'] = {'glyphs': list(B_TAKES_P_ADVANCE), 'added': added}
+    return added
+
+
 def add_capital_spacing(font):
     pairs = {}
     for master in font.masters:
@@ -616,6 +638,7 @@ def main():
         baseline = copy.deepcopy(font)
         mapping, pairs = add_alternates(font, donor, style)
         capital_pairs = add_capital_spacing(font)
+        b_advance = match_b_to_p(font) if style == 'Upr' else None
         suffix = 'Italic' if style == 'Ita' else 'Upright'
         path = ROOT/f'sources/Lato26-{suffix}.glyphs'
         font.save(path)
@@ -624,7 +647,8 @@ def main():
                                     'lo_spacing_addition':LO_SPACING,
                                     'capital_spacing_addition':CAPITAL_SPACING,
                                     'upstream_tail_spacing_addition':UPSTREAM_TAIL_SPACING,
-                                    'capital_spacing_pairs':capital_pairs}
+                                    'capital_spacing_pairs':capital_pairs,
+                                    'b_takes_p_advance':b_advance}
         print(path, len(mapping), 'alternates;', pairs, 'pair overrides', flush=True)
         if args.sources_only:
             continue

@@ -360,6 +360,13 @@ records provenance, hashes, settings, validations, and coverage measurements.
 The same prepared Smeartype checkout is required; use `--smeartype-dir PATH`
 to override `.cache/smeartype`.
 
+One default metric departs from upstream: the upright `b`, its accented forms,
+`f_b`/`f_f_b`, and `p`'s accented forms take `p`'s advance at every master
+(+1 unit at Black, +0.78 Bold, +0.54 Regular, 0 Hairline; outlines and kerning
+unchanged). Renderers that snap each glyph to a whole pixel, such as TextEdit
+and iOS, otherwise drop the l in "blog" a pixel closer to the b than in "plog"
+at some sizes, for example 20 pt on Retina, where Black's b is 22.98 px wide.
+
 The build reads the pinned upstream and Lato26 design commits from Git history,
 so use a full clone. Dependencies: fontTools, glyphsLib, fontmake, ufoLib2,
 NumPy, openstep-plist, typing_extensions, Brotli, uharfbuzz, and

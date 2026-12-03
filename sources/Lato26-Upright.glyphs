@@ -12798,7 +12798,7 @@ nodes = (
 );
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -12871,7 +12871,7 @@ nodes = (
 );
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -12944,7 +12944,7 @@ nodes = (
 );
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 98;
@@ -16289,7 +16289,7 @@ pos = (707.08,0);
 ref = b;
 }
 );
-width = 1827.56;
+width = 1828.1;
 },
 {
 layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
@@ -16337,7 +16337,7 @@ pos = (731.56,0);
 ref = b;
 }
 );
-width = 1866.92;
+width = 1867.7;
 },
 {
 layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
@@ -16385,7 +16385,7 @@ pos = (754,0);
 ref = b;
 }
 );
-width = 1903;
+width = 1904;
 }
 );
 },
@@ -16534,7 +16534,7 @@ pos = (1337.04,0);
 ref = b;
 }
 );
-width = 2457.52;
+width = 2458.06;
 },
 {
 layerId = "6A4071E9-7126-50E7-AD2F-DC8A86F84452";
@@ -16605,7 +16605,7 @@ pos = (1379.28,0);
 ref = b;
 }
 );
-width = 2514.64;
+width = 2515.42;
 },
 {
 layerId = "731DD0F1-55B7-5E75-822A-6A788A58CACD";
@@ -16676,7 +16676,7 @@ pos = (1418,0);
 ref = b;
 }
 );
-width = 2567;
+width = 2568;
 }
 );
 },
@@ -131080,7 +131080,7 @@ nodes = (
 );
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -131154,7 +131154,7 @@ nodes = (
 );
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -131228,7 +131228,7 @@ nodes = (
 );
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 387;
@@ -309220,7 +309220,7 @@ ref = tilde;
 scale = (1.144,1.021);
 }
 );
-width = 1119.94;
+width = 1120.48;
 },
 {
 anchors = (
@@ -309251,7 +309251,7 @@ ref = tilde;
 scale = (1.208,1.03);
 }
 );
-width = 1134.58;
+width = 1135.36;
 },
 {
 anchors = (
@@ -309282,7 +309282,7 @@ ref = tilde;
 scale = (1.267,1.038);
 }
 );
-width = 1148;
+width = 1149;
 }
 );
 unicode = 7532;
@@ -311941,7 +311941,7 @@ ref = tilde;
 scale = (1.144,1.021);
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -311967,7 +311967,7 @@ ref = tilde;
 scale = (1.208,1.03);
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -311993,7 +311993,7 @@ ref = tilde;
 scale = (1.267,1.038);
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7537;
@@ -375873,7 +375873,7 @@ pos = (228.98,0);
 ref = dotaccent;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -375902,7 +375902,7 @@ pos = (261.86,0);
 ref = dotaccent;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -375931,7 +375931,7 @@ pos = (292,0);
 ref = dotaccent;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7683;
@@ -375997,7 +375997,7 @@ pos = (163.4,0);
 ref = _dotbelow;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -376026,7 +376026,7 @@ pos = (177.8,0);
 ref = _dotbelow;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -376055,7 +376055,7 @@ pos = (191,0);
 ref = _dotbelow;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7685;
@@ -376121,7 +376121,7 @@ pos = (163.4,0);
 ref = macronlowmod;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -376150,7 +376150,7 @@ pos = (177.8,0);
 ref = macronlowmod;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -376179,7 +376179,7 @@ pos = (191,0);
 ref = macronlowmod;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7687;
@@ -376243,7 +376243,7 @@ pos = (491.42,0);
 ref = _palatalhook;
 }
 );
-width = 1122.02;
+width = 1122.56;
 },
 {
 anchors = (
@@ -376272,7 +376272,7 @@ pos = (484.94,0);
 ref = _palatalhook;
 }
 );
-width = 1137.14;
+width = 1137.92;
 },
 {
 anchors = (
@@ -376301,7 +376301,7 @@ pos = (479,0);
 ref = _palatalhook;
 }
 );
-width = 1151;
+width = 1152;
 }
 );
 unicode = 7552;
@@ -401805,7 +401805,7 @@ pos = (63.1,0);
 ref = acute;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -401834,7 +401834,7 @@ pos = (54.7,0);
 ref = acute;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -401863,7 +401863,7 @@ pos = (47,0);
 ref = acute;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7765;
@@ -401929,7 +401929,7 @@ pos = (152.9,0);
 ref = dotaccent;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -401958,7 +401958,7 @@ pos = (161.3,0);
 ref = dotaccent;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -401987,7 +401987,7 @@ pos = (169,0);
 ref = dotaccent;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7767;
@@ -402043,7 +402043,7 @@ pos = (-33.96,-644.72);
 ref = _stroke;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -402068,7 +402068,7 @@ pos = (-27.72,-625.04);
 ref = _stroke;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -402093,7 +402093,7 @@ pos = (-22,-607);
 ref = _stroke;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 7549;
@@ -402257,7 +402257,7 @@ pos = (380.16,-482);
 ref = _tickmarkcyr;
 }
 );
-width = 1120.48;
+width = 1121.02;
 },
 {
 anchors = (
@@ -402282,7 +402282,7 @@ pos = (369.12,-458);
 ref = _tickmarkcyr;
 }
 );
-width = 1135.36;
+width = 1136.14;
 },
 {
 anchors = (
@@ -402307,7 +402307,7 @@ pos = (359,-436);
 ref = _tickmarkcyr;
 }
 );
-width = 1149;
+width = 1150;
 }
 );
 unicode = 1167;
@@ -647163,6 +647163,30 @@ stems = (
 );
 unitsPerEm = 2000;
 userData = {
+Lato26.bTakesPAdvance = {
+added = {
+Black = 1;
+Bold = 0.78;
+Hairline = 0;
+Regular = 0.54;
+};
+glyphs = (
+b,
+btopbar,
+bdotaccent,
+bdotbelow,
+blinebelow,
+bmiddletilde,
+bpalatalhook,
+f_b,
+f_f_b,
+pacute,
+pdotaccent,
+pstroke,
+pmiddletilde,
+"ertick-cy"
+);
+};
 Lato26.compatibleOutlineFallbacks = (
 f_f_i,
 commaaccentcomb

@@ -97,11 +97,20 @@ def main(styles=("Upr", "Ita")):
                 if name != 'I':
                     assert not a.paths and not b.paths, (style, alt)
         unchanged = set(original.getGlyphOrder())-set(mapping.values())-set(capitals.values())
+        widened = set(build.B_TAKES_P_ADVANCE) if style == 'Upr' else set()
+        assert widened <= unchanged
         for weight in sorted(set(range(100,901,100)) | {250,550,850}):
             a = instantiateVariableFont(current,{'wght':weight},inplace=False)
             b = instantiateVariableFont(original,{'wght':weight},inplace=False)
             for name in unchanged:
-                assert a['hmtx'][name] == b['hmtx'][name], (style,weight,name,'metrics')
+                if name in widened:
+                    # Same outline and left side bearing; advance gains p's extra width over b.
+                    extra = b['hmtx']['p'][0]-b['hmtx']['b'][0]
+                    assert a['hmtx'][name][1] == b['hmtx'][name][1], (style,weight,name,'lsb')
+                    assert abs(a['hmtx'][name][0]-b['hmtx'][name][0]-extra) <= 1, (style,weight,name,'advance')
+                    assert a['hmtx']['b'][0] == a['hmtx']['p'][0], (style,weight,'b and p advances')
+                else:
+                    assert a['hmtx'][name] == b['hmtx'][name], (style,weight,name,'metrics')
                 ga,gb=a['glyf'][name],b['glyf'][name]
                 assert ga.getCoordinates(a['glyf']) == gb.getCoordinates(b['glyf']), (style,weight,name,'outline')
             if weight % 100 == 0:
@@ -134,7 +143,15 @@ def main(styles=("Upr", "Ita")):
         texts.append(''.join(chr(c) for c in sorted(original.getBestCmap())))
         for weight in range(100,901,50):
             for text in texts:
-                assert shape(path,text,weight) == shape(base_path,text,weight), (style,weight,'default shaping')
+                # Default shaping matches upstream, except that the b family gains p's extra advance.
+                extra = shape(base_path,'p',weight)[0][1]-shape(base_path,'b',weight)[0][1]
+                got, want = shape(path,text,weight), shape(base_path,text,weight)
+                assert len(got) == len(want), (style,weight,'default shaping')
+                for g, w in zip(got, want):
+                    if g[0] in widened:
+                        assert g[0] == w[0] and g[2:] == w[2:] and abs(g[1]-w[1]-extra) <= 1, (style,weight,g,w)
+                    else:
+                        assert g == w, (style,weight,'default shaping',g,w)
                 # ss05 keeps upstream's glyphs; only spacing after its tailed l changes.
                 assert [item[0] for item in shape(path,text,weight,'ss05')] == [
                     item[0] for item in shape(base_path,text,weight,'ss05')], (style,weight,'ss05 glyphs')

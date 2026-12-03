@@ -228,6 +228,12 @@
             }
           }
         }
+      },
+      "b_takes_p_advance": {
+        "Hairline": 0.0,
+        "Regular": 0.54,
+        "Bold": 0.78,
+        "Black": 1.0
       }
     },
     "Ita": {
@@ -415,7 +421,8 @@
             }
           }
         }
-      }
+      },
+      "b_takes_p_advance": null
     }
   },
   "carlito": {
