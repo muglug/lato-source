@@ -367,6 +367,29 @@ unchanged). Renderers that snap each glyph to a whole pixel, such as TextEdit
 and iOS, otherwise drop the l in "blog" a pixel closer to the b than in "plog"
 at some sizes, for example 20 pt on Retina, where Black's b is 22.98 px wide.
 
+A second departure is at the Black master only. iOS labels draw every glyph on
+a whole pixel from 36 px per em up, each origin moved down from its ideal place.
+At 15 pt on a 3x screen (45 px per em, 44.44 units to the pixel) a 1150-unit `b`
+is 25.88 px wide, so the letter after a line-initial `b` or `p` sat 0.88 px to
+the left and "bl" closed up beside "lo". The letters whose advance fell just
+short of a pixel take the first advance that clears it:
+
+| Letter | Upstream | Lato26 Black | Width at 45 px per em |
+|---|---|---|---|
+| `b`, `p` | 1150 | 1156 | 26.01 px |
+| `d`, `q` | 1149 | 1156 | 26.01 px |
+| `c` | 973 | 978 | 22.01 px |
+| `z` | 932 | 934 | 21.02 px |
+
+Their accented forms that share the advance gain the same (`ccedilla`,
+`zcaron`, `ddotbelow` and so on, and the glyphs listed above for `b` and `p`);
+forms with an advance of their own, ligatures, digraphs and the Greek and
+Cyrillic lookalikes do not. Outlines, left side bearings and kerning are
+unchanged. The gain fades with the weight: about half of it at Heavy and none
+from Bold down. Italic is unchanged.
+`tools/ios-glass-title/snap_model.py` models that placement for any font, size
+and line, and lists the line-initial letters nearest a pixel edge.
+
 The build reads the pinned upstream and Lato26 design commits from Git history,
 so use a full clone. Dependencies: fontTools, glyphsLib, fontmake, ufoLib2,
 NumPy, openstep-plist, typing_extensions, Brotli, uharfbuzz, and

@@ -32,6 +32,21 @@ def shape(path, text, weight, *features):
             for g,p in zip(buf.glyph_infos,buf.glyph_positions)]
 
 
+def black_gains():
+    """Per glyph, the upright letter whose Black gain it shares (see build.BLACK_ADVANCES)."""
+    return {name: letter for letter, names in build.BLACK_FOLLOWERS.items() for name in (letter,)+names}
+
+
+def black_share(letter, weight):
+    """What a BLACK_ADVANCES letter gains at a weight: all of it at Black, nothing up to Bold."""
+    stops = [(100+i*100, design) for i, design in enumerate(build.build.WEIGHTS.values())]
+    (w0, d0), (w1, d1) = next((lo, hi) for lo, hi in zip(stops, stops[1:]) if lo[0] <= weight <= hi[0])
+    design = d0+(d1-d0)*(weight-w0)/(w1-w0)
+    bold, black = build.build.WEIGHTS['Bold'], build.build.WEIGHTS['Black']
+    upstream = shape(CACHE/'upstream-Upr.ttf', letter, 900)[0][1]
+    return max(0, design-bold)/(black-bold)*(build.BLACK_ADVANCES[letter]-upstream)
+
+
 def main(styles=("Upr", "Ita")):
     result = {'status':'passed','styles':{}}
     for style, suffix in [('Upr',''),('Ita','Italic')]:
@@ -98,14 +113,24 @@ def main(styles=("Upr", "Ita")):
                     assert not a.paths and not b.paths, (style, alt)
         unchanged = set(original.getGlyphOrder())-set(mapping.values())-set(capitals.values())
         widened = set(build.B_TAKES_P_ADVANCE) if style == 'Upr' else set()
-        assert widened <= unchanged
+        # Some letters and their accented forms are also wider at Black, by a
+        # share that is nothing up to Bold.
+        heavier = black_gains() if style == 'Upr' else {}
+        assert widened <= unchanged and set(heavier) <= unchanged
+        if style == 'Upr':
+            black = instantiateVariableFont(current,{'wght':900},inplace=False)
+            for letter, advance in build.BLACK_ADVANCES.items():
+                assert black_share(letter, 700) == 0 and 0 < black_share(letter, 900) < 10, letter
+                assert black['hmtx'][letter][0] == advance, (letter, advance)
+            assert black['hmtx']['b'][0] == build.BLACK_ADVANCES['p']
         for weight in sorted(set(range(100,901,100)) | {250,550,850}):
             a = instantiateVariableFont(current,{'wght':weight},inplace=False)
             b = instantiateVariableFont(original,{'wght':weight},inplace=False)
             for name in unchanged:
-                if name in widened:
-                    # Same outline and left side bearing; advance gains p's extra width over b.
-                    extra = b['hmtx']['p'][0]-b['hmtx']['b'][0]
+                if name in heavier:
+                    # Same outline and left side bearing; the b family gains p's extra
+                    # width over b, and all of them the Black share.
+                    extra = (b['hmtx']['p'][0]-b['hmtx']['b'][0] if name in widened else 0)+black_share(heavier[name], weight)
                     assert a['hmtx'][name][1] == b['hmtx'][name][1], (style,weight,name,'lsb')
                     assert abs(a['hmtx'][name][0]-b['hmtx'][name][0]-extra) <= 1, (style,weight,name,'advance')
                     assert a['hmtx']['b'][0] == a['hmtx']['p'][0], (style,weight,'b and p advances')
@@ -143,12 +168,14 @@ def main(styles=("Upr", "Ita")):
         texts.append(''.join(chr(c) for c in sorted(original.getBestCmap())))
         for weight in range(100,901,50):
             for text in texts:
-                # Default shaping matches upstream, except that the b family gains p's extra advance.
-                extra = shape(base_path,'p',weight)[0][1]-shape(base_path,'b',weight)[0][1]
+                # Default shaping matches upstream, except that the b family gains p's extra
+                # advance, and the BLACK_ADVANCES letters and their followers the Black share.
+                to_p = shape(base_path,'p',weight)[0][1]-shape(base_path,'b',weight)[0][1]
                 got, want = shape(path,text,weight), shape(base_path,text,weight)
                 assert len(got) == len(want), (style,weight,'default shaping')
                 for g, w in zip(got, want):
-                    if g[0] in widened:
+                    if g[0] in heavier:
+                        extra = (to_p if g[0] in widened else 0)+black_share(heavier[g[0]], weight)
                         assert g[0] == w[0] and g[2:] == w[2:] and abs(g[1]-w[1]-extra) <= 1, (style,weight,g,w)
                     else:
                         assert g == w, (style,weight,'default shaping',g,w)
@@ -233,7 +260,13 @@ def main(styles=("Upr", "Ita")):
                     for text in ('lJ', 'lI', 'l. l, l: l!', 'FillJitter', 'fl', 'ffl', 'ffi', 'J\u0301\u0323'):
                         expected = shape(path, text, weight*100, *features)
                         actual = shape(static_path, text, weight*100, *features)
-                        assert actual == expected, (static_path, text, features, actual, expected)
+                        # Glyphs and advances agree exactly. A mark's offset is the
+                        # difference of two anchors: HarfBuzz interpolates both and
+                        # rounds the difference, while a static font holds each anchor
+                        # already rounded, so between masters they can be a unit apart.
+                        assert len(actual) == len(expected) and all(
+                            a[:2] == e[:2] and abs(a[2]-e[2]) <= 1 and abs(a[3]-e[3]) <= 1
+                            for a, e in zip(actual, expected)), (static_path, text, features, actual, expected)
                 static_fonts.append(static_path.name)
         result['styles'][style]={'unchanged_upstream_glyphs':len(unchanged),'alternate_set':SET,'alternate_glyphs':len(mapping),
             'capital_spacing_addition':build.CAPITAL_SPACING,

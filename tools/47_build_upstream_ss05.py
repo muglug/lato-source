@@ -52,6 +52,26 @@ PLEX_I_OVERHANG = {0: 107/698, 540: 98/698, 780: 90/698, 1000: 85.4/698}
 B_TAKES_P_ADVANCE = ('b', 'btopbar', 'bdotaccent', 'bdotbelow', 'blinebelow', 'bmiddletilde',
                      'bpalatalhook', 'f_b', 'f_f_b', 'pacute', 'pdotaccent', 'pstroke',
                      'pmiddletilde', 'ertick-cy')
+# iOS draws a label's glyphs on whole pixels from 36 px per em up, each origin
+# moved down from where the advances put it. At 15 pt on a 3x screen (45 px per
+# em, 44.44 units to the pixel) upstream's Black b and p are 25.88 px wide, so
+# the letter after a line-initial b or p sits 0.88 px to the left and "bl"
+# closes up beside "lo". The same holds for d and q (25.85 px), c (21.89) and
+# z (20.97). Each takes the first advance that clears the next pixel, so the
+# second letter of a line keeps its place. Only the Black master changes, so
+# the gain fades to nothing at Bold; outlines, left side bearings and kerning
+# are unchanged.
+BLACK_ADVANCES = {'p': 1156, 'd': 1156, 'q': 1156, 'c': 978, 'z': 934}
+# The accented forms that share a letter's advance gain what it gains. Forms
+# with an advance of their own (dcaron, dcroat, cstroke, the palatal hooks),
+# ligatures, digraphs and the Greek and Cyrillic lookalikes stay as they are.
+BLACK_FOLLOWERS = {
+    'p': B_TAKES_P_ADVANCE,
+    'd': ('dcedilla', 'dmiddletilde', 'ddotaccent', 'ddotbelow', 'dlinebelow', 'dcircumflexbelow'),
+    'q': (),
+    'c': ('ccedilla', 'cacute', 'ccircumflex', 'ccaron', 'cdotaccent'),
+    'z': ('zacute', 'zcaron', 'zdotaccent', 'zcircumflex', 'zdotbelow', 'zlinebelow'),
+}
 GLYPHS_HINT_OPTIONS =' '.join(option for option in HINT_OPTIONS if option != '--ttfa-table')
 export = importlib.import_module('11_export_editable_glyphs')
 build = importlib.import_module('07_build_revised_lato')
@@ -365,6 +385,26 @@ def match_b_to_p(font):
     return added
 
 
+def widen_black(font):
+    """Give the BLACK_ADVANCES letters and their followers those advances at the Black master.
+
+    Returns what each letter gained.
+    """
+    master = max(font.masters, key=lambda m: m.axes[0])
+    added = {}
+    for letter, advance in BLACK_ADVANCES.items():
+        extra = round(advance-font.glyphs[letter].layers[master.id].width, 2)
+        assert 0 < extra < 10, (letter, extra)
+        added[letter] = extra
+        for name in (letter,)+BLACK_FOLLOWERS[letter]:
+            layer = font.glyphs[name].layers[master.id]
+            layer.width = float(round(layer.width+extra, 2))
+    result = {'master': master.name, 'advances': BLACK_ADVANCES, 'added': added,
+              'followers': {letter: list(names) for letter, names in BLACK_FOLLOWERS.items()}}
+    font.userData['Lato26.blackAdvances'] = result
+    return result
+
+
 def add_capital_spacing(font):
     pairs = {}
     for master in font.masters:
@@ -626,10 +666,12 @@ def main():
     report = {'upstream': subprocess.check_output(['git','rev-parse',UPSTREAM],cwd=ROOT,text=True).strip(),
               'donor': DONOR, 'static_hinting_options': HINT_OPTIONS, 'styles': {}}
     previous_report = ROOT/'build/proofs/upstream-ss05-build.json'
-    if args.skip_carlito and previous_report.exists():
-        previous = json.loads(previous_report.read_text())
-        if 'carlito' in previous:
-            report['carlito'] = previous['carlito']
+    previous = json.loads(previous_report.read_text()) if previous_report.exists() else {}
+    if args.skip_carlito and 'carlito' in previous:
+        report['carlito'] = previous['carlito']
+    if args.style != 'all':
+        # The style left alone keeps what the last build recorded for it.
+        report['styles'] = dict(previous.get('styles', {}))
     for style in (['Upr','Ita'] if args.style == 'all' else [args.style]):
         print('Loading', style, flush=True)
         donor = load_donor(style)
@@ -639,6 +681,7 @@ def main():
         mapping, pairs = add_alternates(font, donor, style)
         capital_pairs = add_capital_spacing(font)
         b_advance = match_b_to_p(font) if style == 'Upr' else None
+        black_advances = widen_black(font) if style == 'Upr' else None
         suffix = 'Italic' if style == 'Ita' else 'Upright'
         path = ROOT/f'sources/Lato26-{suffix}.glyphs'
         font.save(path)
@@ -648,7 +691,8 @@ def main():
                                     'capital_spacing_addition':CAPITAL_SPACING,
                                     'upstream_tail_spacing_addition':UPSTREAM_TAIL_SPACING,
                                     'capital_spacing_pairs':capital_pairs,
-                                    'b_takes_p_advance':b_advance}
+                                    'b_takes_p_advance':b_advance,
+                                    'black_advances':black_advances}
         print(path, len(mapping), 'alternates;', pairs, 'pair overrides', flush=True)
         if args.sources_only:
             continue

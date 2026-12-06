@@ -234,6 +234,65 @@
         "Regular": 0.54,
         "Bold": 0.78,
         "Black": 1.0
+      },
+      "black_advances": {
+        "master": "Black",
+        "advances": {
+          "p": 1156,
+          "d": 1156,
+          "q": 1156,
+          "c": 978,
+          "z": 934
+        },
+        "added": {
+          "p": 6.0,
+          "d": 7.0,
+          "q": 7.0,
+          "c": 5.0,
+          "z": 2.0
+        },
+        "followers": {
+          "p": [
+            "b",
+            "btopbar",
+            "bdotaccent",
+            "bdotbelow",
+            "blinebelow",
+            "bmiddletilde",
+            "bpalatalhook",
+            "f_b",
+            "f_f_b",
+            "pacute",
+            "pdotaccent",
+            "pstroke",
+            "pmiddletilde",
+            "ertick-cy"
+          ],
+          "d": [
+            "dcedilla",
+            "dmiddletilde",
+            "ddotaccent",
+            "ddotbelow",
+            "dlinebelow",
+            "dcircumflexbelow"
+          ],
+          "q": [],
+          "c": [
+            "ccedilla",
+            "cacute",
+            "ccircumflex",
+            "ccaron",
+            "cdotaccent"
+          ],
+          "z": [
+            "zacute",
+            "zcaron",
+            "zdotaccent",
+            "zcircumflex",
+            "zdotbelow",
+            "zlinebelow"
+          ]
+        }
       }
     },
     "Ita": {
