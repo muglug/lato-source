@@ -242,14 +242,20 @@
           "d": 1156,
           "q": 1156,
           "c": 978,
-          "z": 934
+          "z": 934,
+          "h": 1156,
+          "n": 1156,
+          "u": 1156
         },
         "added": {
           "p": 6.0,
           "d": 7.0,
           "q": 7.0,
           "c": 5.0,
-          "z": 2.0
+          "z": 2.0,
+          "h": 16.0,
+          "n": 16.0,
+          "u": 16.0
         },
         "followers": {
           "p": [
@@ -291,6 +297,54 @@
             "zcircumflex",
             "zdotbelow",
             "zlinebelow"
+          ],
+          "h": [
+            "hbar",
+            "hcircumflex",
+            "hcaron",
+            "hdotaccent",
+            "hdotbelow",
+            "hdieresis",
+            "hcedilla",
+            "hbrevebelow",
+            "hlinebelow"
+          ],
+          "n": [
+            "nacute",
+            "ncaron",
+            "ntilde",
+            "ncommaaccent",
+            "ngrave",
+            "ndotaccent",
+            "ndotbelow",
+            "nlinebelow",
+            "ncircumflexbelow"
+          ],
+          "u": [
+            "uogonek",
+            "utilde",
+            "ugrave",
+            "uacute",
+            "ucircumflex",
+            "udieresis",
+            "umacron",
+            "ubreve",
+            "uring",
+            "uhungarumlaut",
+            "udotbelow",
+            "uhookabove",
+            "ucaron",
+            "udieresismacron",
+            "udieresisacute",
+            "udieresiscaron",
+            "udieresisgrave",
+            "udieresisbelow",
+            "utildebelow",
+            "ucircumflexbelow",
+            "utildeacute",
+            "umacrondieresis",
+            "uinvertedbreve",
+            "udblgrave"
           ]
         }
       }

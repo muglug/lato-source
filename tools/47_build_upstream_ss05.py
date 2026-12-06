@@ -58,19 +58,31 @@ B_TAKES_P_ADVANCE = ('b', 'btopbar', 'bdotaccent', 'bdotbelow', 'blinebelow', 'b
 # the letter after a line-initial b or p sits 0.88 px to the left and "bl"
 # closes up beside "lo". The same holds for d and q (25.85 px), c (21.89) and
 # z (20.97). Each takes the first advance that clears the next pixel, so the
-# second letter of a line keeps its place. Only the Black master changes, so
-# the gain fades to nothing at Bold; outlines, left side bearings and kerning
-# are unchanged.
-BLACK_ADVANCES = {'p': 1156, 'd': 1156, 'q': 1156, 'c': 978, 'z': 934}
+# second letter of a line keeps its place.
+# h, n and u (25.65 px) take it too, a larger step of 16 units: with b, d, p
+# and q they then share one advance of 26.01 px, and a run of them steps 26,
+# 26, 26, as it does in Lato 1, instead of 25, 26, 26.
+# Only the Black master changes, so the gain fades to nothing at Bold;
+# outlines, left side bearings and kerning are unchanged.
+BLACK_ADVANCES = {'p': 1156, 'd': 1156, 'q': 1156, 'c': 978, 'z': 934, 'h': 1156, 'n': 1156, 'u': 1156}
 # The accented forms that share a letter's advance gain what it gains. Forms
-# with an advance of their own (dcaron, dcroat, cstroke, the palatal hooks),
-# ligatures, digraphs and the Greek and Cyrillic lookalikes stay as they are.
+# with an advance of their own (dcaron, dcroat, cstroke, napostrophe, the
+# hooked forms), ligatures, digraphs, other letters of the same width (eng) and
+# the Greek and Cyrillic lookalikes stay as they are.
 BLACK_FOLLOWERS = {
     'p': B_TAKES_P_ADVANCE,
     'd': ('dcedilla', 'dmiddletilde', 'ddotaccent', 'ddotbelow', 'dlinebelow', 'dcircumflexbelow'),
     'q': (),
     'c': ('ccedilla', 'cacute', 'ccircumflex', 'ccaron', 'cdotaccent'),
     'z': ('zacute', 'zcaron', 'zdotaccent', 'zcircumflex', 'zdotbelow', 'zlinebelow'),
+    'h': ('hbar', 'hcircumflex', 'hcaron', 'hdotaccent', 'hdotbelow', 'hdieresis', 'hcedilla',
+          'hbrevebelow', 'hlinebelow'),
+    'n': ('nacute', 'ncaron', 'ntilde', 'ncommaaccent', 'ngrave', 'ndotaccent', 'ndotbelow',
+          'nlinebelow', 'ncircumflexbelow'),
+    'u': ('uogonek', 'utilde', 'ugrave', 'uacute', 'ucircumflex', 'udieresis', 'umacron', 'ubreve',
+          'uring', 'uhungarumlaut', 'udotbelow', 'uhookabove', 'ucaron', 'udieresismacron',
+          'udieresisacute', 'udieresiscaron', 'udieresisgrave', 'udieresisbelow', 'utildebelow',
+          'ucircumflexbelow', 'utildeacute', 'umacrondieresis', 'uinvertedbreve', 'udblgrave'),
 }
 GLYPHS_HINT_OPTIONS =' '.join(option for option in HINT_OPTIONS if option != '--ttfa-table')
 export = importlib.import_module('11_export_editable_glyphs')
@@ -394,7 +406,7 @@ def widen_black(font):
     added = {}
     for letter, advance in BLACK_ADVANCES.items():
         extra = round(advance-font.glyphs[letter].layers[master.id].width, 2)
-        assert 0 < extra < 10, (letter, extra)
+        assert 0 < extra < 20, (letter, extra)
         added[letter] = extra
         for name in (letter,)+BLACK_FOLLOWERS[letter]:
             layer = font.glyphs[name].layers[master.id]

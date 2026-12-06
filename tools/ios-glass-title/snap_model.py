@@ -21,17 +21,20 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[2]
 BLACK = ROOT/'build/Lato26-Desktop/Lato26/TTF/Lato26-Black.ttf'
 #: What the simulator drew in Lato26 Black with ss09 at 15 pt, 3x: the distance
-#: in pixels from each glyph to the next. The key is the advances of b and c,
-#: which tell the three states of the font apart: upstream's advances, b and p
-#: widened, and c, d, q and z widened as well.
+#: in pixels from each glyph to the next. The key is the advances of b, c and
+#: n, which tell the four states of the font apart: upstream's advances, b and
+#: p widened, then c, d, q and z, then h, n and u.
 MEASURED = {
-    (1150, 973): {'blog-slack-eng-review': [25, 14, 26, 24, 17, 20, 13, 24, 22, 24, 17, 24, 26, 24, 17, 16, 24, 24, 12, 25]},
-    (1156, 973): {'blog-slack-eng-review': [26, 13, 26, 24, 17, 20, 14, 23, 22, 24, 17, 24, 26, 24, 17, 17, 23, 24, 12, 25]},
-    (1156, 978): {'blog-slack-eng-review': [26, 13, 26, 24, 17, 20, 14, 23, 22, 24, 17, 24, 26, 24, 17, 17, 23, 25, 12, 24],
-                  'clog-dance': [22, 13, 26, 24, 17, 26, 23, 26, 21],
-                  'dog-walkers': [26, 26, 24, 17, 36, 23, 13, 24, 25, 17],
-                  'quiz-club': [26, 25, 12, 21, 17, 22, 13, 26],
-                  'zoo-keepers': [20, 26, 26, 17, 24, 25, 24, 26, 24, 17]},
+    (1150, 973, 1140): {'blog-slack-eng-review': [25, 14, 26, 24, 17, 20, 13, 24, 22, 24, 17, 24, 26, 24, 17, 16, 24, 24, 12, 25]},
+    (1156, 973, 1140): {'blog-slack-eng-review': [26, 13, 26, 24, 17, 20, 14, 23, 22, 24, 17, 24, 26, 24, 17, 17, 23, 24, 12, 25]},
+    (1156, 978, 1140): {'blog-slack-eng-review': [26, 13, 26, 24, 17, 20, 14, 23, 22, 24, 17, 24, 26, 24, 17, 17, 23, 25, 12, 24],
+                        'clog-dance': [22, 13, 26, 24, 17, 26, 23, 26, 21],
+                        'dog-walkers': [26, 26, 24, 17, 36, 23, 13, 24, 25, 17],
+                        'quiz-club': [26, 25, 12, 21, 17, 22, 13, 26],
+                        'zoo-keepers': [20, 26, 26, 17, 24, 25, 24, 26, 24, 17]},
+    (1156, 978, 1156): {'blog-slack-eng-review': [26, 13, 26, 24, 17, 20, 14, 23, 22, 24, 17, 24, 26, 24, 17, 17, 24, 24, 12, 24],
+                        'hound-unbound': [26, 26, 26, 26, 26, 17, 26, 26, 26, 26, 26, 26],
+                        'minimum-noun': [38, 12, 26, 12, 38, 26, 38, 17, 26, 26, 26]},
 }
 FIRST = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 SECOND = 'abcdefghijklmnopqrstuvwxyz0123456789-_'
@@ -196,9 +199,9 @@ def squeezed(model, count, least):
 def check(font):
     """Compare the model with the simulator's drawing of the MEASURED lines."""
     model = Model(font, 45, ['ss09'])
-    state = tuple(model.shape(letter)[1][1] for letter in 'bc')
+    state = tuple(model.shape(letter)[1][1] for letter in 'bcn')
     if state not in MEASURED:
-        raise SystemExit(f'No measurement for b and c advances of {state}')
+        raise SystemExit(f'No measurement for b, c and n advances of {state}')
     for text, measured in MEASURED[state].items():
         names, origins = model.shape(text)
         drawn = [model.snap(x) for x in origins[:-1]]

@@ -120,7 +120,7 @@ def main(styles=("Upr", "Ita")):
         if style == 'Upr':
             black = instantiateVariableFont(current,{'wght':900},inplace=False)
             for letter, advance in build.BLACK_ADVANCES.items():
-                assert black_share(letter, 700) == 0 and 0 < black_share(letter, 900) < 10, letter
+                assert black_share(letter, 700) == 0 and 0 < black_share(letter, 900) < 20, letter
                 assert black['hmtx'][letter][0] == advance, (letter, advance)
             assert black['hmtx']['b'][0] == build.BLACK_ADVANCES['p']
         for weight in sorted(set(range(100,901,100)) | {250,550,850}):
@@ -185,7 +185,12 @@ def main(styles=("Upr", "Ita")):
                 # The new set gives the same result alone or on top of ss05.
                 assert shape(path,text,weight,SET) == shape(path,text,weight,'ss05',SET), (style,weight,'combined sets')
             for text in ('la le lo lt ly ll', 'Il1 Illinois', 'fl ffl ffi', 'Jl Ja'):
-                assert shape(path,text,weight,'ss05') == shape(base_path,text,weight,'ss05'), (style,weight,text,'ss05 spacing')
+                # The same holds with ss05 on, again but for the Black share.
+                got, want = shape(path,text,weight,'ss05'), shape(base_path,text,weight,'ss05')
+                assert len(got) == len(want) and all(
+                    g == w or g[0] in heavier and g[0] not in widened and g[0] == w[0] and g[2:] == w[2:]
+                    and abs(g[1]-w[1]-black_share(heavier[g[0]], weight)) <= 1
+                    for g, w in zip(got, want)), (style,weight,text,'ss05 spacing')
             for char in ('a','e','l','á','é','ł','ľ'):
                 before=shape(path,char,weight)
                 after=shape(path,char,weight,SET)

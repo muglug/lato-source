@@ -380,10 +380,19 @@ short of a pixel take the first advance that clears it:
 | `d`, `q` | 1149 | 1156 | 26.01 px |
 | `c` | 973 | 978 | 22.01 px |
 | `z` | 932 | 934 | 21.02 px |
+| `h`, `n`, `u` | 1140 | 1156 | 26.01 px |
+
+`h`, `n` and `u` were not on the edge (25.65 px), and 16 units is a spacing
+change, not a nudge: all of it goes to the right side bearing, which grows from
+95 to 111 units on `h` and `n` and from 105 to 121 on `u`, while `m` keeps 95.
+It is there for the rhythm. With `b`, `d`, `p` and `q` they now share one
+advance, so a run such as "noun" steps 26, 26, 26 px, as it does in Lato 1
+(whose common advance of 1160 units is 26.10 px), where it stepped 25, 26, 26.
 
 Their accented forms that share the advance gain the same (`ccedilla`,
-`zcaron`, `ddotbelow` and so on, and the glyphs listed above for `b` and `p`);
-forms with an advance of their own, ligatures, digraphs and the Greek and
+`zcaron`, `ddotbelow`, `ntilde`, `udieresis`, `hbar` and so on, and the glyphs
+listed above for `b` and `p`); forms with an advance of their own, ligatures,
+digraphs, other letters of the same width such as `eng`, and the Greek and
 Cyrillic lookalikes do not. Outlines, left side bearings and kerning are
 unchanged. The gain fades with the weight: about half of it at Heavy and none
 from Bold down. Italic is unchanged.

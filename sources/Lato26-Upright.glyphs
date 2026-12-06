@@ -23037,7 +23037,7 @@ nodes = (
 );
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 104;
@@ -23161,7 +23161,7 @@ pos = (-147,0);
 ref = circumflex.case;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 293;
@@ -23433,7 +23433,7 @@ nodes = (
 );
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 295;
@@ -26845,7 +26845,7 @@ nodes = (
 );
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 110;
@@ -34079,7 +34079,7 @@ nodes = (
 );
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 117;
@@ -34187,7 +34187,7 @@ pos = (513,0);
 ref = ogonek;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 371;
@@ -309638,7 +309638,7 @@ pos = (170,0);
 ref = tilde;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 361;
@@ -385847,7 +385847,7 @@ pos = (-135,0);
 ref = caron.case;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 543;
@@ -385971,7 +385971,7 @@ pos = (304,0);
 ref = dotaccent;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7715;
@@ -386095,7 +386095,7 @@ pos = (162,0);
 ref = _dotbelow;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7717;
@@ -386219,7 +386219,7 @@ pos = (-145,0);
 ref = dieresis.case;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7719;
@@ -386346,7 +386346,7 @@ pos = (-141,0);
 ref = cedilla;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7721;
@@ -386470,7 +386470,7 @@ pos = (173,0);
 ref = _brevebelow;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7723;
@@ -386594,7 +386594,7 @@ pos = (165,0);
 ref = macronlowmod;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7830;
@@ -395205,7 +395205,7 @@ pos = (183,0);
 ref = acute;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 324;
@@ -395329,7 +395329,7 @@ pos = (183,0);
 ref = caron;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 328;
@@ -395437,7 +395437,7 @@ pos = (183,0);
 ref = tilde;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 241;
@@ -395545,7 +395545,7 @@ pos = (158,0);
 ref = _commaaccent;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 326;
@@ -395669,7 +395669,7 @@ pos = (183,0);
 ref = grave;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 505;
@@ -395793,7 +395793,7 @@ pos = (183,0);
 ref = dotaccent;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7749;
@@ -395901,7 +395901,7 @@ pos = (162,0);
 ref = _dotbelow;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7751;
@@ -396009,7 +396009,7 @@ pos = (165,0);
 ref = macronlowmod;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7753;
@@ -396117,7 +396117,7 @@ pos = (165,0);
 ref = _circumflexbelow;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7755;
@@ -408435,7 +408435,7 @@ pos = (170,0);
 ref = grave;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 249;
@@ -408559,7 +408559,7 @@ pos = (170,0);
 ref = acute;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 250;
@@ -408683,7 +408683,7 @@ pos = (170,0);
 ref = circumflex;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 251;
@@ -408791,7 +408791,7 @@ pos = (170,0);
 ref = dieresis;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 252;
@@ -408899,7 +408899,7 @@ pos = (170,0);
 ref = macron;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 363;
@@ -409023,7 +409023,7 @@ pos = (170,0);
 ref = breve;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 365;
@@ -409147,7 +409147,7 @@ pos = (172,0);
 ref = ring;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 367;
@@ -409271,7 +409271,7 @@ pos = (170,0);
 ref = hungarumlaut;
 }
 );
-width = 1139;
+width = 1155;
 }
 );
 unicode = 369;
@@ -409445,7 +409445,7 @@ pos = (172,0);
 ref = _dotbelow;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7909;
@@ -409569,7 +409569,7 @@ pos = (172,0);
 ref = _hook;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7911;
@@ -409693,7 +409693,7 @@ pos = (170,0);
 ref = caron;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 468;
@@ -409817,7 +409817,7 @@ pos = (170,0);
 ref = _dieresis_macron;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 470;
@@ -409961,7 +409961,7 @@ pos = (170,0);
 ref = dieresis;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 472;
@@ -410085,7 +410085,7 @@ pos = (170,0);
 ref = _dieresis_caron;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 474;
@@ -410209,7 +410209,7 @@ pos = (170,0);
 ref = _dieresis_grave;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 476;
@@ -410317,7 +410317,7 @@ pos = (178,-1525);
 ref = dieresis;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7795;
@@ -410425,7 +410425,7 @@ pos = (174,-1520);
 ref = tilde;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7797;
@@ -410533,7 +410533,7 @@ pos = (175,0);
 ref = _circumflexbelow;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7799;
@@ -410657,7 +410657,7 @@ pos = (170,0);
 ref = _tilde_acute;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7801;
@@ -410781,7 +410781,7 @@ pos = (170,0);
 ref = _macron_dieresis;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 7803;
@@ -411011,7 +411011,7 @@ pos = (170,0);
 ref = _breveinverted;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 535;
@@ -411135,7 +411135,7 @@ pos = (170,0);
 ref = _dblgrave;
 }
 );
-width = 1140;
+width = 1156;
 }
 );
 unicode = 533;
@@ -647191,15 +647191,21 @@ Lato26.blackAdvances = {
 added = {
 c = 5;
 d = 7;
+h = 16;
+n = 16;
 p = 6;
 q = 7;
+u = 16;
 z = 2;
 };
 advances = {
 c = 978;
 d = 1156;
+h = 1156;
+n = 1156;
 p = 1156;
 q = 1156;
+u = 1156;
 z = 934;
 };
 followers = {
@@ -647218,6 +647224,28 @@ ddotbelow,
 dlinebelow,
 dcircumflexbelow
 );
+h = (
+hbar,
+hcircumflex,
+hcaron,
+hdotaccent,
+hdotbelow,
+hdieresis,
+hcedilla,
+hbrevebelow,
+hlinebelow
+);
+n = (
+nacute,
+ncaron,
+ntilde,
+ncommaaccent,
+ngrave,
+ndotaccent,
+ndotbelow,
+nlinebelow,
+ncircumflexbelow
+);
 p = (
 b,
 btopbar,
@@ -647235,6 +647263,32 @@ pmiddletilde,
 "ertick-cy"
 );
 q = (
+);
+u = (
+uogonek,
+utilde,
+ugrave,
+uacute,
+ucircumflex,
+udieresis,
+umacron,
+ubreve,
+uring,
+uhungarumlaut,
+udotbelow,
+uhookabove,
+ucaron,
+udieresismacron,
+udieresisacute,
+udieresiscaron,
+udieresisgrave,
+udieresisbelow,
+utildebelow,
+ucircumflexbelow,
+utildeacute,
+umacrondieresis,
+uinvertedbreve,
+udblgrave
 );
 z = (
 zacute,
