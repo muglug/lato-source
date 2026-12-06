@@ -6,6 +6,9 @@ enum TitleFontSource: String, CaseIterable, Identifiable {
     case staticTTF = "Static TTF"
     case staticOTF = "Static OTF"
     case variable = "Variable, 900"
+    /// Lato 1.104 Black, the 2011 release, kept in `reference/` for comparison.
+    /// It has no ss09, so the toggle does nothing to it.
+    case lato1 = "Lato 1.104"
     case system = "System Black"
 
     var id: String { rawValue }
@@ -21,6 +24,7 @@ enum Lato26 {
         case .staticTTF: return font(file: "Lato26-Black.ttf", size: size, ss09: ss09)
         case .staticOTF: return font(file: "Lato26-Black.otf", size: size, ss09: ss09)
         case .variable: return font(file: "Lato26-Variable.ttf", size: size, ss09: ss09, weight: 900)
+        case .lato1: return font(file: "Lato-Black.ttf", size: size, ss09: ss09)
         case .system: return .systemFont(ofSize: size, weight: .black)
         }
     }

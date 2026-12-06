@@ -10,6 +10,7 @@
 		AA0000000000000000000011 /* Lato26-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000001 /* Lato26-Black.ttf */; };
 		AA0000000000000000000012 /* Lato26-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* Lato26-Regular.ttf */; };
 		AA0000000000000000000019 /* Lato26-Black.otf in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000017 /* Lato26-Black.otf */; };
+		AA000000000000000000001C /* Lato-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001B /* Lato-Black.ttf */; };
 		AA000000000000000000001A /* Lato26-Variable.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* Lato26-Variable.ttf */; };
 /* End PBXBuildFile section */
 
@@ -17,6 +18,7 @@
 		AA0000000000000000000001 /* Lato26-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Lato26-Black.ttf"; path = "../../build/Lato26-Desktop/Lato26/TTF/Lato26-Black.ttf"; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000002 /* Lato26-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Lato26-Regular.ttf"; path = "../../build/Lato26-Desktop/Lato26/TTF/Lato26-Regular.ttf"; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000017 /* Lato26-Black.otf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Lato26-Black.otf"; path = "../../build/Lato26-Desktop/Lato26/OTF/Lato26-Black.otf"; sourceTree = SOURCE_ROOT; };
+		AA000000000000000000001B /* Lato-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Lato-Black.ttf"; path = "reference/Lato-Black.ttf"; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000018 /* Lato26-Variable.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "Lato26-Variable.ttf"; path = "../../build/Lato26-Variable/Lato26-Variable.ttf"; sourceTree = SOURCE_ROOT; };
 		AA0000000000000000000003 /* GlassTitle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlassTitle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -55,6 +57,7 @@
 				AA0000000000000000000001 /* Lato26-Black.ttf */,
 				AA0000000000000000000002 /* Lato26-Regular.ttf */,
 				AA0000000000000000000017 /* Lato26-Black.otf */,
+				AA000000000000000000001B /* Lato-Black.ttf */,
 				AA0000000000000000000018 /* Lato26-Variable.ttf */,
 			);
 			name = Fonts;
@@ -133,6 +136,7 @@
 				AA0000000000000000000011 /* Lato26-Black.ttf in Resources */,
 				AA0000000000000000000012 /* Lato26-Regular.ttf in Resources */,
 				AA0000000000000000000019 /* Lato26-Black.otf in Resources */,
+				AA000000000000000000001C /* Lato-Black.ttf in Resources */,
 				AA000000000000000000001A /* Lato26-Variable.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
