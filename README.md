@@ -17,7 +17,9 @@ the trimmed length (52 font units at Regular). Upstream’s italic
 already uses ss08. Capital **J** retains its original uncapped outline. With
 ss09 enabled, the `lJ` pair gains **60 font units** (0.03 em) and barred `lI`
 gains **40 font units** (0.02 em) of spacing, across upright and italic
-weights. Other glyph advances remain unchanged. `fl` shapes as `f` +
+weights. In the upright, `l` followed by `a` (every ss09 form of each) gains
+**30 font units** from Hairline to Regular, 15 at Bold and none at Black.
+Other glyph advances remain unchanged. `fl` shapes as `f` +
 `l.ss09` and `ffl` as `ff` + `l.ss09`; default ligatures and `ffi` remain
 unchanged.
 

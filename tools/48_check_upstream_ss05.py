@@ -37,6 +37,16 @@ def black_gains():
     return {name: letter for letter, names in build.BLACK_FOLLOWERS.items() for name in (letter,)+names}
 
 
+def la_extra(weight):
+    """LA_SPACING interpolated between the master design locations at a wght value."""
+    stops = [(100+i*100, design) for i, design in enumerate(build.build.WEIGHTS.values())]
+    (w0, d0), (w1, d1) = next((lo, hi) for lo, hi in zip(stops, stops[1:]) if lo[0] <= weight <= hi[0])
+    design = d0+(d1-d0)*(weight-w0)/(w1-w0)
+    masters = sorted(build.LA_SPACING.items())
+    (m0, v0), (m1, v1) = next((lo, hi) for lo, hi in zip(masters, masters[1:]) if lo[0] <= design <= hi[0])
+    return v0+(v1-v0)*(design-m0)/(m1-m0)
+
+
 def black_share(letter, weight):
     """What a BLACK_ADVANCES letter gains at a weight: all of it at Black, nothing up to Bold."""
     stops = [(100+i*100, design) for i, design in enumerate(build.build.WEIGHTS.values())]
@@ -227,8 +237,12 @@ def main(styles=("Upr", "Ita")):
                     following = before[index+1][0] if index+1 < len(before) else None
                     extra = build.CAPITAL_SPACING[to_alt.get(following, following)] if (
                         item[0] == 'l.ss05' and following in ('J', 'I.ss05')) else 0
+                    la = style == 'Upr' and to_alt.get(item[0], item[0]) == 'l'+build.SUFFIX and to_alt.get(following, following) == 'a'+build.SUFFIX
+                    extra += la_extra(weight) if la else 0
                     expected.append((to_alt.get(item[0], item[0]), item[1]+extra+narrower.get(item[0], 0), item[2], item[3]))
-                assert after == expected, (style, weight, text, before, after)
+                # Interpolated additions round with the rest of the pair, so allow a unit.
+                assert len(after) == len(expected) and all(a[0] == e[0] and a[2:] == e[2:] and abs(a[1]-e[1]) <= 1
+                                                           for a, e in zip(after, expected)), (style, weight, text, before, after)
         for master in source.masters:
             for left, additions in (('l'+build.SUFFIX, build.CAPITAL_SPACING), ('l.ss05', build.UPSTREAM_TAIL_SPACING)):
                 for right, extra in additions.items():
@@ -241,6 +255,8 @@ def main(styles=("Upr", "Ita")):
                     alt = mapping[left]
                     other = mapping.get(right,right)
                     extra = build.LO_SPACING if (left, right) == ('l', 'o') else 0
+                    if style == 'Upr' and right == 'a':
+                        extra += build.LA_SPACING[master.axes[0]]
                     assert build.effective(source,master.id,alt,other) == build.effective(donor,master.id,left,right) + extra, (style,left,right)
         static_fonts = []
         for weight, name in enumerate(build.build.WEIGHTS, 1):

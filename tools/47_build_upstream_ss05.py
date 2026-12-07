@@ -31,6 +31,11 @@ CACHE = ROOT / '.cache/ss05'
 ALTERNATE_SET = 'ss09'  # The first free set: upstream's italic uses ss08.
 SUFFIX = '.'+ALTERNATE_SET
 LO_SPACING = 25  # A 0.0125 em increase, at every weight.
+# More room between our tailed l and our a in the upright, by master design
+# location: 0.015 em from Hairline to Regular, half that at Bold, none at Black,
+# where the existing spacing already reads well. Every ss09 l form against every
+# ss09 a form.
+LA_SPACING = {0: 30, 540: 30, 780: 15, 1000: 0}
 CAPITAL_SPACING = {'J': 60, 'I'+SUFFIX: 40}  # After our l.
 UPSTREAM_TAIL_SPACING = {'J': 60, 'I.ss05': 40}  # After upstream's longer-tailed l.ss05.
 HINT_OPTIONS = ('--no-info', '--ttfa-table', '--stem-width-mode=qsq', '--fallback-script=latn')
@@ -366,6 +371,7 @@ def add_alternates(font, donor, style):
     for master in font.masters:
         font.setKerningForPair(master.id, 'l'+SUFFIX, 'o',
             effective(donor, master.id, 'l', 'o') + LO_SPACING)
+    la_pairs = add_la_spacing(font, mapping) if style == 'Upr' else {}
     policy = json.loads(git_bytes(DONOR, 'sources/data/lowercase-spacing.json'))['punctuation_allowance']
     tails = [name for name in policy['lefts'][style] if name.endswith('.ss05') and font.glyphs[name]]
     font.userData['Lato26.'+ALTERNATE_SET] = {'upstream': UPSTREAM, 'donor': DONOR,
@@ -373,7 +379,25 @@ def add_alternates(font, donor, style):
                                   'barOverhang': {str(k): v for k, v in overhang.items()},
                                   'loSpacingAddition': LO_SPACING,
                                   'upstreamTailGlyphs': tails}
+    if la_pairs:
+        font.userData['Lato26.'+ALTERNATE_SET].update(
+            laSpacingAddition={str(k): v for k, v in LA_SPACING.items()}, laSpacingPairs=la_pairs)
     return mapping, changed
+
+
+def add_la_spacing(font, mapping):
+    """Add LA_SPACING to every ss09 l form followed by every ss09 a form; return the glyph lists."""
+    alternates = set(mapping.values())
+    group = lambda side, name: getattr(font.glyphs[name], side)
+    lefts = sorted(n for n in alternates if group('rightKerningGroup', n) == group('rightKerningGroup', 'l'+SUFFIX))
+    rights = sorted(n for n in alternates if group('leftKerningGroup', n) == group('leftKerningGroup', 'a'+SUFFIX))
+    for master in font.masters:
+        extra = LA_SPACING[master.axes[0]]
+        if extra:
+            for left in lefts:
+                for right in rights:
+                    font.setKerningForPair(master.id, left, right, effective(font, master.id, left, right)+extra)
+    return {'lefts': lefts, 'rights': rights}
 
 
 def designspace(font):
