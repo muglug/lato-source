@@ -23,6 +23,10 @@ Other glyph advances remain unchanged. `fl` shapes as `f` +
 `l.ss09` and `ffl` as `ff` + `l.ss09`; default ligatures and `ffi` remain
 unchanged.
 
+The upright ss09 `e` crossbar measures 188 units at Black, matching the
+default `e`. Its lower edge rises 13 units at Black (6.5% of the previous
+201-unit bar) and 8 at Bold. The lift tapers to zero at Regular.
+
 Stylistic set **ss05** keeps upstream’s glyphs, including its longer-tailed
 `l`. Only the spacing after that `l` changes: the same weight-dependent
 allowance before punctuation as our own `l`, 60 font units before `J`, and

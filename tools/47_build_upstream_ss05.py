@@ -331,6 +331,18 @@ def add_barred_i(font):
     return mapping, ratios
 
 
+def lift_e_crossbar(layer, loss):
+    # In the donor's cubic contour, nodes 44–45 are the lower edge of
+    # the overlapping bar. Its rounded end rejoins the outside at node 51.
+    nodes = layer.paths[0].nodes
+    bottom = nodes[44].position.y
+    shoulder = nodes[51].position.y
+    assert bottom == nodes[45].position.y and bottom < shoulder
+    for node in nodes[44:51]:
+        x, y = node.position
+        node.position = x, round(y + loss * (shoulder - y) / (shoulder - bottom), 3)
+
+
 def add_alternates(font, donor, style):
     manifest = json.loads(git_bytes(DONOR, 'sources/data/lowercase-revision.json'))
     names = [n for n in manifest['styles'][style]['glyphs'] if not n.endswith('.ss05')]
@@ -345,6 +357,12 @@ def add_alternates(font, donor, style):
             for component in layer.components:
                 component.name = mapping.get(component.name, component.name)
         font.glyphs.append(glyph)
+    if style == 'Upr':
+        for master in font.masters:
+            # 13 of 201 units at Black (6.5%), with a partial lift at Bold.
+            loss = {780: 8, 1000: 13}.get(master.axes[0], 0)
+            if loss:
+                lift_e_crossbar(font.glyphs['e.ss09'].layers[master.id], loss)
     # The new set stands alone: it carries upstream's other ss05 alternates,
     # and replaces upstream's tailed l forms when both sets are enabled.
     upstream = dict(re.findall(r'sub\s+(\S+)\s+by\s+(\S+);', font.features['ss05'].code))

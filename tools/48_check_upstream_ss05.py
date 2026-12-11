@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Verify default upstream outlines/layout, ss05 spacing and opt-in Lato26 forms."""
+import copy
 import importlib
 import json
 from functools import lru_cache
@@ -84,6 +85,12 @@ def main(styles=("Upr", "Ita")):
         for name, alt in mapping.items():
             for master in source.masters:
                 a, b = source.glyphs[alt].layers[master.id], donor.glyphs[name].layers[master.id]
+                if style == 'Upr' and name == 'e' and master.axes[0] in (780, 1000):
+                    b = copy.deepcopy(b, {id(donor): None})
+                    loss = 8 if master.axes[0] == 780 else 13
+                    build.lift_e_crossbar(b, loss)
+                    nodes = a.paths[0].nodes
+                    assert nodes[43].position.y - nodes[44].position.y == (156 if loss == 8 else 188)
                 assert a.width == b.width, (style,name,'advance')
                 assert [[(tuple(n.position),n.type,n.smooth) for n in p.nodes] for p in a.paths] == [[(tuple(n.position),n.type,n.smooth) for n in p.nodes] for p in b.paths], (style,name,'paths')
                 assert [(c.name,tuple(c.transform)) for c in a.components] == [
